@@ -1638,6 +1638,190 @@ try {
   }
   await page.setViewportSize(labelViewport)
 
+  const textFieldStory =
+    base + 'iframe.html?viewMode=story&id=components-textfield--text-field'
+  const textFieldLabel = page.locator('#storybook-root label')
+  const textFieldError = page.locator('#storybook-root [role="alert"]')
+  const textFieldInput = page.locator('#storybook-root input[data-input-root]')
+  const textFieldRow = textFieldInput.locator('xpath=..')
+
+  await page.setViewportSize({ width: 320, height: 440 })
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    const globals = `&globals=language:${language};theme:${theme}`
+    await page.goto(
+      textFieldStory +
+        globals +
+        '&args=type:password;name:account-password;autocomplete:current-password;inputmode:text',
+    )
+    await textFieldInput.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.equal(
+      await textFieldLabel.getAttribute('for'),
+      await textFieldInput.getAttribute('id'),
+    )
+    assert.equal(await textFieldInput.getAttribute('name'), 'account-password')
+    assert.equal(
+      await textFieldInput.getAttribute('autocomplete'),
+      'current-password',
+    )
+    assert.equal(await textFieldInput.getAttribute('inputmode'), 'text')
+    assert.equal(await textFieldInput.getAttribute('type'), 'password')
+    assert.equal(await textFieldInput.getAttribute('dir'), 'auto')
+    assert.ok(
+      await textFieldInput.evaluate(element => {
+        return element.required
+      }),
+    )
+    await page.screenshot({
+      path: `review/text-field-${language}-${theme}.png`,
+    })
+
+    const rowMetrics = await textFieldRow.evaluate(element => {
+      const input = element.querySelector('input')
+      const button = element.querySelector('button')
+      const inputBox = input.getBoundingClientRect()
+      const buttonBox = button.getBoundingClientRect()
+      const rtl = getComputedStyle(element).direction === 'rtl'
+
+      return {
+        buttonAtLogicalEnd: rtl
+          ? Math.abs(buttonBox.right + 8 - inputBox.left) < 1
+          : Math.abs(inputBox.right + 8 - buttonBox.left) < 1,
+        buttonHeight: buttonBox.height,
+        inputHeight: inputBox.height,
+        noOverflow: element.scrollWidth <= element.clientWidth,
+        rowDirection: getComputedStyle(element).direction,
+      }
+    })
+    assert.deepEqual(rowMetrics, {
+      buttonAtLogicalEnd: true,
+      buttonHeight: 44,
+      inputHeight: 44,
+      noOverflow: true,
+      rowDirection: language === 'fa' ? 'rtl' : 'ltr',
+    })
+
+    const passwordValue = language === 'fa' ? 'Dook account 123' : 'گذرواژه ۱۲۳'
+    await textFieldInput.fill(passwordValue)
+    await textFieldInput.evaluate(element => {
+      element.setSelectionRange(2, 7, 'backward')
+      element.dataset.composing = 'false'
+      element.addEventListener('compositionstart', () => {
+        element.dataset.composing = 'true'
+      })
+      element.addEventListener('compositionend', () => {
+        element.dataset.composing = 'false'
+      })
+      element.dispatchEvent(
+        new CompositionEvent('compositionstart', {
+          bubbles: true,
+          data: 'に',
+        }),
+      )
+    })
+    const originalTextFieldInput = await textFieldInput.elementHandle()
+
+    await page.evaluate(() => {
+      window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+        storyId: 'components-textfield--text-field',
+        updatedArgs: { showError: true },
+      })
+    })
+    await textFieldError.waitFor()
+    assert.equal(await textFieldInput.getAttribute('aria-invalid'), 'true')
+    assert.equal(
+      await textFieldInput.getAttribute('aria-describedby'),
+      `${await page.locator('#storybook-root p:not([role])').getAttribute('id')} ${await textFieldError.getAttribute('id')}`,
+    )
+    assert.equal(await textFieldInput.inputValue(), passwordValue)
+    assert.deepEqual(
+      await originalTextFieldInput.evaluate(element => {
+        return [
+          element.isConnected,
+          element === document.activeElement,
+          element.selectionStart,
+          element.selectionEnd,
+          element.selectionDirection,
+          element.dataset.composing,
+        ]
+      }),
+      [true, true, 2, 7, 'backward', 'true'],
+    )
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+
+    await originalTextFieldInput.evaluate(element => {
+      element.dispatchEvent(
+        new CompositionEvent('compositionend', {
+          bubbles: true,
+          data: 'に',
+        }),
+      )
+    })
+    assert.equal(
+      await originalTextFieldInput.evaluate(element => {
+        return element.dataset.composing
+      }),
+      'false',
+    )
+
+    const nextLanguage = language === 'fa' ? 'en' : 'fa'
+    await page.evaluate(language => {
+      window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', {
+        globals: { language },
+      })
+    }, nextLanguage)
+    await page.locator(`html[lang="${nextLanguage}"]`).waitFor()
+    await page
+      .getByRole('textbox', {
+        name: nextLanguage === 'fa' ? 'گذرواژه' : 'Password',
+      })
+      .waitFor()
+    assert.deepEqual(
+      await originalTextFieldInput.evaluate(element => {
+        return [
+          element.isConnected,
+          element === document.activeElement,
+          element.value,
+          element.selectionStart,
+          element.selectionEnd,
+          element.selectionDirection,
+        ]
+      }),
+      [true, true, passwordValue, 2, 7, 'backward'],
+    )
+
+    const showPasswordLabel =
+      nextLanguage === 'fa' ? 'نمایش گذرواژه' : 'Show password'
+    const hidePasswordLabel =
+      nextLanguage === 'fa' ? 'پنهان کردن گذرواژه' : 'Hide password'
+    const revealButton = page.getByRole('button', { name: showPasswordLabel })
+    await revealButton.waitFor()
+    await revealButton.click()
+    assert.equal(await originalTextFieldInput.getAttribute('type'), 'text')
+    assert.equal(await originalTextFieldInput.inputValue(), passwordValue)
+    await page.getByRole('button', { name: hidePasswordLabel }).click()
+    assert.equal(await originalTextFieldInput.getAttribute('type'), 'password')
+
+    await page.evaluate(() => {
+      window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+        storyId: 'components-textfield--text-field',
+        updatedArgs: { disabled: true, showError: false },
+      })
+    })
+    await textFieldInput.waitFor()
+    assert.ok(await textFieldInput.isDisabled())
+    assert.equal(await textFieldError.count(), 0)
+    assert.ok(
+      await page.evaluate(() => {
+        return document.documentElement.scrollWidth <= window.innerWidth
+      }),
+    )
+  }
+  await page.setViewportSize(labelViewport)
+
   const linkStory = base + 'iframe.html?viewMode=story&id=components-link--link'
   const link = page.locator('#storybook-root a')
   for (const language of ['en', 'fa']) {

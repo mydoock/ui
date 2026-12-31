@@ -89,3 +89,7 @@ Field stacks Label, one control, optional persistent hint and error in a single 
 ```
 
 FieldGroup is an unboxed fieldset with semibold title legend, optional hint 8 below, then 16 before and between children. Forward the snippet's disabled value. Group error follows at 8. Both merge description IDs, use secondary caption hints and error caption with 16 CircleAlert, 4 gap and alert semantics. Keep text wrapping at logical start. Neither wrapper adds motion, shadow or a focus stop.
+
+### [TextField](../../src/text-field/TextField.svelte)
+
+TextField composes Field and Input, forwarding the native type, name, autocomplete, input mode, value and input ref. A password type adds a separate icon-only Button at the logical end, with an 8 px gap and a 44 px minimum target. The host supplies localized show and hide labels. Keep one Input mounted when validation changes its description IDs or invalid state so the draft, selection and IME composition remain intact.

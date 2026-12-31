@@ -38,3 +38,11 @@ export type { FieldGroupProps } from './field-group/types.js'
 
 export { default as Field } from './field/Field.svelte'
 export type { FieldProps, FieldSize, FieldControlProps } from './field/types.js'
+
+export { default as TextField } from './text-field/TextField.svelte'
+export type {
+  TextFieldPasswordLabels,
+  TextFieldProps,
+  TextFieldSize,
+  TextFieldType,
+} from './text-field/types.js'
