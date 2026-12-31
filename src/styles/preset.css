@@ -2,6 +2,8 @@
 
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
+@source '../field/Field.svelte';
+@source '../input/Input.svelte';
 @source '../icon/Icon.svelte';
 @source '../label/Label.svelte';
 @source '../link/Link.svelte';

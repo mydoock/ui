@@ -1326,7 +1326,7 @@ try {
   const labelStory =
     base + 'iframe.html?viewMode=story&id=components-label--label'
   const label = page.locator('#storybook-root label')
-  const field = page.locator('#storybook-root input')
+  const field = page.locator('#storybook-root input[data-input-root]')
   const labelViewport = page.viewportSize()
   await page.setViewportSize({ width: 320, height: 240 })
   for (const language of ['en', 'fa']) {
@@ -1396,6 +1396,176 @@ try {
             parseFloat(getComputedStyle(element).lineHeight) &&
           document.documentElement.scrollWidth <= window.innerWidth
         )
+      }),
+    )
+  }
+  const fieldStory =
+    base + 'iframe.html?viewMode=story&id=components-field--field'
+  const inputStory =
+    base + 'iframe.html?viewMode=story&id=components-input--input'
+  const errorMessage = page.locator('#storybook-root [role="alert"]')
+  const hint = page.locator('#storybook-root p:not([role])')
+
+  async function inputAppearance() {
+    return field.evaluate(async element => {
+      await Promise.all(
+        element.getAnimations().map(animation => {
+          return animation.finished
+        }),
+      )
+      const style = getComputedStyle(element)
+      return {
+        fill: style.backgroundColor,
+        outline: style.outlineWidth,
+        color: style.outlineColor,
+        border: style.borderWidth,
+        duration: style.transitionDuration,
+      }
+    })
+  }
+
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    const globals = `&globals=language:${language};theme:${theme}`
+    await page.mouse.move(0, 0)
+    await page.goto(inputStory + globals)
+    await field.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.ok((await field.boundingBox()).height >= 44)
+    await page.screenshot({ path: `review/input-${language}-${theme}.png` })
+    const idle = await inputAppearance()
+    assert.equal(idle.border, '0px')
+    assert.equal(idle.outline, '0px')
+    assert.equal(idle.duration, '0.15s')
+    await field.hover()
+    assert.notEqual((await inputAppearance()).fill, idle.fill)
+    await page.mouse.move(0, 0)
+    await page.keyboard.press('Tab')
+    const focused = await inputAppearance()
+    assert.equal(focused.border, '0px')
+    assert.equal(focused.outline, '2px')
+    await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' })
+    assert.equal((await inputAppearance()).outline, '2px')
+    assert.equal((await inputAppearance()).duration, '0s')
+    await page.emulateMedia({
+      forcedColors: 'none',
+      reducedMotion: 'no-preference',
+    })
+    await page.goto(inputStory + globals + ';motion:reduce&args=invalid:true')
+    await field.waitFor()
+    const invalid = await inputAppearance()
+    assert.equal(invalid.duration, '0s')
+    assert.equal(invalid.outline, '1px')
+    await field.focus()
+    assert.deepEqual(await inputAppearance(), { ...focused, duration: '0s' })
+    await page.goto(
+      inputStory + globals + '&args=type:url;size:large;readonly:true',
+    )
+    await field.waitFor()
+    assert.equal(await field.getAttribute('dir'), 'ltr')
+    assert.ok(!(await field.isEditable()))
+    assert.ok((await field.boundingBox()).height >= 52)
+
+    await page.goto(fieldStory + globals)
+    await hint.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    const controlId = await field.getAttribute('id')
+    const hintId = await hint.getAttribute('id')
+    assert.equal(await label.getAttribute('for'), controlId)
+    assert.equal(await field.getAttribute('aria-describedby'), hintId)
+    assert.equal(await field.getAttribute('aria-invalid'), null)
+    await page.screenshot({ path: `review/field-${language}-${theme}.png` })
+    const draft = language === 'fa' ? 'شخصی' : 'Personal'
+    await page.keyboard.press('Tab')
+    await inputAppearance()
+    await page.screenshot({
+      path: `review/field-${language}-${theme}-focus.png`,
+    })
+    await field.fill(draft)
+    await field.evaluate(element => {
+      element.setSelectionRange(1, 3)
+    })
+    const originalInput = await field.elementHandle()
+    for (const showError of [true, false]) {
+      await page.evaluate(showError => {
+        window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+          storyId: 'components-field--field',
+          updatedArgs: { showError },
+        })
+      }, showError)
+      await errorMessage.waitFor({ state: showError ? 'visible' : 'detached' })
+      if (showError) {
+        const errorId = await errorMessage.getAttribute('id')
+        assert.equal(
+          await field.getAttribute('aria-describedby'),
+          `${hintId} ${errorId}`,
+        )
+        assert.equal(await field.getAttribute('aria-invalid'), 'true')
+        await audit(page)
+        await page.screenshot({
+          path: `review/field-${language}-${theme}-error.png`,
+        })
+        assert.equal((await inputAppearance()).color, focused.color)
+        const next = language === 'fa' ? 'en' : 'fa'
+        await page.evaluate(language => {
+          window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', {
+            globals: { language },
+          })
+        }, next)
+        await page
+          .getByRole('textbox', {
+            name: next === 'fa' ? 'نام فضای کاری' : 'Workspace name',
+          })
+          .waitFor()
+        assert.equal(await errorMessage.getAttribute('id'), errorId)
+      } else {
+        assert.equal(await field.getAttribute('aria-describedby'), hintId)
+        assert.equal(await field.getAttribute('aria-invalid'), null)
+      }
+      assert.deepEqual(
+        await originalInput.evaluate(element => {
+          return [
+            element === document.activeElement,
+            element.id,
+            element.value,
+            element.selectionStart,
+            element.selectionEnd,
+          ]
+        }),
+        [true, controlId, draft, 1, 3],
+      )
+    }
+    await page.goto(
+      fieldStory +
+        globals +
+        '&args=disabled:true;showHint:false;required:false;size:small',
+    )
+    await field.waitFor()
+    assert.ok(await field.isDisabled())
+    assert.equal(await field.getAttribute('aria-describedby'), null)
+    assert.equal(await field.getAttribute('required'), null)
+    const disabled = await inputAppearance()
+    assert.notEqual(disabled.fill, idle.fill)
+    await field.hover()
+    assert.equal((await inputAppearance()).fill, disabled.fill)
+    await page.mouse.move(0, 0)
+    await page.goto(fieldStory + globals + '&args=showError:true')
+    await errorMessage.waitFor()
+    await field.fill(draft)
+    await field.blur()
+    assert.equal((await inputAppearance()).outline, '1px')
+    await page.screenshot({
+      path: `review/field-${language}-${theme}-invalid.png`,
+    })
+    await page.goto(
+      fieldStory + globals + '&args=showError:true;error:' + 'A'.repeat(100),
+    )
+    await errorMessage.waitFor()
+    assert.ok(
+      await page.evaluate(() => {
+        return document.documentElement.scrollWidth <= window.innerWidth
       }),
     )
   }

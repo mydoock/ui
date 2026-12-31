@@ -4,6 +4,8 @@ Always follow the [Google TypeScript Style Guide](https://google.github.io/style
 
 The package provides semantic tokens and a Tailwind preset. Keep primitives in `primitives.css`, semantic theme roles in `semantics.css`, and Tailwind mappings in `preset.css`. Use semantic colors in product styles. Add component-specific helpers or runtime dependencies only when an implemented component needs them.
 
+Before implementing a component, check the installed Bits UI exports and the Bits UI documentation. When Bits UI provides a matching component, always prefer wrapping or composing it over reimplementing its behavior from scratch. Customize its visual styling freely to match Dook’s design while preserving accessibility, keyboard interaction and state management.
+
 Style components and their examples with Tailwind utilities. Map shared tokens in `preset.css` and register component sources there so installed packages generate the same utilities as Storybook. Keep utility names statically detectable. Prefer built-in variants and motion utilities. Reserve arbitrary values for gaps in the utility and token scales, and isolate custom CSS only when Tailwind cannot express the behavior.
 
 Keep fonts, brand assets, stories and tooling outside the published package. Colocate exactly one centered Storybook story with each component. Expose meaningful configurations through Controls and use the shared theme and language globals. Run `pnpm format` and `pnpm check` before pushing. Use Conventional Commits with sentence-case subjects. Use `main` as the only long-lived branch. Releases use npm OIDC.

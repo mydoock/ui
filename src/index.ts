@@ -29,3 +29,9 @@ export type { LinkProps, LinkSize } from './link/types.js'
 
 export { default as Label } from './label/Label.svelte'
 export type { LabelProps, LabelSize } from './label/types.js'
+
+export { default as Input } from './input/Input.svelte'
+export type { InputProps, InputSize } from './input/types.js'
+
+export { default as Field } from './field/Field.svelte'
+export type { FieldProps, FieldSize, FieldControlProps } from './field/types.js'

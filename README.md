@@ -162,3 +162,32 @@ Use `<Link href="/help" indicator="arrow">Help</Link>` for standalone navigation
 ## Label
 
 Pair `<Label for="workspace-name" {disabled}>Workspace name</Label>` with `<input id="workspace-name" {disabled} />`. Pass `required` to both elements for mandatory fields. Label displays an asterisk and the control provides native validation and accessible required state. The control handles disabled behavior. Label only styles the text. Use small, medium (default) or large for caption, body or title sizing. Keep links and other actions outside the label.
+
+## Field and Input
+
+Field keeps the hint visible during validation. Spread its snippet argument onto a single control. Field forwards `id` to that control and generates one when omitted. It merges external `aria-describedby` IDs with the current hint and error IDs. The wrapper receives `class` and `ref`.
+
+```svelte
+<script lang="ts">
+  import { Field, Input } from '@mydook/ui'
+
+  let name = $state('')
+  let error = $state('')
+</script>
+
+<Field
+  id="workspace-name"
+  label="Workspace name"
+  hint="Choose a name you’ll remember."
+  required
+  {error}
+>
+  {#snippet children(control)}
+    <Input {...control} name="workspace" bind:value={name} />
+  {/snippet}
+</Field>
+```
+
+Set `error` to a localized message after validation and clear it when resolved. The host owns validation and the draft. Pass `size` (small, medium or large) and `disabled` to Field to apply them to both Label and Input.
+
+Input wraps Bits UI `Input.Root`. Bind `value` or use `onValueChange` to receive edits. Input supports text, search, password, email, tel and url. It uses automatic direction for free text and LTR for email, phone and URL values. Override `dir` when needed. Supply a visible Label or an accessible name when using Input independently.
