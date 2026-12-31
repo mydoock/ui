@@ -3,7 +3,7 @@ import { create } from 'storybook/theming'
 
 import './fonts.css'
 
-const fontBase = '"Nunito Sans Variable", "Estedad Variable", sans-serif'
+const fontBase = '"Nunito Sans", "Estedad", sans-serif'
 
 const managerThemes = {
   light: create({

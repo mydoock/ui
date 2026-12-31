@@ -3,7 +3,26 @@
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
 
+@layer base {
+  :root,
+  [lang]:lang(en) {
+    font-family: var(--type-family-en);
+  }
+
+  :root:lang(fa),
+  [lang]:lang(fa) {
+    font-family: var(--type-family-fa);
+  }
+
+  body {
+    font-size: var(--type-body-size);
+    line-height: var(--type-body-line);
+  }
+}
+
 @theme inline {
+  --font-weight-normal: var(--type-weight-regular);
+  --font-weight-semibold: var(--type-weight-semibold);
   --spacing-target: var(--size-target);
   --radius-control: var(--corner-radius-control);
   --radius-card: var(--corner-radius-card);
@@ -13,6 +32,12 @@
   --text-body--line-height: var(--type-body-line);
   --text-title: var(--type-title-size);
   --text-title--line-height: var(--type-title-line);
+  --text-input: var(--type-input-size);
+  --text-input--line-height: var(--type-input-line);
+  --text-section: var(--type-section-size);
+  --text-section--line-height: var(--type-section-line);
+  --text-heading: var(--type-heading-size);
+  --text-heading--line-height: var(--type-heading-line);
   --ease-motion: var(--motion-easing);
 
   --color-*: initial;

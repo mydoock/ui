@@ -342,6 +342,49 @@ try {
     return route.abort()
   })
 
+  await page.route('**/*.woff2', route => {
+    return route.abort()
+  })
+
+  for (const locale of ['en', 'fa']) {
+    await page.goto(
+      base +
+        `iframe.html?viewMode=story&id=tokens--typography&globals=language:${locale}`,
+    )
+
+    const sample = page.locator('main')
+    await sample.waitFor()
+    assert.equal(
+      await sample.locator('h1').innerText(),
+      locale === 'fa' ? 'تایپوگرافی' : 'Typography',
+    )
+    assert.deepEqual(
+      await sample.evaluate(async element => {
+        await document.fonts.ready
+
+        return Array.from(element.children, child => {
+          const style = getComputedStyle(child)
+
+          return [
+            style.fontSize,
+            style.lineHeight,
+            child.scrollWidth <= child.clientWidth,
+          ]
+        })
+      }),
+      [
+        ['28px', '42px', true],
+        ['22px', '36px', true],
+        ['16px', '28px', true],
+        ['15px', '30px', true],
+        ['13.5px', '24px', true],
+        ['12px', '20px', true],
+      ],
+    )
+  }
+
+  await page.unroute('**/*.woff2')
+
   for (const language of ['en', 'fa']) {
     for (const theme of ['light', 'dark']) {
       await page.goto(
@@ -364,13 +407,13 @@ try {
           return getComputedStyle(element).fontFamily
         }),
         language === 'fa'
-          ? '"Estedad Variable", Tahoma, sans-serif'
-          : '"Nunito Sans Variable", system-ui, sans-serif',
+          ? 'Estedad, "Nunito Sans", Tahoma, sans-serif'
+          : '"Nunito Sans", Estedad, system-ui, sans-serif',
       )
       const loadedFonts = await page.evaluate(async () => {
         const [latin, persian] = await Promise.all([
-          document.fonts.load('400 16px "Nunito Sans Variable"', 'Dook'),
-          document.fonts.load('400 16px "Estedad Variable"', 'رنگ'),
+          document.fonts.load('400 16px "Nunito Sans"', 'Dook'),
+          document.fonts.load('400 16px "Estedad"', 'رنگ'),
         ])
 
         return [latin.length, persian.length]

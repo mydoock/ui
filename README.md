@@ -15,6 +15,12 @@ Set `data-theme="light"` or `data-theme="dark"` on the document root for an expl
 
 The preset clears Tailwind’s default color palette and keeps its non-color utilities. It exposes semantic utilities such as `bg-surface-canvas`, `bg-surface-glass`, `text-foreground`, `text-link`, `border-border-default`, `bg-primary`, and `bg-success-background`. Import `preset.css` as the single entry point so its token layers stay together.
 
+## Typography
+
+Set `lang="fa" dir="rtl"` or `lang="en" dir="ltr"` on the document root. The host supplies translated labels and local Estedad and Nunito Sans faces at weights 400 and 600. Each language stack includes the other family for mixed text, followed by system fallbacks. The preset makes no font requests.
+
+Use `text-caption`, `text-body`, `text-input`, `text-title`, `text-section` and `text-heading`. At a 16 px root these render at 12, 13.5, 15, 16, 22 and 28 px respectively. The body defaults to `text-body`. See Tokens → Typography in Storybook.
+
 ## Button
 
 Use Svelte 5.33 or later with the preset above. Button renders a native button through Bits UI and defaults to `type="button"`, `variant="primary"` and `size="medium"`.

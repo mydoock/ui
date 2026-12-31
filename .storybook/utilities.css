@@ -4,14 +4,6 @@
 @source '../src/stories';
 @source '../src/**/*.stories.ts';
 
-:root {
-  font-family: 'Nunito Sans Variable', system-ui, sans-serif;
-}
-
-:root:lang(fa) {
-  font-family: 'Estedad Variable', Tahoma, sans-serif;
-}
-
 body.sb-show-main {
   background: var(--surface-canvas);
   color: var(--text-primary);
