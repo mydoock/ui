@@ -987,6 +987,137 @@ try {
   )
   await page.emulateMedia({ reducedMotion: 'no-preference' })
 
+  const radioStory =
+    base + 'iframe.html?viewMode=story&id=components-radiogroup--radio-group'
+  const radios = page.getByRole('radio')
+
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    await page.goto(
+      `${radioStory}&globals=theme:${theme};language:${language}&args=disableLight:true`,
+    )
+    const group = page.getByRole('radiogroup', {
+      name: language === 'fa' ? 'ظاهر' : 'Appearance',
+    })
+    await group.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.ok(await radios.nth(1).isDisabled())
+    assert.ok(
+      await group.locator('label').evaluateAll(rows => {
+        return rows.every(row => {
+          const edge =
+            getComputedStyle(row).direction === 'rtl' ? 'left' : 'right'
+          const circle = row.querySelector('input').getBoundingClientRect()
+          return (
+            row.offsetHeight >= 44 &&
+            row.scrollWidth <= row.clientWidth &&
+            Math.abs(circle[edge] - row.getBoundingClientRect()[edge]) < 1
+          )
+        })
+      }),
+    )
+    await page.screenshot({
+      path: `review/radio-group-${language}-${theme}.png`,
+    })
+    await page.keyboard.press('Tab')
+    assert.ok(
+      await radios.first().evaluate(input => {
+        return (
+          input.matches(':focus-visible') &&
+          getComputedStyle(input.closest('label')).outlineWidth === '2px'
+        )
+      }),
+    )
+    await page.keyboard.press('ArrowDown')
+    await page
+      .getByRole('radio', {
+        checked: true,
+        name: language === 'fa' ? 'تیره' : 'Dark',
+      })
+      .waitFor()
+    assert.equal(
+      await group.evaluate(element => {
+        const form = document.createElement('form')
+        form.append(element.cloneNode(true))
+        return new FormData(form).get('appearance')
+      }),
+      'dark',
+    )
+    await group.evaluate(element => {
+      element.after(document.createElement('button'))
+    })
+    await page.keyboard.press('Tab')
+    assert.equal(await group.locator(':focus').count(), 0)
+    await group.locator('label').first().click()
+    assert.ok(await radios.first().isChecked())
+  }
+
+  await page.goto(radioStory + '&args=value:none;required:true')
+  await radios.first().waitFor()
+  assert.ok(
+    await radios.first().evaluate(input => {
+      return input.validity.valueMissing
+    }),
+  )
+  assert.equal(await page.getByRole('radio', { checked: true }).count(), 0)
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('ArrowDown')
+  assert.ok(await radios.nth(1).isChecked())
+
+  await page.goto(radioStory + '&globals=motion:full')
+  await radios.first().waitFor()
+  const dot = page.locator('[data-radio-dot]')
+  const midway = await dot.evaluate(async element => {
+    const group = element.closest('[role=radiogroup]')
+    const start = element.getBoundingClientRect().top
+    group.querySelectorAll('input')[2].click()
+    await Promise.resolve()
+    await new Promise(resolve => {
+      requestAnimationFrame(resolve)
+    })
+    const moving = group.querySelector('[data-radio-dot]')
+    const [travel] = moving.getAnimations()
+    travel.pause()
+    travel.currentTime = 50
+    const position = moving.getBoundingClientRect().top
+    const end = group.querySelector(':checked').getBoundingClientRect().top
+    return {
+      start,
+      position,
+      end,
+      duration: travel.effect.getTiming().duration,
+    }
+  })
+  assert.equal(midway.duration, 210)
+  assert.ok(midway.start < midway.position && midway.position < midway.end)
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('ArrowUp')
+  assert.ok(await radios.nth(1).isChecked())
+  const restart = await dot.evaluate(element => {
+    const [travel] = element.getAnimations()
+    travel.pause()
+    travel.currentTime = 0
+    return element.getBoundingClientRect().top
+  })
+  assert.ok(Math.abs(restart - midway.position) < 1)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(
+    await dot.evaluate(element => {
+      return element.getAnimations().length
+    }),
+    0,
+  )
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(radioStory + '&globals=motion:reduce')
+  await radios.last().click()
+  assert.equal(
+    await dot.evaluate(element => {
+      return element.getAnimations().length
+    }),
+    0,
+  )
+
   const switchStory =
     base + 'iframe.html?viewMode=story&id=components-switch--switch'
   const preference = page.getByRole('switch')

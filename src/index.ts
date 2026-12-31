@@ -9,3 +9,10 @@ export type { IconProps, IconSize } from './icon/types.js'
 
 export { default as Switch } from './switch/Switch.svelte'
 export type { SwitchProps, SwitchSize } from './switch/types.js'
+
+export { default as RadioGroup } from './radio-group/RadioGroup.svelte'
+export type {
+  RadioGroupOption,
+  RadioGroupProps,
+  RadioGroupSize,
+} from './radio-group/types.js'
