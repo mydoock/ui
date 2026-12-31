@@ -26,3 +26,6 @@ export type {
 
 export { default as Link } from './link/Link.svelte'
 export type { LinkProps, LinkSize } from './link/types.js'
+
+export { default as Label } from './label/Label.svelte'
+export type { LabelProps, LabelSize } from './label/types.js'

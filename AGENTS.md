@@ -8,6 +8,14 @@ Style components and their examples with Tailwind utilities. Map shared tokens i
 
 Keep fonts, brand assets, stories and tooling outside the published package. Colocate exactly one centered Storybook story with each component. Expose meaningful configurations through Controls and use the shared theme and language globals. Run `pnpm format` and `pnpm check` before pushing. Use Conventional Commits with sentence-case subjects. Use `main` as the only long-lived branch. Releases use npm OIDC.
 
-Reserve `types.ts` for type-only exports. Packaging omits its empty JavaScript output. Keep Storybook helpers in the story file or a `stories/` directory and use `*.stories.ts`, `*.test.ts` or `*.spec.ts` for development entries.
+## Component folder structure
+
+Always use a flat `src/<kebab-case-name>/` folder with these three files, as in `src/radio-group/`.
+
+- `ComponentName.svelte` contains the component implementation.
+- `ComponentName.stories.ts` contains the single story, example markup, controls and all story helpers.
+- `types.ts` contains type-only exports. Packaging omits its empty JavaScript output.
+
+Do not create component subfolders, separate example components or companion story files. Reserve the top-level `src/stories/` for shared foundation stories. Use `*.test.ts` or `*.spec.ts` for test entries outside component folders. Check the folder against this layout before handing off a component.
 
 Expose implemented public components through named package exports alongside the Tailwind preset. Do not export unimplemented components.

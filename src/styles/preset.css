@@ -3,6 +3,7 @@
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
 @source '../icon/Icon.svelte';
+@source '../label/Label.svelte';
 @source '../link/Link.svelte';
 @source '../radio-group/RadioGroup.svelte';
 @source '../segmented-control/SegmentedControl.svelte';

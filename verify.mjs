@@ -1323,6 +1323,84 @@ try {
     0,
   )
 
+  const labelStory =
+    base + 'iframe.html?viewMode=story&id=components-label--label'
+  const label = page.locator('#storybook-root label')
+  const field = page.locator('#storybook-root input')
+  const labelViewport = page.viewportSize()
+  await page.setViewportSize({ width: 320, height: 240 })
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    const url = `${labelStory}&globals=language:${language};theme:${theme}`
+    await page.goto(url)
+    await label.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.equal(
+      await label.getAttribute('for'),
+      await field.getAttribute('id'),
+    )
+    assert.equal(
+      await label.evaluate(element => {
+        return getComputedStyle(element).direction
+      }),
+      language === 'fa' ? 'rtl' : 'ltr',
+    )
+    await page.screenshot({ path: `review/label-${language}-${theme}.png` })
+    await label.click()
+    assert.ok(
+      await field.evaluate(element => {
+        return element === document.activeElement
+      }),
+    )
+    await field.evaluate(element => {
+      element.type = 'checkbox'
+    })
+    await label.click()
+    assert.ok(await field.isChecked())
+    const marker = label.locator('[aria-hidden="true"]')
+    assert.equal(await marker.count(), 0)
+    await page.goto(url + '&args=required:true')
+    await marker.waitFor()
+    assert.equal((await marker.innerText()).trim(), '*')
+    assert.ok(
+      await field.evaluate(element => {
+        return element.required && element.validity.valueMissing
+      }),
+    )
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    await page.screenshot({
+      path: `review/label-${language}-${theme}-required.png`,
+    })
+    await marker.click()
+    assert.ok(
+      await field.evaluate(element => {
+        return element === document.activeElement
+      }),
+    )
+    await page.goto(url + '&args=size:small;disabled:true')
+    await label.click({ force: true })
+    assert.ok(await field.isDisabled())
+    assert.ok(
+      !(await field.evaluate(element => {
+        return element === document.activeElement
+      })),
+    )
+    await page.goto(url + '&args=size:large;label:' + 'A'.repeat(100))
+    await label.waitFor()
+    assert.ok(
+      await label.evaluate(element => {
+        return (
+          element.clientHeight >
+            parseFloat(getComputedStyle(element).lineHeight) &&
+          document.documentElement.scrollWidth <= window.innerWidth
+        )
+      }),
+    )
+  }
+  await page.setViewportSize(labelViewport)
+
   const linkStory = base + 'iframe.html?viewMode=story&id=components-link--link'
   const link = page.locator('#storybook-root a')
   for (const language of ['en', 'fa']) {

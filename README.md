@@ -158,3 +158,7 @@ Initialize `period` to the active mode. Arrow keys select an enabled option. Hom
 ## Link
 
 Use `<Link href="/help" indicator="arrow">Help</Link>` for standalone navigation. The default is medium with no indicator. Use small or large for caption or title text. The arrow follows reading direction. The external icon stays fixed and appears automatically for `target="_blank"`. Include a localized new-tab hint in the accessible name when opening another tab. Wrap URLs in `<bdi dir="ltr">` and user text in `<bdi>`.
+
+## Label
+
+Pair `<Label for="workspace-name" {disabled}>Workspace name</Label>` with `<input id="workspace-name" {disabled} />`. Pass `required` to both elements for mandatory fields. Label displays an asterisk and the control provides native validation and accessible required state. The control handles disabled behavior. Label only styles the text. Use small, medium (default) or large for caption, body or title sizing. Keep links and other actions outside the label.
