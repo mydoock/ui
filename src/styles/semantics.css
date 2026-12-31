@@ -85,6 +85,8 @@
   --type-weight-semibold: 600;
   --focus-width: 2px;
   --focus-offset: 2px;
+  --space-controls: 8px;
+  --space-card: 16px;
   --size-target: 44px;
   --motion-fast: 150ms;
   --motion-normal: 210ms;

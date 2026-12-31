@@ -23,6 +23,8 @@
 @theme inline {
   --font-weight-normal: var(--type-weight-regular);
   --font-weight-semibold: var(--type-weight-semibold);
+  --spacing-controls: var(--space-controls);
+  --spacing-card: var(--space-card);
   --spacing-target: var(--size-target);
   --radius-control: var(--corner-radius-control);
   --radius-card: var(--corner-radius-card);

@@ -450,6 +450,49 @@ try {
     }
   }
 
+  for (const language of ['en', 'fa']) {
+    await page.goto(
+      base +
+        `iframe.html?viewMode=story&id=tokens--spacing&globals=language:${language}`,
+    )
+    const card = page.getByRole('main')
+    await card.getByRole('button').first().waitFor()
+    const metrics = await card.evaluate(element => {
+      const buttons = Array.from(element.querySelectorAll('button'))
+      const [first, second, third] = buttons.map(button => {
+        return button.getBoundingClientRect()
+      })
+      const x = first.left + first.width / 2
+      const y = first.top + first.height / 2
+      return {
+        padding: getComputedStyle(element).padding,
+        heights: buttons.map(button => {
+          return button.offsetHeight
+        }),
+        horizontal: Math.abs(first.left - second.left) - first.width,
+        vertical: third.top - (y + 22),
+        edges: [-21, 21].every(offset => {
+          return document.elementFromPoint(x, y + offset) === buttons[0]
+        }),
+        clear: Array.from({ length: 8 }, (_, i) => {
+          return document
+            .elementFromPoint(x, Math.round(y) + 22 + i)
+            ?.closest('button')
+        }).every(hit => {
+          return !hit
+        }),
+      }
+    })
+    assert.deepEqual(metrics, {
+      padding: '16px',
+      heights: [40, 40, 44, 44, 52, 52],
+      horizontal: 8,
+      vertical: 8,
+      edges: true,
+      clear: true,
+    })
+  }
+
   const checkboxStory =
     base + 'iframe.html?viewMode=story&id=components-checkbox--checkbox'
   const checkbox = page.getByRole('checkbox').first()

@@ -21,6 +21,12 @@ Set `lang="fa" dir="rtl"` or `lang="en" dir="ltr"` on the document root. The hos
 
 Use `text-caption`, `text-body`, `text-input`, `text-title`, `text-section` and `text-heading`. At a 16 px root these render at 12, 13.5, 15, 16, 22 and 28 px respectively. The body defaults to `text-body`. See Tokens → Typography in Storybook.
 
+## Spacing and sizing
+
+Use `p-card` for 16 px card padding and `gap-controls` for 8 px between independent targets. Reserve at least 44 × 44 CSS pixels per action. For compact controls, center each in a `grid min-h-target min-w-target place-items-center` slot so neighboring hit areas stay separated. The slot reserves space. The control itself must accept clicks throughout the target.
+
+Small, medium and large Buttons pair caption, body and title text with minimum face heights of 40, 44 and 52 px at the default root size. Allow wrapping and growth in both languages. Checkbox marks align with the first line inside a clickable row. See Tokens → Spacing in Storybook.
+
 ## Button
 
 Use Svelte 5.33 or later with the preset above. Button renders a native button through Bits UI and defaults to `type="button"`, `variant="primary"` and `size="medium"`.
