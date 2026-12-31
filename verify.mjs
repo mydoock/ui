@@ -482,6 +482,69 @@ try {
         path: `review/radius-${language}-${theme}.png`,
         fullPage: true,
       })
+
+      await page.goto(
+        base +
+          `iframe.html?viewMode=story&id=tokens--materials&globals=language:${language};theme:${theme}`,
+      )
+      const glass = page.locator('.material-glass, .material-glass-elevated')
+      await glass.first().waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      await page.screenshot({
+        path: `review/materials-${language}-${theme}.png`,
+        fullPage: true,
+      })
+
+      async function readGlass() {
+        return glass.evaluateAll(elements => {
+          return elements.map(element => {
+            const style = getComputedStyle(element)
+            return [style.backgroundColor, style.backdropFilter]
+          })
+        })
+      }
+
+      const opaque = await page
+        .locator('.material-solid, .material-elevated')
+        .evaluateAll(elements => {
+          return elements.map(element => {
+            return [getComputedStyle(element).backgroundColor, 'none']
+          })
+        })
+      const normal = await readGlass()
+      assert.deepEqual(normal.slice(2), opaque)
+      assert.deepEqual(normal[0], [
+        theme === 'light'
+          ? 'rgba(255, 255, 255, 0.84)'
+          : 'rgba(23, 27, 32, 0.88)',
+        'blur(20px)',
+      ])
+      assert.deepEqual(normal[1], [
+        theme === 'light'
+          ? 'rgba(255, 255, 255, 0.96)'
+          : 'rgba(42, 48, 56, 0.96)',
+        'blur(20px)',
+      ])
+
+      const session = await page.context().newCDPSession(page)
+      await session.send('Emulation.setEmulatedMedia', {
+        features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+      })
+      assert.deepEqual(await readGlass(), [...opaque, ...opaque])
+      await session.send('Emulation.setEmulatedMedia', { features: [] })
+      await session.detach()
+      await page.emulateMedia({ forcedColors: 'active' })
+      const canvas = await page.locator('.material-scrim').evaluate(element => {
+        return getComputedStyle(element).backgroundColor
+      })
+      assert.match(canvas, /^rgb\(/)
+      assert.deepEqual(await readGlass(), Array(4).fill([canvas, 'none']))
+      await page.emulateMedia({ forcedColors: 'none' })
+      await glass.first().evaluate(element => {
+        element.append(document.querySelector('.material-glass-elevated'))
+      })
+      assert.deepEqual((await readGlass())[1], opaque[1])
     }
   }
 

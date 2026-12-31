@@ -102,3 +102,48 @@
   --color-info-background: var(--status-info-background);
   --color-info-border: var(--status-info-border);
 }
+
+@utility material-solid {
+  background-color: var(--surface-primary);
+}
+
+@utility material-subtle {
+  background-color: var(--surface-secondary);
+}
+
+@utility material-elevated {
+  background-color: var(--surface-elevated);
+}
+
+@utility material-scrim {
+  background-color: var(--overlay-scrim);
+
+  @media (forced-colors: active) {
+    background-color: Canvas;
+  }
+}
+
+@utility material-glass {
+  --material-tint: var(--surface-glass);
+  background-color: var(--surface-primary);
+  @apply material-backdrop;
+}
+
+@utility material-glass-elevated {
+  --material-tint: var(--surface-glass-elevated);
+  background-color: var(--surface-elevated);
+  @apply material-backdrop;
+}
+
+@utility material-backdrop {
+  @supports (backdrop-filter: blur(1px)) {
+    @media (prefers-reduced-transparency: no-preference) and (forced-colors: none) {
+      &[data-backdrop='controlled']:not(
+          :is(.material-glass, .material-glass-elevated) *
+        ) {
+        background-color: var(--material-tint);
+        backdrop-filter: blur(20px);
+      }
+    }
+  }
+}

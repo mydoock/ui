@@ -70,3 +70,20 @@ Use Node from `.nvmrc` and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`, t
 ## Releases
 
 Develop on `main`, the only long-lived branch. Husky checks staged files and Conventional Commits. Every main push runs CI and semantic-release. The release workflow publishes with npm OIDC and provenance, then deploys Storybook to GitHub Pages.
+
+## Materials
+
+Use `material-solid` for editing, `material-subtle` for groups, `material-elevated` for floating controls and `material-scrim` behind modals. Apply radius, elevation and text utilities separately.
+
+Use `material-glass` for widgets and `material-glass-elevated` for spatial controls. Both default to opaque. Set `data-backdrop="controlled"` on the glass element only when the layout knows the wallpaper is suitable. Remove the attribute when switching to an unknown background. Raw background color utilities provide no fallback logic.
+
+```html
+<div
+  class="material-glass rounded-card p-card text-foreground"
+  data-backdrop="controlled"
+>
+  …
+</div>
+```
+
+The preset enables 20 px blur only when supported, outside forced colors and with no reduced transparency preference. Keep glass layers separate. Nested glass utilities fall back to opaque. Avoid animating the filter.
