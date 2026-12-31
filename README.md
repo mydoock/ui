@@ -21,6 +21,19 @@ Set `lang="fa" dir="rtl"` or `lang="en" dir="ltr"` on the document root. The hos
 
 Use `text-caption`, `text-body`, `text-input`, `text-title`, `text-section` and `text-heading`. At a 16 px root these render at 12, 13.5, 15, 16, 22 and 28 px respectively. The body defaults to `text-body`. See Tokens → Typography in Storybook.
 
+## Bilingual layout
+
+Update `lang` and `dir` on the same host element. Keep one DOM tree with stable keys. Change labels in place so the current editor, draft, selection and scroll container survive. Avoid moving focus back into an editor when the user deliberately moved to a language control.
+
+Use `text-start`, `ms-auto`, `ps-3` and `border-s-2` for alignment, spacing and accents. Keep DOM reading order. Reserve physical coordinates for measured transforms and the fixed right desktop dock. Mirror only logical navigation glyphs.
+
+- Let interface labels inherit direction. Use `<bdi dir="auto">{title}</bdi>` for inline user text and `dir="auto"` on free-text fields. Preserve typed digits, punctuation and spelling.
+- Wrap URLs, domains, email addresses, codes and shortcut sequences in `<bdi dir="ltr">`. Preserve brand direction and set `lang` when known. Keep surrounding sentence punctuation outside the isolated value.
+- Format generated dates and numbers in the host locale. Isolate the formatted text and keep machine-readable values stable.
+- Use `min-w-0` and `wrap-anywhere` for long values. Preserve the full copyable string. Truncate only when a component explicitly requires it.
+
+Try Tokens → Bilingual. Change the title and URL in Controls, edit the note and switch languages. The example uses `[overflow-anchor:none]` on the textarea to prevent font changes from shifting its scroll position.
+
 ## Spacing and sizing
 
 Use `p-card` for 16 px card padding and `gap-controls` for 8 px between independent targets. Reserve at least 44 × 44 CSS pixels per action. For compact controls, center each in a `grid min-h-target min-w-target place-items-center` slot so neighboring hit areas stay separated. The slot reserves space. The control itself must accept clicks throughout the target.

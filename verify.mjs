@@ -620,6 +620,15 @@ try {
     await page.waitForFunction(() => {
       return document.querySelector('[role=group] span')?.offsetWidth > 0
     })
+    // Font swaps can resize the labels before the observer positions the indicator.
+    await page.evaluate(async () => {
+      await document.fonts.ready
+      await new Promise(resolve => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(resolve)
+        })
+      })
+    })
     await checkPosition(0)
 
     const viewport = page.viewportSize()
@@ -746,6 +755,119 @@ try {
         }),
         false,
       )
+    }
+  }
+
+  const note = 'متن ۱۲۳ — Dook 456!\n'.repeat(30)
+
+  for (const language of ['en', 'fa']) {
+    const rtl = language === 'fa'
+    for (const theme of ['light', 'dark']) {
+      const story =
+        base +
+        `iframe.html?viewMode=story&id=tokens--bilingual&globals=language:${language};theme:${theme}`
+      await page.goto(story)
+      const editor = page.getByRole('textbox', {
+        name: rtl ? 'یادداشت' : 'Note',
+      })
+      await editor.waitFor()
+      await page.evaluate(() => {
+        return document.fonts.ready
+      })
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      await page.screenshot({
+        path: `review/bilingual-${language}-${theme}.png`,
+      })
+      assert.equal(
+        await page.locator('main').evaluate(element => {
+          return getComputedStyle(element).direction
+        }),
+        rtl ? 'rtl' : 'ltr',
+      )
+      assert.equal(
+        await page.locator('h1 bdi').evaluate(element => {
+          return getComputedStyle(element).direction
+        }),
+        'rtl',
+      )
+      assert.equal(
+        await page.locator('bdi[dir=ltr]').evaluateAll(values => {
+          return values.every(value => {
+            return getComputedStyle(value).direction === 'ltr'
+          })
+        }),
+        true,
+      )
+      assert.equal(
+        await page.locator('footer bdi').first().textContent(),
+        rtl ? '۳۲' : '32',
+      )
+      await page.keyboard.press('Tab')
+      await checkFocus(editor)
+      assert.equal(
+        await editor.evaluate(element => {
+          return getComputedStyle(element).direction
+        }),
+        'ltr',
+      )
+      assert.equal(
+        await page.locator('main p bdi').textContent(),
+        'https://example.org/design/workspace?version=2&view=notes#layout',
+      )
+      assert.equal(
+        await page.locator('time').getAttribute('datetime'),
+        '2026-12-31',
+      )
+      await editor.fill(note)
+      assert.equal(
+        await editor.evaluate(element => {
+          return getComputedStyle(element).direction
+        }),
+        'rtl',
+      )
+      await editor.evaluate(element => {
+        element.setSelectionRange(55, 62, 'backward')
+        element.scrollTop = 42
+      })
+      // Change the host language without transferring focus to the manager toolbar.
+      await editor.evaluate((element, isRtl) => {
+        document.documentElement.lang = isRtl ? 'en' : 'fa'
+        document.documentElement.dir = isRtl ? 'ltr' : 'rtl'
+      }, rtl)
+      await page.evaluate(() => {
+        return document.fonts.ready
+      })
+      await checkFocus(editor)
+      assert.deepEqual(
+        await editor.evaluate(element => {
+          return [
+            element.value,
+            element.selectionStart,
+            element.selectionEnd,
+            element.selectionDirection,
+            element.scrollTop,
+          ]
+        }),
+        [note, 55, 62, 'backward', 42],
+      )
+      const longTitle = 'Dook'.repeat(45)
+      await page.setViewportSize({ width: 320, height: 720 })
+      await page.goto(story + '&args=title:' + longTitle)
+      await editor.waitFor()
+      assert.equal(await page.getByRole('heading').textContent(), longTitle)
+      await page.evaluate(() => {
+        document.documentElement.style.fontSize = '200%'
+      })
+      assert.ok(
+        await page.evaluate(() => {
+          return (
+            document.documentElement.scrollWidth <= innerWidth &&
+            document.querySelector('main').getBoundingClientRect().top >= 0
+          )
+        }),
+      )
+      await page.setViewportSize({ width: 390, height: 720 })
     }
   }
 
@@ -1131,6 +1253,42 @@ try {
     path: 'review/manager-light.png',
     fullPage: true,
   })
+
+  await managerPage.goto(base + '?path=/story/tokens--bilingual')
+  const previewFrame = managerPage.frameLocator('#storybook-preview-iframe')
+  const editor = previewFrame.getByRole('textbox')
+  await editor.fill(note)
+  await editor.evaluate(element => {
+    element.setSelectionRange(55, 62, 'backward')
+    element.scrollTop = 42
+  })
+  const original = await editor.elementHandle()
+  for (const [from, to, lang] of [
+    ['English', 'Persian', 'fa'],
+    ['Persian', 'English', 'en'],
+  ]) {
+    await managerPage.getByRole('button', { name: 'Language ' + from }).click()
+    const option = managerPage.getByRole('option', { name: to })
+    await option.waitFor()
+    await option.click()
+    await previewFrame.locator('html[lang="' + lang + '"]').waitFor()
+    await previewFrame
+      .getByRole('textbox', { name: lang === 'fa' ? 'یادداشت' : 'Note' })
+      .waitFor()
+    assert.deepEqual(
+      await original.evaluate(element => {
+        return [
+          element.isConnected,
+          element.value,
+          element.selectionStart,
+          element.selectionEnd,
+          element.selectionDirection,
+          element.scrollTop,
+        ]
+      }),
+      [true, note, 55, 62, 'backward', 42],
+    )
+  }
 
   assert.deepEqual(errors, [])
 } finally {
