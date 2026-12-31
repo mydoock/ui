@@ -591,6 +591,83 @@ try {
     })
   }
 
+  for (const language of ['en', 'fa']) {
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.goto(
+      base +
+        'iframe.html?viewMode=story&id=tokens--motion&globals=language:' +
+        language,
+    )
+    const track = page.getByRole('group')
+    const choices = track.getByRole('button')
+    const indicator = track.locator('span')
+    await choices.first().waitFor()
+
+    async function checkPosition(index) {
+      const expected = await choices.nth(index).boundingBox()
+      const actual = await indicator.boundingBox()
+
+      assert.ok(Math.abs(expected.x - actual.x) < 1)
+      assert.ok(Math.abs(expected.width - actual.width) < 1)
+    }
+
+    async function hasMotion() {
+      return indicator.evaluate(element => {
+        return element.getAnimations().length > 0
+      })
+    }
+
+    await page.waitForFunction(() => {
+      return document.querySelector('[role=group] span')?.offsetWidth > 0
+    })
+    await checkPosition(0)
+
+    const viewport = page.viewportSize()
+
+    await choices.last().click()
+    await page.setViewportSize({
+      width: viewport.width + 10,
+      height: viewport.height,
+    })
+    await page.evaluate(async () => {
+      await new Promise(resolve => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(resolve)
+        })
+      })
+    })
+    await checkPosition(2)
+    await page.setViewportSize(viewport)
+    await choices.first().click()
+
+    for (const source of ['system', 'saved']) {
+      await choices.last().click()
+      assert.ok(await hasMotion())
+      await choices.nth(1).click()
+      if (source === 'system') {
+        await page.emulateMedia({ reducedMotion: 'reduce' })
+      } else {
+        await page.evaluate(() => {
+          document.documentElement.dataset.motion = 'reduce'
+        })
+      }
+
+      assert.equal(await hasMotion(), false)
+      await checkPosition(1)
+      assert.equal(await choices.nth(1).getAttribute('aria-pressed'), 'true')
+      await choices.first().click()
+      await checkPosition(0)
+      await page.emulateMedia({ reducedMotion: 'no-preference' })
+    }
+
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await choices.last().click()
+    await checkPosition(2)
+    assert.equal(await hasMotion(), false)
+  }
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+
   const checkboxStory =
     base + 'iframe.html?viewMode=story&id=components-checkbox--checkbox'
   const checkbox = page.getByRole('checkbox').first()
@@ -738,7 +815,10 @@ try {
   await page.mouse.down()
   await page.waitForFunction(() => {
     const element = document.querySelector('#storybook-root button')
-    return getComputedStyle(element).scale === '0.975'
+    return (
+      getComputedStyle(element.firstElementChild).scale === '0.965' &&
+      getComputedStyle(element).scale === 'none'
+    )
   })
   await page.mouse.up()
 
@@ -790,6 +870,18 @@ try {
       )
     }),
     false,
+  )
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(
+    playground + '&globals=motion:reduce&args=label:Save;loading:true',
+  )
+  await button.waitFor()
+  assert.equal(
+    await button.evaluate(element => {
+      return element.getAnimations({ subtree: true }).length
+    }),
+    0,
   )
 
   const managerPage = await browser.newPage({

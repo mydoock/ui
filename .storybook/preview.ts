@@ -15,6 +15,17 @@ export const globalTypes: Preview['globalTypes'] = {
       ],
     },
   },
+  motion: {
+    description: 'Dook motion preference',
+    toolbar: {
+      icon: 'timer',
+      dynamicTitle: true,
+      items: [
+        { value: 'system', title: 'System' },
+        { value: 'reduce', title: 'Reduced' },
+      ],
+    },
+  },
   theme: {
     description: 'Theme',
     toolbar: {
@@ -28,7 +39,11 @@ export const globalTypes: Preview['globalTypes'] = {
   },
 }
 
-export const initialGlobals = { language: 'en', theme: 'dark' }
+export const initialGlobals = {
+  language: 'en',
+  theme: 'dark',
+  motion: 'system',
+}
 
 export const parameters = {
   layout: 'centered',
@@ -43,6 +58,8 @@ export const decorators: Preview['decorators'] = [
 
     root.lang = persian ? 'fa' : 'en'
     root.dir = persian ? 'rtl' : 'ltr'
+    root.dataset.motion =
+      context.globals.motion === 'reduce' ? 'reduce' : 'system'
     root.dataset.theme = context.globals.theme === 'dark' ? 'dark' : 'light'
 
     return story()

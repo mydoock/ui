@@ -50,6 +50,12 @@ Pass decorative SVGs as `leading` or `trailing` snippets. Icon-only buttons requ
 
 Use `disabled` for unavailable actions. During a request, `loading` preserves the accessible name and focus while blocking repeat clicks. Announce progress and results in a nearby localized `role="status"` region. Guard the form submission handler as well when other controls can submit the same form.
 
+## Motion
+
+Set `data-motion="reduce"` on the document root when the saved preference requests reduced motion. Use `data-motion="system"` otherwise. The Tailwind variant `dook-motion:` enables motion only when both the system and Dook allow it. Keep the final state outside the variant. Apply the variant to transitions, animation utilities and decorative transforms.
+
+Try Tokens → Motion in Storybook. Switch between System and Reduced in the toolbar or change the operating system preference during selection.
+
 ## Token structure
 
 - `src/styles/primitives.css` contains neutral and status color ramps. The accent uses neutral endpoints rather than a separate brand hue.

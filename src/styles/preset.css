@@ -3,7 +3,30 @@
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
 
+@custom-variant dook-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(:root:not([data-motion='reduce']) *) {
+      @slot;
+    }
+  }
+}
+
 @layer base {
+  /* Removing duration alone leaves in-flight transitions running. */
+  :root[data-motion='reduce'] *,
+  :root[data-motion='reduce'] *::before,
+  :root[data-motion='reduce'] *::after {
+    transition-property: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-property: none;
+    }
+  }
+
   :root,
   [lang]:lang(en) {
     font-family: var(--type-family-en);

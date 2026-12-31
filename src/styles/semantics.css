@@ -92,6 +92,7 @@
   --space-controls: 8px;
   --space-card: 16px;
   --size-target: 44px;
+  --motion-press: 90ms;
   --motion-fast: 150ms;
   --motion-normal: 210ms;
   --motion-reduced: 0ms;

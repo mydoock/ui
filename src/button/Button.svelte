@@ -51,10 +51,10 @@
   }
 
   const fade =
-    'motion-safe:transition motion-safe:duration-(--motion-fast) motion-safe:ease-motion'
+    'dook-motion:transition dook-motion:duration-(--motion-fast) dook-motion:ease-motion'
 
   const icon =
-    'grid shrink-0 place-items-center [&_svg]:size-full motion-safe:starting:scale-82 motion-safe:starting:opacity-0'
+    'grid shrink-0 place-items-center [&_svg]:size-full dook-motion:starting:scale-82 dook-motion:starting:opacity-0'
 </script>
 
 <script lang="ts">
@@ -100,10 +100,10 @@
   aria-busy={loading || attributes['aria-busy']}
   aria-disabled={loading || attributes['aria-disabled']}
   class={[
-    'inline-grid max-w-full touch-manipulation appearance-none place-items-center border py-1 text-center align-middle font-semibold',
+    'group/button inline-grid max-w-full touch-manipulation appearance-none place-items-center border py-1 text-center align-middle font-semibold',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring forced-colors:border-[ButtonText]',
     'disabled:cursor-not-allowed disabled:border-transparent disabled:bg-interactive-disabled disabled:text-interactive-disabled-foreground',
-    'motion-safe:transition motion-safe:duration-(--motion-normal) motion-safe:ease-motion',
+    'dook-motion:transition dook-motion:duration-(--motion-fast) dook-motion:ease-motion',
     variants[variant].base,
     sizes[size].base,
     iconOnly ? ['px-1', sizes[size].iconWidth] : sizes[size].padding,
@@ -112,7 +112,7 @@
       (loading
         ? 'cursor-progress'
         : [
-            'cursor-pointer motion-safe:active:scale-[0.975] motion-safe:active:duration-80',
+            'cursor-pointer dook-motion:active:duration-(--motion-press)',
             variants[variant].interaction,
           ]),
     className,
@@ -127,7 +127,10 @@
     class={[
       'pointer-events-none col-start-1 row-start-1 inline-flex min-w-0 max-w-full items-center justify-center gap-2',
       fade,
-      loading && 'opacity-0 motion-safe:scale-92',
+      !disabled &&
+        !loading &&
+        'dook-motion:group-active/button:scale-[0.965] dook-motion:group-active/button:duration-(--motion-press)',
+      loading && 'opacity-0 dook-motion:scale-92',
     ]}
   >
     {#if leading}
@@ -153,8 +156,8 @@
       sizes[size].glyph,
       fade,
       loading
-        ? 'motion-safe:animate-spin motion-safe:[animation-duration:750ms]'
-        : 'opacity-0 motion-safe:scale-50',
+        ? 'dook-motion:animate-spin dook-motion:[animation-duration:750ms]'
+        : 'opacity-0 dook-motion:scale-50',
     ]}
     aria-hidden="true"
   ></span>

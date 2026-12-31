@@ -6,7 +6,7 @@
   }
 
   const motion =
-    'motion-safe:transition motion-safe:duration-(--motion-normal) motion-safe:ease-motion'
+    'dook-motion:transition dook-motion:duration-(--motion-fast) dook-motion:ease-motion'
 </script>
 
 <script lang="ts">
@@ -62,7 +62,7 @@
         class={[
           'grid place-items-center border text-on-accent forced-colors:border-current',
           'group-aria-invalid/checkbox:border-error group-aria-invalid/checkbox:ring-1 group-aria-invalid/checkbox:ring-error',
-          'motion-safe:group-enabled/checkbox:group-not-data-readonly/checkbox:group-active/checkbox:scale-90 motion-safe:group-active/checkbox:duration-80',
+          'dook-motion:group-enabled/checkbox:group-not-data-readonly/checkbox:group-active/checkbox:scale-90 dook-motion:group-active/checkbox:duration-(--motion-press)',
           sizes[size].face,
           motion,
           selected
@@ -85,9 +85,8 @@
             stroke-dasharray="1"
             stroke-dashoffset={checked && !indeterminate ? 0 : 1}
             class={[
-              'origin-center motion-safe:transition-[stroke-dashoffset,scale,opacity] motion-safe:duration-(--motion-normal) motion-safe:ease-motion',
-              (!checked || indeterminate) &&
-                'scale-75 opacity-0 motion-safe:duration-(--motion-fast)',
+              'origin-center dook-motion:transition-[stroke-dashoffset,scale,opacity] dook-motion:duration-(--motion-fast) dook-motion:ease-motion',
+              (!checked || indeterminate) && 'scale-70 opacity-0',
             ]}
           />
           <path
