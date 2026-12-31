@@ -1118,6 +1118,81 @@ try {
     0,
   )
 
+  const segmentStory =
+    base +
+    'iframe.html?viewMode=story&id=components-segmentedcontrol--segmented-control'
+  const surface = page.locator('[data-segment-indicator]')
+  const segmentViewport = page.viewportSize()
+  await page.setViewportSize({ width: 390, height: 320 })
+
+  for (const language of ['en', 'fa']) {
+    const rtl = language === 'fa'
+    const theme = rtl ? 'dark' : 'light'
+    await page.goto(
+      `${segmentStory}&globals=theme:${theme};language:${language};motion:reduce&args=value:dark;icons:${!rtl}`,
+    )
+    const group = page.getByRole('radiogroup', {
+      name: rtl ? 'ظاهر' : 'Appearance',
+    })
+    await group.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    await page.screenshot({
+      path: `review/segmented-control-${language}-${theme}.png`,
+    })
+    await page.keyboard.press('Tab')
+    assert.ok(
+      await radios.nth(1).evaluate(input => {
+        return (
+          input.matches(':focus-visible') &&
+          getComputedStyle(input.closest('label')).outlineWidth === '2px'
+        )
+      }),
+    )
+    await page.keyboard.press(rtl ? 'ArrowLeft' : 'ArrowRight')
+    assert.ok(await radios.last().isChecked())
+    await page.keyboard.press('Home')
+    assert.ok(await radios.first().isChecked())
+    await page.keyboard.press('End')
+    assert.ok(await radios.last().isChecked())
+    assert.ok(
+      await surface.evaluate(element => {
+        return (
+          element.getAnimations().length === 0 &&
+          element.parentElement.offsetHeight >= 44 &&
+          element.offsetHeight === 28 &&
+          element.parentElement.querySelector('input:checked')?.value ===
+            'system'
+        )
+      }),
+    )
+    await group.locator('label').first().click()
+    assert.ok(await radios.first().isChecked())
+  }
+
+  await page.goto(
+    segmentStory + '&globals=motion:full&args=value:light;disableDark:true',
+  )
+  await surface.waitFor()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('ArrowRight')
+  assert.ok(await radios.last().isChecked())
+  assert.equal(
+    await surface.evaluate(element => {
+      return element.getAnimations()[0]?.effect.getTiming().duration
+    }),
+    210,
+  )
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  assert.equal(
+    await surface.evaluate(element => {
+      return element.getAnimations().length
+    }),
+    0,
+  )
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.setViewportSize(segmentViewport)
+
   const switchStory =
     base + 'iframe.html?viewMode=story&id=components-switch--switch'
   const preference = page.getByRole('switch')

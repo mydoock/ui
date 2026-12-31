@@ -4,6 +4,7 @@
 @source '../checkbox/Checkbox.svelte';
 @source '../icon/Icon.svelte';
 @source '../radio-group/RadioGroup.svelte';
+@source '../segmented-control/SegmentedControl.svelte';
 @source '../switch/Switch.svelte';
 
 @utility dook-focus {

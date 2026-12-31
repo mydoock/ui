@@ -16,3 +16,10 @@ export type {
   RadioGroupProps,
   RadioGroupSize,
 } from './radio-group/types.js'
+
+export { default as SegmentedControl } from './segmented-control/SegmentedControl.svelte'
+export type {
+  SegmentedControlOption,
+  SegmentedControlProps,
+  SegmentedControlSize,
+} from './segmented-control/types.js'

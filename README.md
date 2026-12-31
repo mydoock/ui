@@ -135,3 +135,22 @@ Use a Switch for a preference that takes effect immediately. The whole row toggl
 ```
 
 The host owns persistence. On failure, restore the saved value and explain the error. Use `onCheckedChange` to handle user changes.
+
+## SegmentedControl
+
+Use a short set of mutually exclusive modes. Give the group a localized accessible label and each option a unique, stable, nonempty value.
+
+```svelte
+<SegmentedControl
+  label="Period"
+  name="period"
+  options={[
+    { value: 'day', label: 'Day' },
+    { value: 'week', label: 'Week' },
+    { value: 'month', label: 'Month' },
+  ]}
+  bind:value={period}
+/>
+```
+
+Initialize `period` to the active mode. Arrow keys select an enabled option. Home and End select the first and last enabled options in reading order. Use `onValueChange` for user changes. Allow at least 44 px per segment plus 4 px for the track padding. Pass a Lucide component as an option’s `icon` to show a glyph in place of its label. The localized label remains the accessible name.
