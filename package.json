@@ -1,0 +1,130 @@
+{
+  "name": "@mydook/ui",
+  "version": "0.1.1",
+  "type": "module",
+  "packageManager": "pnpm@10.32.1",
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js"
+    },
+    "./icons": {
+      "types": "./dist/types/icons.d.ts",
+      "svelte": "./dist/src/icons.js"
+    },
+    "./styles.css": "./dist/src/styles.css",
+    "./tokens.css": "./dist/src/tokens.css"
+  },
+  "peerDependencies": {
+    "svelte": "^5.64.0"
+  },
+  "scripts": {
+    "build": "tailwindcss -i src/styles.css -o src/lib/styles.css --minify && svelte-package -i src/lib",
+    "storybook": "pnpm build && storybook dev --disable-telemetry",
+    "build-storybook": "storybook build --disable-telemetry",
+    "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
+    "test": "node --test release/*.test.mjs && pnpm build && pnpm build-storybook && node verify.mjs",
+    "lint": "oxlint --deny-warnings .",
+    "format": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "prepare": "husky 1>&2",
+    "release": "semantic-release",
+    "prepack": "pnpm build",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@lucide/svelte": "1.98.0",
+    "bits-ui": "2.24.5",
+    "tailwind-merge": "3.7.3",
+    "tailwind-variants": "4.2.2"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "11.1.2",
+    "@storybook/svelte-vite": "11.1.2",
+    "@sveltejs/package": "4.0.1",
+    "@sveltejs/vite-plugin-svelte": "7.4.0",
+    "@tailwindcss/cli": "4.3.5",
+    "@tailwindcss/vite": "4.3.5",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1",
+    "storybook": "11.1.2",
+    "svelte": "5.64.0",
+    "svelte-check": "4.8.2",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "@semantic-release/commit-analyzer": "14.0.0",
+    "@semantic-release/github": "13.0.2",
+    "@semantic-release/npm": "14.0.1",
+    "@semantic-release/release-notes-generator": "15.0.1",
+    "conventional-changelog-conventionalcommits": "10.4.3",
+    "husky": "9.1.7",
+    "lint-staged": "17.7.1",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "semantic-release": "26.0.3",
+    "@mydook/ts-rules": "1.0.0"
+  },
+  "description": "Bilingual Svelte controls and design tokens for Dook",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mydoock/ui.git"
+  },
+  "engines": {
+    "node": ">=26.13.1 <27",
+    "pnpm": "10.32.1"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ],
+    "rules": {
+      "body-max-line-length": [
+        2,
+        "always",
+        100
+      ],
+      "subject-case": [
+        2,
+        "always",
+        "sentence-case"
+      ],
+      "type-enum": [
+        2,
+        "always",
+        [
+          "feat",
+          "fix",
+          "docs",
+          "style",
+          "refactor",
+          "perf",
+          "test",
+          "build",
+          "ci",
+          "chore",
+          "revert"
+        ]
+      ]
+    }
+  },
+  "lint-staged": {
+    "*.{css,html,json,md,yml,yaml}": [
+      "oxfmt --write"
+    ],
+    "*.{js,jsx,ts,tsx,cjs,cts,mjs,mts,svelte}": [
+      "oxfmt --write",
+      "oxlint --deny-warnings"
+    ]
+  }
+}

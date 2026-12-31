@@ -1,0 +1,53 @@
+<script lang="ts">
+  import type { Snippet } from 'svelte'
+
+  import { Dialog } from 'bits-ui'
+  import { tv } from 'tailwind-variants'
+
+  import { Close } from './icons.js'
+
+  let {
+    title,
+    close,
+    trigger,
+    children,
+    open = $bindable(false),
+  }: {
+    title: string
+    close: string
+    trigger: Snippet
+    children: Snippet
+    open?: boolean
+  } = $props()
+
+  const { action, panel, header } = tv({
+    slots: {
+      action:
+        'dook-control dook-quiet inline-flex items-center justify-center rounded-full',
+      panel: 'dook-panel fixed grid gap-4 p-6',
+      header: 'flex items-center justify-between gap-2',
+    },
+  })()
+</script>
+
+<Dialog.Root bind:open>
+  <Dialog.Trigger class={action()} aria-label={title}>
+    {@render trigger()}
+  </Dialog.Trigger>
+
+  <Dialog.Portal>
+    <Dialog.Overlay class="fixed inset-0 bg-black/50" />
+
+    <Dialog.Content class={panel()} aria-describedby={undefined}>
+      <div class={header()}>
+        <Dialog.Title>{title}</Dialog.Title>
+
+        <Dialog.Close class={action()} aria-label={close}>
+          <Close aria-hidden="true" size={20} strokeWidth={1.75} />
+        </Dialog.Close>
+      </div>
+
+      {@render children()}
+    </Dialog.Content>
+  </Dialog.Portal>
+</Dialog.Root>
