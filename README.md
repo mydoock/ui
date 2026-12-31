@@ -27,20 +27,28 @@ Use `p-card` for 16 px card padding and `gap-controls` for 8 px between independ
 
 Small, medium and large Buttons pair caption, body and title text with minimum face heights of 40, 44 and 52 px at the default root size. Allow wrapping and growth in both languages. Checkbox marks align with the first line inside a clickable row. See Tokens → Spacing in Storybook.
 
+## Icon
+
+Install `@lucide/svelte` in the host and pass individual components to `Icon`. Choose 16, 18 (default), 20 or 24 px with `size`. Button sets its own icon slot size. Icons inherit text color and use a 1.75 stroke.
+
+Use `<Icon glyph={ArrowRight} mirrorInRtl />` for forward navigation. Leave mirroring off for fixed directions and symbols such as Search. Icons are decorative. Give the action a localized name or supply equivalent text for standalone information.
+
 ## Button
 
 Use Svelte 5.33 or later with the preset above. Button renders a native button through Bits UI and defaults to `type="button"`, `variant="primary"` and `size="medium"`.
 
 ```svelte
 <script lang="ts">
-  import { Button } from '@mydook/ui'
+  import { Plus } from '@lucide/svelte'
+
+  import { Button, Icon } from '@mydook/ui'
 
   let pending = $state(false)
 </script>
 
 <Button type="submit" loading={pending}>Save changes</Button>
 <Button variant="ghost" size="small" iconOnly aria-label="Add item">
-  <span>+</span>
+  <Icon glyph={Plus} />
 </Button>
 ```
 

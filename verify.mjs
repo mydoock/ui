@@ -668,6 +668,51 @@ try {
 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
 
+  const iconStory = base + 'iframe.html?viewMode=story&id=components-icon--icon'
+  const glyph = page.locator('#storybook-root svg')
+
+  for (const language of ['en', 'fa']) {
+    for (const theme of ['light', 'dark']) {
+      for (const size of [16, 18, 20, 24]) {
+        const args =
+          size === 18 ? '' : `&args=size:${size};mirrorInRtl:false;glyph:Search`
+        await page.goto(
+          `${iconStory}&globals=language:${language};theme:${theme}${args}`,
+        )
+        await glyph.waitFor()
+        const bounds = await glyph.boundingBox()
+        assert.deepEqual([bounds.width, bounds.height], [size, size])
+        assert.equal(await glyph.getAttribute('aria-hidden'), 'true')
+        assert.equal(await glyph.getAttribute('focusable'), 'false')
+        assert.equal(await glyph.getAttribute('stroke-width'), '1.75')
+        assert.ok(
+          await glyph.evaluate(element => {
+            return (
+              getComputedStyle(element).stroke ===
+              getComputedStyle(element.parentElement).color
+            )
+          }),
+        )
+        assert.equal(
+          await glyph.evaluate(element => {
+            return getComputedStyle(element).scale.startsWith('-1')
+          }),
+          language === 'fa' && size === 18,
+        )
+        assert.equal(
+          await glyph.evaluate(
+            (element, direction) => {
+              element.parentElement.dir = direction
+              return getComputedStyle(element).scale.startsWith('-1')
+            },
+            language === 'fa' ? 'ltr' : 'rtl',
+          ),
+          language === 'en' && size === 18,
+        )
+      }
+    }
+  }
+
   const checkboxStory =
     base + 'iframe.html?viewMode=story&id=components-checkbox--checkbox'
   const checkbox = page.getByRole('checkbox').first()
@@ -802,6 +847,19 @@ try {
         }
         if (args.includes('icon:only')) {
           assert.equal(box.width, box.height)
+          const arrow = button.locator('svg')
+          assert.equal(
+            await arrow.evaluate(element => {
+              return parseFloat(getComputedStyle(element).width)
+            }),
+            args.includes('small') ? 16 : 18,
+          )
+          assert.equal(
+            await arrow.evaluate(element => {
+              return getComputedStyle(element).scale.startsWith('-1')
+            }),
+            language === 'fa',
+          )
           assert.equal(
             await button.getAttribute('aria-label'),
             language === 'fa' ? 'ادامه' : 'Continue',

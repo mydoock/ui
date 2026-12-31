@@ -2,6 +2,7 @@
 
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
+@source '../icon/Icon.svelte';
 
 @custom-variant dook-motion {
   @media (prefers-reduced-motion: no-preference) {
@@ -12,6 +13,16 @@
 }
 
 @layer base {
+  /* Nested language regions can override the document direction. */
+  :root,
+  [dir='ltr'] {
+    --dook-inline-direction: 1;
+  }
+
+  [dir='rtl'] {
+    --dook-inline-direction: -1;
+  }
+
   /* Removing duration alone leaves in-flight transitions running. */
   :root[data-motion='reduce'] *,
   :root[data-motion='reduce'] *::before,
