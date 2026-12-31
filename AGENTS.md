@@ -1,5 +1,15 @@
 # Dook UI
 
+**Before creating or modifying any UI, read and follow the [Dook UI design specification](docs/design-system/README.md) and its linked chapters.** This includes components, tokens, styles and Storybook examples. Check the current component contract, distinguish proposed patterns from shipped APIs and complete the agent checklist before handoff.
+
+**Mandatory UI priorities, in order**
+
+1. Apple-inspired interaction quality and clarity, especially macOS and iOS.
+2. Morphing-first continuity for related states and surfaces.
+3. Compactness and information density.
+
+Accessibility and functional correctness are prerequisites. Apply the [review checklist](docs/design-system/delivery.md) in this order and explain conflicts before handoff.
+
 Always follow the [Google TypeScript Style Guide](https://google.github.io/styleguide/tsguide.html). Use named exports when public runtime exports are introduced. Use descriptive names, explicit public types, braced control flow and block arrows. Separate top-level declarations and independent operations with a blank line. Use the pinned @mydook/ts-rules presets for formatting and linting.
 
 The package provides semantic tokens and a Tailwind preset. Keep primitives in `primitives.css`, semantic theme roles in `semantics.css`, and Tailwind mappings in `preset.css`. Use semantic colors in product styles. Add component-specific helpers or runtime dependencies only when an implemented component needs them.

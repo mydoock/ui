@@ -1,5 +1,7 @@
 # Dook UI
 
+Start with the [Dook UI design specification](docs/design-system/README.md) for visual standards, component behavior and verification.
+
 `@mydook/ui` ships Svelte components, Dook color tokens and a Tailwind CSS v4 preset. Its monochromatic accent is pure black in light appearance and pure white in dark appearance. Independent neutral ramps shape each appearance, with semantic hues reserved for status roles.
 
 ## Use
@@ -97,7 +99,7 @@ Try Tokens → Motion in Storybook. Switch between System and Reduced in the too
 
 Do not use primitive palette values in product components. Use semantic roles so themes and future platform-specific presentations can evolve without changing component intent. The primary accent is `#000000` in light appearance and `#ffffff` in dark appearance; hover and pressed states move through theme-specific neutral steps. Glass surface tokens are translucent materials; keep text on their paired semantic foreground roles and preserve the documented opacity levels over variable backgrounds.
 
-The design rationale, token roles, and contrast results are documented in [docs/design/token-review.md](../docs/design/token-review.md). Storybook's palette shows the primitive ramps and semantic roles in Persian and English, in light and dark appearances.
+See [foundations](docs/design-system/foundations.md) for role selection and [verification](verify.mjs) for contrast checks. Storybook's palette shows the primitive ramps and semantic roles in Persian and English, in light and dark appearances.
 
 Storybook loads Estedad and Nunito Sans from `.storybook/fonts` for its palette and bilingual interface previews. Their assets and OFL notices are outside the package file allowlist; they are not referenced by package styles, dependencies, or public exports.
 
