@@ -972,7 +972,7 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto(
     checkboxStory +
-      '&globals=language:fa&args=disabled:true;checked:true;size:small',
+      '&globals=language:fa&args=disabled:true;checked:true;size:small;showDescription:false',
   )
   await checkbox.waitFor()
   assert.ok(await checkbox.isDisabled())
@@ -986,6 +986,136 @@ try {
     '0s',
   )
   await page.emulateMedia({ reducedMotion: 'no-preference' })
+
+  const switchStory =
+    base + 'iframe.html?viewMode=story&id=components-switch--switch'
+  const preference = page.getByRole('switch')
+  const thumb = preference.locator('[data-switch-thumb]')
+  const previousViewport = page.viewportSize()
+
+  for (const language of ['en', 'fa']) {
+    const name = language === 'fa' ? 'کاهش حرکت' : 'Reduce motion'
+
+    for (const theme of ['light', 'dark']) {
+      await page.setViewportSize({
+        width: theme === 'light' ? 320 : 390,
+        height: 240,
+      })
+      await page.goto(
+        `${switchStory}&globals=theme:${theme};language:${language}`,
+      )
+      await page.getByRole('switch', { name, exact: true }).waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      assert.ok(
+        await preference.evaluate(element => {
+          return (
+            element.offsetHeight >= 44 &&
+            element.scrollWidth <= element.clientWidth &&
+            document
+              .getElementById(element.getAttribute('aria-describedby'))
+              .textContent.trim() ===
+              (getComputedStyle(element).direction === 'rtl'
+                ? 'پویانمایی‌ها را محدود کنید'
+                : 'Limit animated transitions')
+          )
+        }),
+      )
+      await page.screenshot({
+        path: `review/switch-${language}-${theme}-off.png`,
+      })
+      async function trackColor() {
+        return thumb.evaluate(element => {
+          return getComputedStyle(element.parentElement).backgroundColor
+        })
+      }
+
+      const offColor = await trackColor()
+      await preference.hover()
+      await preference.evaluate(async element => {
+        await Promise.all(
+          element.getAnimations({ subtree: true }).map(animation => {
+            return animation.finished
+          }),
+        )
+      })
+      assert.equal(await trackColor(), offColor)
+      await page.mouse.move(0, 0)
+      const before = await thumb.boundingBox()
+      assert.equal(before.width, 16)
+      await page.keyboard.press('Tab')
+      assert.ok(
+        await preference.evaluate(element => {
+          return (
+            element.matches(':focus-visible') &&
+            getComputedStyle(element).outlineWidth === '2px'
+          )
+        }),
+      )
+      await page.keyboard.press('Space')
+      await page.getByRole('switch', { name, checked: true }).waitFor()
+      const midpoint = await thumb.evaluate(async element => {
+        const transitions = element.getAnimations({ subtree: true })
+
+        // At 35% of the duration the easing curve reaches half travel.
+        for (const transition of transitions) {
+          transition.pause()
+          transition.currentTime = 175
+        }
+
+        const widths = Array.from(
+          element.querySelectorAll('circle'),
+          circle => {
+            return circle.getBoundingClientRect().width
+          },
+        )
+
+        await Promise.all(
+          transitions.map(transition => {
+            transition.play()
+            return transition.finished
+          }),
+        )
+
+        return widths
+      })
+
+      assert.deepEqual(midpoint, [8, 8])
+      assert.notEqual(await trackColor(), offColor)
+      assert.equal(
+        (await thumb.boundingBox()).x - before.x,
+        language === 'fa' ? -14 : 14,
+      )
+      await page.screenshot({ path: `review/switch-${language}-${theme}.png` })
+      await preference.click()
+      await page.getByRole('switch', { name, checked: false }).waitFor()
+    }
+  }
+
+  await page.setViewportSize(previousViewport)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(
+    switchStory +
+      '&args=disabled:true;checked:true;size:small;showDescription:false',
+  )
+  await preference.waitFor()
+  assert.ok(await preference.isDisabled())
+  assert.equal(
+    await thumb.evaluate(element => {
+      return getComputedStyle(element).transitionDuration
+    }),
+    '0s',
+  )
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(switchStory + '&globals=motion:reduce')
+  await preference.click()
+  await page.getByRole('switch', { checked: true }).waitFor()
+  assert.equal(
+    await preference.evaluate(element => {
+      return element.getAnimations({ subtree: true }).length
+    }),
+    0,
+  )
 
   const playground =
     base + 'iframe.html?viewMode=story&id=components-button--button'

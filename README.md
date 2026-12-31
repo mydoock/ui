@@ -125,3 +125,13 @@ Use `material-glass` for widgets and `material-glass-elevated` for spatial contr
 ```
 
 The preset enables 20 px blur only when supported, outside forced colors and with no reduced transparency preference. Keep glass layers separate. Nested glass utilities fall back to opaque. Avoid animating the filter.
+
+## Switch
+
+Use a Switch for a preference that takes effect immediately. The whole row toggles with a click, and Space toggles the focused row. Keep the localized label stable. The optional description is announced separately.
+
+```svelte
+<Switch label="Reduce motion" bind:checked={reduceMotion} />
+```
+
+The host owns persistence. On failure, restore the saved value and explain the error. Use `onCheckedChange` to handle user changes.

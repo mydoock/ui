@@ -6,3 +6,6 @@ export type { CheckboxProps, CheckboxSize } from './checkbox/types.js'
 
 export { default as Icon } from './icon/Icon.svelte'
 export type { IconProps, IconSize } from './icon/types.js'
+
+export { default as Switch } from './switch/Switch.svelte'
+export type { SwitchProps, SwitchSize } from './switch/types.js'

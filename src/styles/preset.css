@@ -3,6 +3,7 @@
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
 @source '../icon/Icon.svelte';
+@source '../switch/Switch.svelte';
 
 @utility dook-focus {
   outline: var(--focus-width) solid var(--focus-ring);
