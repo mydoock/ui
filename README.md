@@ -1,6 +1,6 @@
 # Dook UI
 
-`@mydook/ui` ships Dook color tokens and a Tailwind CSS v4 preset. Its monochromatic accent is pure black in light appearance and pure white in dark appearance. Independent neutral ramps shape each appearance, with semantic hues reserved for status roles.
+`@mydook/ui` ships Svelte components, Dook color tokens and a Tailwind CSS v4 preset. Its monochromatic accent is pure black in light appearance and pure white in dark appearance. Independent neutral ramps shape each appearance, with semantic hues reserved for status roles.
 
 ## Use
 
@@ -13,14 +13,37 @@ Install `@mydook/ui` alongside Tailwind CSS 4. Import the preset after Tailwind:
 
 Set `data-theme="light"` or `data-theme="dark"` on the document root for an explicit appearance. Without an explicit value, the preset follows `prefers-color-scheme`.
 
-The preset exposes semantic utilities such as `bg-surface-canvas`, `bg-surface-glass`, `text-foreground`, `text-link`, `border-border-default`, `bg-primary`, and `bg-success-background`. Import `preset.css` as the single entry point so its token layers stay together.
+The preset clears Tailwind’s default color palette and keeps its non-color utilities. It exposes semantic utilities such as `bg-surface-canvas`, `bg-surface-glass`, `text-foreground`, `text-link`, `border-border-default`, `bg-primary`, and `bg-success-background`. Import `preset.css` as the single entry point so its token layers stay together.
+
+## Button
+
+Use Svelte 5.33 or later with the preset above. Button renders a native button through Bits UI and defaults to `type="button"`, `variant="primary"` and `size="medium"`.
+
+```svelte
+<script lang="ts">
+  import { Button } from '@mydook/ui'
+
+  let pending = $state(false)
+</script>
+
+<Button type="submit" loading={pending}>Save changes</Button>
+<Button variant="ghost" size="small" iconOnly aria-label="Add item">
+  <span>+</span>
+</Button>
+```
+
+Choose `primary` for the main action, `secondary` for alternatives, `outline` for a visible boundary, `ghost` for low emphasis and `destructive` for removal. The minimum visual heights for `small`, `medium` and `large` are 40, 44 and 52 px. Small buttons extend their hit area to at least 44 × 44 px. Use `fullWidth` for stacked actions.
+
+Pass decorative SVGs as `leading` or `trailing` snippets. Icon-only buttons require an `aria-label`. Native button attributes and events pass through, and `bind:ref` exposes the button element.
+
+Use `disabled` for unavailable actions. During a request, `loading` preserves the accessible name and focus while blocking repeat clicks. Announce progress and results in a nearby localized `role="status"` region. Guard the form submission handler as well when other controls can submit the same form.
 
 ## Token structure
 
 - `src/styles/primitives.css` contains neutral and status color ramps. The accent uses neutral endpoints rather than a separate brand hue.
 - `src/styles/semantics.css` maps purpose-based roles for surfaces, materials, text, borders, focus, accent, interaction states, and status messages in both themes.
 - `src/styles/theme.css` loads the primitive and semantic layers.
-- `src/styles/preset.css` registers semantic colors with Tailwind and contains no component styling helpers.
+- `src/styles/preset.css` maps semantic colors, typography, target size, radii and easing to Tailwind utilities. Its `@source` directive includes the packaged Button so consumers do not need a separate scan path.
 
 Do not use primitive palette values in product components. Use semantic roles so themes and future platform-specific presentations can evolve without changing component intent. The primary accent is `#000000` in light appearance and `#ffffff` in dark appearance; hover and pressed states move through theme-specific neutral steps. Glass surface tokens are translucent materials; keep text on their paired semantic foreground roles and preserve the documented opacity levels over variable backgrounds.
 

@@ -138,7 +138,7 @@ async function verifyColorContrast() {
     const declarations =
       theme === 'light' ? lightDeclarations : darkDeclarations
 
-    return resolveColor(`--dook-color-${role}`, declarations)
+    return resolveColor(`--${role}`, declarations)
   }
 
   assert.deepEqual(resolve('light', 'accent-primary'), {
@@ -396,16 +396,146 @@ try {
       await tiles.first().click()
       await page
         .getByRole('status')
-        .getByText(/--dook-color-surface-canvas/)
+        .getByText(/--surface-canvas/)
         .waitFor()
       assert.equal(
         await page.evaluate(() => {
           return navigator.clipboard.readText()
         }),
-        '--dook-color-surface-canvas',
+        '--surface-canvas',
       )
     }
   }
+
+  const playground =
+    base + 'iframe.html?viewMode=story&id=components-button--button'
+  const button = page.locator('#storybook-root button')
+
+  for (const language of ['en', 'fa']) {
+    for (const theme of ['light', 'dark']) {
+      for (const args of [
+        'variant:secondary;size:small;icon:leading',
+        'size:small;icon:only',
+        'size:large;loading:true',
+        'variant:outline;size:large;icon:both;fullWidth:true;label:Continue with your organization account',
+        'variant:ghost;icon:only',
+        'variant:destructive;icon:trailing;disabled:true',
+        'loading:true',
+        '',
+      ]) {
+        await page.goto(
+          `${playground}&globals=language:${language};theme:${theme}&args=${args}`,
+        )
+        await button.waitFor()
+        await page.addScriptTag({ content: axe.source })
+        await audit(page)
+
+        const box = await button.boundingBox()
+        const viewport = page.viewportSize()
+        if (args.includes('size:small')) {
+          assert.equal(box.height, 40)
+          assert.equal(
+            await button.evaluate(element => {
+              const rect = element.getBoundingClientRect()
+              const x = rect.x + rect.width / 2
+              const y = rect.y + rect.height / 2
+              return [-21, 21].every(offset => {
+                return (
+                  document.elementFromPoint(x, y + offset) === element &&
+                  document.elementFromPoint(x + offset, y) === element
+                )
+              })
+            }),
+            true,
+          )
+        } else if (args.includes('size:large')) {
+          assert.ok(box.height >= 52)
+          if (args.includes('loading:true')) {
+            assert.equal(box.height, 52)
+          }
+        } else {
+          assert.equal(box.height, 44)
+        }
+        assert.ok(box.width <= viewport.width && box.height <= viewport.height)
+        assert.ok(Math.abs(box.x + box.width / 2 - viewport.width / 2) < 1)
+        assert.ok(Math.abs(box.y + box.height / 2 - viewport.height / 2) < 1)
+        assert.equal(
+          await button.isDisabled(),
+          args.includes('disabled:true') || args.includes('loading:true'),
+        )
+
+        if (args.includes('fullWidth:true')) {
+          assert.equal(box.width, 320)
+          assert.equal(await button.locator('svg').count(), 2)
+        }
+        if (args.includes('icon:only')) {
+          assert.equal(box.width, box.height)
+          assert.equal(
+            await button.getAttribute('aria-label'),
+            language === 'fa' ? 'ادامه' : 'Continue',
+          )
+        }
+      }
+    }
+  }
+
+  await button.hover()
+  await page.mouse.down()
+  await page.waitForFunction(() => {
+    const element = document.querySelector('#storybook-root button')
+    return getComputedStyle(element).scale === '0.975'
+  })
+  await page.mouse.up()
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(playground + '&args=label:Save')
+  await page.getByRole('button', { name: 'Save' }).waitFor()
+  await page.keyboard.press('Tab')
+  assert.equal(
+    await button.evaluate(element => {
+      return (
+        element.matches(':focus-visible') &&
+        getComputedStyle(element).outlineStyle === 'solid'
+      )
+    }),
+    true,
+  )
+
+  const width = (await button.boundingBox()).width
+  await button.evaluate(element => {
+    element.addEventListener('click', () => {
+      element.dataset.activations = String(
+        Number(element.dataset.activations || 0) + 1,
+      )
+    })
+  })
+  await page.keyboard.press('Enter')
+  await page.keyboard.press('Space')
+  assert.equal(await button.getAttribute('data-activations'), '2')
+
+  await page.goto(playground + '&args=label:Save;loading:true')
+  await button.waitFor()
+  await page.keyboard.press('Tab')
+  assert.equal(await button.getAttribute('aria-busy'), 'true')
+  assert.equal(await button.getAttribute('aria-disabled'), 'true')
+  assert.equal((await button.boundingBox()).width, width)
+  assert.equal(
+    await button.evaluate(element => {
+      return (
+        element.matches(':focus') &&
+        element.getAnimations({ subtree: true }).length === 0
+      )
+    }),
+    true,
+  )
+  assert.equal(
+    await button.evaluate(element => {
+      return element.dispatchEvent(
+        new MouseEvent('click', { bubbles: true, cancelable: true }),
+      )
+    }),
+    false,
+  )
 
   const managerPage = await browser.newPage({
     viewport: { width: 1440, height: 900 },

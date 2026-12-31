@@ -2,6 +2,7 @@
 @import '../src/styles/preset.css';
 
 @source '../src/stories';
+@source '../src/**/*.stories.ts';
 
 :root {
   font-family: 'Nunito Sans Variable', system-ui, sans-serif;
@@ -12,6 +13,6 @@
 }
 
 body.sb-show-main {
-  background: var(--dook-color-surface-canvas);
-  color: var(--dook-color-text-primary);
+  background: var(--surface-canvas);
+  color: var(--text-primary);
 }

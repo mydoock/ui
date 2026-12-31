@@ -4,16 +4,26 @@
   "type": "module",
   "packageManager": "pnpm@10.32.1",
   "files": [
-    "dist/src/*.css"
+    "dist/src/**/*.{css,js,svelte}",
+    "dist/types/**/*.ts",
+    "!dist/**/stories/**",
+    "!dist/**/*.{stories,test,spec}.*",
+    "!dist/src/**/types.js"
   ],
   "exports": {
-    "./preset.css": "./dist/src/preset.css"
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "svelte": "./dist/src/index.js",
+      "default": "./dist/src/index.js"
+    },
+    "./preset.css": "./dist/src/styles/preset.css"
   },
   "peerDependencies": {
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "svelte": "^5.33.0"
   },
   "scripts": {
-    "build": "svelte-package -i src/styles",
+    "build": "svelte-package -i src",
     "storybook": "pnpm build && storybook dev --disable-telemetry",
     "build-storybook": "storybook build --disable-telemetry",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
@@ -24,7 +34,7 @@
     "prepare": "husky 1>&2",
     "prepack": "pnpm build",
     "release": "semantic-release",
-    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+    "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
@@ -55,7 +65,7 @@
     "typescript": "5.9.3",
     "vite": "8.4.6"
   },
-  "description": "Semantic color tokens and a Tailwind CSS v4 preset for Dook",
+  "description": "Svelte components, semantic color tokens and a Tailwind CSS v4 preset for Dook",
   "publishConfig": {
     "access": "public"
   },
@@ -109,5 +119,9 @@
       "oxfmt --write",
       "oxlint --deny-warnings"
     ]
+  },
+  "dependencies": {
+    "@internationalized/date": "3.12.4",
+    "bits-ui": "2.24.5"
   }
 }

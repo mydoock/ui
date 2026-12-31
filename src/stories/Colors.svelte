@@ -21,7 +21,11 @@
   ])
 
   const palettes = {
-    semantic: [...new Set(semantics.match(/--dook-color-[a-z-]+(?=:)/g))],
+    semantic: [
+      ...new Set(
+        semantics.match(/--[a-z-]+(?=:\s*(?:var\(--primitive-|rgb\())/g),
+      ),
+    ],
     primitive: [...new Set(primitives.match(/--primitive-[a-z0-9-]+(?=:)/g))],
   }
 
@@ -54,7 +58,7 @@
   })
 
   function shortName(name: string) {
-    return name.replace(/^--(?:primitive|dook-color)-/, '')
+    return name.replace(/^--(?:primitive-)?/, '')
   }
 
   async function copy(name: string) {
@@ -167,21 +171,21 @@
   input {
     min-height: 44px;
     padding-inline: 1rem;
-    border: 1px solid var(--dook-color-border-default);
+    border: 1px solid var(--border-default);
     border-radius: 12px;
   }
 
   button[aria-pressed='true'] {
-    background: var(--dook-color-accent-primary);
-    color: var(--dook-color-text-on-accent);
+    background: var(--accent-primary);
+    color: var(--text-on-accent);
   }
 
   p {
-    color: var(--dook-color-text-secondary);
+    color: var(--text-secondary);
     overflow-wrap: anywhere;
     position: sticky;
     inset-block-start: 0;
-    background: var(--dook-color-surface-canvas);
+    background: var(--surface-canvas);
     padding-block: 0.5rem;
   }
 
@@ -193,7 +197,7 @@
   }
 
   small {
-    color: var(--dook-color-text-secondary);
+    color: var(--text-secondary);
     margin-inline-start: 0.5rem;
   }
 
@@ -207,14 +211,14 @@
     cursor: pointer;
     text-align: start;
     border-radius: 12px;
-    background: var(--dook-color-surface-primary);
+    background: var(--surface-primary);
     overflow: hidden;
   }
 
   span {
     display: block;
     block-size: 5rem;
-    box-shadow: inset 0 0 0 1px var(--dook-color-border-subtle);
+    box-shadow: inset 0 0 0 1px var(--border-subtle);
   }
 
   code {

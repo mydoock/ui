@@ -1,63 +1,71 @@
 @import './theme.css';
 
+@source '../button/Button.svelte';
+
 @theme inline {
-  --color-surface-canvas: var(--dook-color-surface-canvas);
-  --color-surface-primary: var(--dook-color-surface-primary);
-  --color-surface-secondary: var(--dook-color-surface-secondary);
-  --color-surface-tertiary: var(--dook-color-surface-tertiary);
-  --color-surface-elevated: var(--dook-color-surface-elevated);
-  --color-surface-overlay: var(--dook-color-surface-overlay);
-  --color-surface-inverse: var(--dook-color-surface-inverse);
-  --color-surface-glass: var(--dook-color-surface-glass);
-  --color-surface-glass-elevated: var(--dook-color-surface-glass-elevated);
-  --color-overlay-scrim: var(--dook-color-overlay-scrim);
+  --spacing-target: var(--size-target);
+  --radius-control: var(--corner-radius-control);
+  --radius-card: var(--corner-radius-card);
+  --text-caption: var(--type-caption-size);
+  --text-caption--line-height: var(--type-caption-line);
+  --text-body: var(--type-body-size);
+  --text-body--line-height: var(--type-body-line);
+  --text-title: var(--type-title-size);
+  --text-title--line-height: var(--type-title-line);
+  --ease-motion: var(--motion-easing);
 
-  --color-foreground: var(--dook-color-text-primary);
-  --color-foreground-secondary: var(--dook-color-text-secondary);
-  --color-foreground-tertiary: var(--dook-color-text-tertiary);
-  --color-placeholder: var(--dook-color-text-placeholder);
-  --color-disabled-foreground: var(--dook-color-text-disabled);
-  --color-inverse: var(--dook-color-text-inverse);
-  --color-on-accent: var(--dook-color-text-on-accent);
-  --color-link: var(--dook-color-text-link);
-  --color-link-hover: var(--dook-color-text-link-hover);
+  --color-*: initial;
+  --color-surface-canvas: var(--surface-canvas);
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-tertiary: var(--surface-tertiary);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-overlay: var(--surface-overlay);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-glass: var(--surface-glass);
+  --color-surface-glass-elevated: var(--surface-glass-elevated);
+  --color-overlay-scrim: var(--overlay-scrim);
 
-  --color-border-subtle: var(--dook-color-border-subtle);
-  --color-border-default: var(--dook-color-border-default);
-  --color-border-strong: var(--dook-color-border-strong);
-  --color-focus-ring: var(--dook-color-focus-ring);
+  --color-foreground: var(--text-primary);
+  --color-foreground-secondary: var(--text-secondary);
+  --color-foreground-tertiary: var(--text-tertiary);
+  --color-placeholder: var(--text-placeholder);
+  --color-disabled-foreground: var(--text-disabled);
+  --color-inverse: var(--text-inverse);
+  --color-on-accent: var(--text-on-accent);
+  --color-link: var(--text-link);
+  --color-link-hover: var(--text-link-hover);
 
-  --color-primary: var(--dook-color-accent-primary);
-  --color-primary-hover: var(--dook-color-accent-hover);
-  --color-primary-pressed: var(--dook-color-accent-pressed);
-  --color-accent-subtle: var(--dook-color-accent-subtle);
-  --color-accent-subtle-hover: var(--dook-color-accent-subtle-hover);
-  --color-accent-subtle-foreground: var(--dook-color-accent-subtle-text);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-focus-ring: var(--focus-ring);
 
-  --color-interactive-hover: var(--dook-color-interactive-hover);
-  --color-interactive-pressed: var(--dook-color-interactive-pressed);
-  --color-interactive-selected: var(--dook-color-interactive-selected);
-  --color-interactive-selected-foreground: var(
-    --dook-color-interactive-selected-text
-  );
-  --color-interactive-disabled: var(--dook-color-interactive-disabled);
-  --color-interactive-disabled-foreground: var(
-    --dook-color-interactive-disabled-text
-  );
-  --color-interactive-disabled-border: var(
-    --dook-color-interactive-disabled-border
-  );
+  --color-primary: var(--accent-primary);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-pressed: var(--accent-pressed);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-accent-subtle-hover: var(--accent-subtle-hover);
+  --color-accent-subtle-foreground: var(--accent-subtle-text);
 
-  --color-success: var(--dook-color-status-success-foreground);
-  --color-success-background: var(--dook-color-status-success-background);
-  --color-success-border: var(--dook-color-status-success-border);
-  --color-warning: var(--dook-color-status-warning-foreground);
-  --color-warning-background: var(--dook-color-status-warning-background);
-  --color-warning-border: var(--dook-color-status-warning-border);
-  --color-error: var(--dook-color-status-error-foreground);
-  --color-error-background: var(--dook-color-status-error-background);
-  --color-error-border: var(--dook-color-status-error-border);
-  --color-info: var(--dook-color-status-info-foreground);
-  --color-info-background: var(--dook-color-status-info-background);
-  --color-info-border: var(--dook-color-status-info-border);
+  --color-interactive-hover: var(--interactive-hover);
+  --color-interactive-pressed: var(--interactive-pressed);
+  --color-interactive-selected: var(--interactive-selected);
+  --color-interactive-selected-foreground: var(--interactive-selected-text);
+  --color-interactive-disabled: var(--interactive-disabled);
+  --color-interactive-disabled-foreground: var(--interactive-disabled-text);
+  --color-interactive-disabled-border: var(--interactive-disabled-border);
+
+  --color-success: var(--status-success-foreground);
+  --color-success-background: var(--status-success-background);
+  --color-success-border: var(--status-success-border);
+  --color-warning: var(--status-warning-foreground);
+  --color-warning-background: var(--status-warning-background);
+  --color-warning-border: var(--status-warning-border);
+  --color-error: var(--status-error-foreground);
+  --color-error-background: var(--status-error-background);
+  --color-error-border: var(--status-error-border);
+  --color-info: var(--status-info-foreground);
+  --color-info-background: var(--status-info-background);
+  --color-info-border: var(--status-info-border);
 }
