@@ -63,6 +63,10 @@
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
+  --elevation-widget: var(--depth-light);
+  --elevation-raised: var(--depth-light);
+  --elevation-dialog: var(--depth-dialog);
+
   --corner-radius-control: 8px;
   --corner-radius-card: 12px;
   --corner-radius-dialog: 16px;
@@ -96,6 +100,8 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
+  --elevation-widget: 0 0 #0000;
+  --elevation-raised: var(--depth-dark);
 
   --surface-canvas: var(--primitive-neutral-950);
   --surface-primary: var(--primitive-neutral-900);
@@ -155,6 +161,8 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
+    --elevation-widget: 0 0 #0000;
+    --elevation-raised: var(--depth-dark);
 
     --surface-canvas: var(--primitive-neutral-950);
     --surface-primary: var(--primitive-neutral-900);

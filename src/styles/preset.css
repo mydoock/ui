@@ -26,8 +26,13 @@
   --spacing-controls: var(--space-controls);
   --spacing-card: var(--space-card);
   --spacing-target: var(--size-target);
+  --shadow-widget: var(--elevation-widget);
+  --shadow-raised: var(--elevation-raised);
+  --shadow-dialog: var(--elevation-dialog);
   --radius-control: var(--corner-radius-control);
   --radius-card: var(--corner-radius-card);
+  --radius-dialog: var(--corner-radius-dialog);
+  --radius-pill: var(--corner-radius-pill);
   --text-caption: var(--type-caption-size);
   --text-caption--line-height: var(--type-caption-line);
   --text-body: var(--type-body-size);

@@ -1,4 +1,8 @@
 :root {
+  --depth-light: 0 7px 25px #82451914, 0 1px 4px #69370a08;
+  --depth-dark: 0 9px 28px #02091629;
+  --depth-dialog: 0 18px 56px #02091633;
+
   --primitive-neutral-0: #ffffff;
   --primitive-neutral-50: #fafafa;
   --primitive-neutral-100: #f3f4f6;

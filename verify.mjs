@@ -447,6 +447,41 @@ try {
         }),
         '--surface-canvas',
       )
+
+      await page.goto(
+        base +
+          `iframe.html?viewMode=story&id=tokens--radius-elevation&globals=language:${language};theme:${theme}`,
+      )
+      await page.locator('.shadow-dialog').waitFor()
+      const samples = await page
+        .locator('main [class*="rounded-"]')
+        .evaluateAll(elements => {
+          return elements.map(element => {
+            const style = getComputedStyle(element)
+            return { radius: style.borderRadius, shadow: style.boxShadow }
+          })
+        })
+      assert.deepEqual(
+        samples.map(sample => {
+          return sample.radius
+        }),
+        ['12px', '8px', '999px', '12px', '16px'],
+      )
+      assert.match(
+        samples[0].shadow,
+        theme === 'light'
+          ? /7px 25px.*1px 4px/
+          : /^((rgba\(0, 0, 0, 0\) 0px 0px 0px 0px)(, )?)+$/,
+      )
+      assert.match(
+        samples[3].shadow,
+        theme === 'light' ? /7px 25px.*1px 4px/ : /9px 28px/,
+      )
+      assert.match(samples[4].shadow, /18px 56px/)
+      await page.screenshot({
+        path: `review/radius-${language}-${theme}.png`,
+        fullPage: true,
+      })
     }
   }
 

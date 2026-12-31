@@ -172,7 +172,7 @@
     min-height: 44px;
     padding-inline: 1rem;
     border: 1px solid var(--border-default);
-    border-radius: 12px;
+    border-radius: var(--corner-radius-card);
   }
 
   button[aria-pressed='true'] {
@@ -210,7 +210,7 @@
   button {
     cursor: pointer;
     text-align: start;
-    border-radius: 12px;
+    border-radius: var(--corner-radius-card);
     background: var(--surface-primary);
     overflow: hidden;
   }
