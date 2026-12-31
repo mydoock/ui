@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --dook-color-surface-page: var(--primitive-sand-200);
+  --dook-color-surface-default: var(--primitive-sand-50);
+  --dook-color-surface-subtle: var(--primitive-sand-100);
+  --dook-color-surface-raised: var(--primitive-sand-150);
+  --dook-color-text-primary: var(--primitive-sand-900);
+  --dook-color-text-secondary: var(--primitive-sand-700);
+  --dook-color-border-default: var(--primitive-sand-600);
+  --dook-color-border-subtle: var(--primitive-sand-300);
+  --dook-color-focus-ring: var(--primitive-teal-700);
+  --dook-color-accent-strong: var(--primitive-clay-800);
+  --dook-color-accent-on-strong: var(--primitive-neutral-0);
+  --dook-color-accent-subtle: var(--primitive-clay-100);
+  --dook-color-status-success: var(--primitive-teal-800);
+  --dook-color-status-warning: var(--primitive-gold-800);
+  --dook-color-status-error: var(--primitive-red-800);
+  --dook-color-status-info: var(--primitive-blue-700);
+  --dook-color-surface-veil: color-mix(
+    in srgb,
+    var(--primitive-neutral-1000) 50%,
+    transparent
+  );
+
+  --dook-space-1: 4px;
+  --dook-space-2: 8px;
+  --dook-space-3: 12px;
+  --dook-space-4: 16px;
+  --dook-space-6: 24px;
+  --dook-space-8: 32px;
+  --dook-space-12: 48px;
+  --dook-space-16: 64px;
+  --dook-radius-control: 8px;
+  --dook-radius-card: 12px;
+  --dook-radius-dialog: 16px;
+  --dook-radius-pill: 999px;
+  --dook-type-caption-size: 0.875rem;
+  --dook-type-caption-line: 1.25rem;
+  --dook-type-body-size: 0.9375rem;
+  --dook-type-body-line: 1.5rem;
+  --dook-type-title-size: 1.0625rem;
+  --dook-type-title-line: 1.75rem;
+  --dook-type-input-size: 1.125rem;
+  --dook-type-input-line: 1.875rem;
+  --dook-type-section-size: 1.375rem;
+  --dook-type-section-line: 2.25rem;
+  --dook-type-heading-size: 1.75rem;
+  --dook-type-heading-line: 2.625rem;
+  --dook-type-weight-regular: 400;
+  --dook-type-weight-semibold: 600;
+  --dook-focus-width: 2px;
+  --dook-focus-offset: 2px;
+  --dook-size-target: 44px;
+  --dook-motion-fast: 150ms;
+  --dook-motion-normal: 210ms;
+  --dook-motion-reduced: 0ms;
+  --dook-type-family-latin: 'Nunito Sans', system-ui, sans-serif;
+  --dook-type-family-persian: 'Estedad', Tahoma, sans-serif;
+  --dook-motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --dook-color-surface-page: var(--primitive-navy-950);
+  --dook-color-surface-default: var(--primitive-neutral-900);
+  --dook-color-surface-subtle: var(--primitive-neutral-850);
+  --dook-color-surface-raised: var(--primitive-neutral-800);
+  --dook-color-text-primary: var(--primitive-sand-125);
+  --dook-color-text-secondary: var(--primitive-sand-400);
+  --dook-color-border-default: var(--primitive-sand-500);
+  --dook-color-border-subtle: var(--primitive-neutral-700);
+  --dook-color-focus-ring: var(--primitive-teal-300);
+  --dook-color-accent-strong: var(--primitive-clay-300);
+  --dook-color-accent-on-strong: var(--primitive-clay-950);
+  --dook-color-accent-subtle: var(--primitive-clay-900);
+  --dook-color-status-success: var(--primitive-teal-200);
+  --dook-color-status-warning: var(--primitive-gold-300);
+  --dook-color-status-error: var(--primitive-red-300);
+  --dook-color-status-info: var(--primitive-blue-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --dook-color-surface-page: var(--primitive-navy-950);
+    --dook-color-surface-default: var(--primitive-neutral-900);
+    --dook-color-surface-subtle: var(--primitive-neutral-850);
+    --dook-color-surface-raised: var(--primitive-neutral-800);
+    --dook-color-text-primary: var(--primitive-sand-125);
+    --dook-color-text-secondary: var(--primitive-sand-400);
+    --dook-color-border-default: var(--primitive-sand-500);
+    --dook-color-border-subtle: var(--primitive-neutral-700);
+    --dook-color-focus-ring: var(--primitive-teal-300);
+    --dook-color-accent-strong: var(--primitive-clay-300);
+    --dook-color-accent-on-strong: var(--primitive-clay-950);
+    --dook-color-accent-subtle: var(--primitive-clay-900);
+    --dook-color-status-success: var(--primitive-teal-200);
+    --dook-color-status-warning: var(--primitive-gold-300);
+    --dook-color-status-error: var(--primitive-red-300);
+    --dook-color-status-info: var(--primitive-blue-300);
+  }
+}
+
+:root[data-motion='reduce'] {
+  --dook-motion-fast: var(--dook-motion-reduced);
+  --dook-motion-normal: var(--dook-motion-reduced);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dook-motion-fast: var(--dook-motion-reduced);
+    --dook-motion-normal: var(--dook-motion-reduced);
+  }
+}

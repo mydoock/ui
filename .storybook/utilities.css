@@ -1,9 +1,13 @@
-@import 'tailwindcss/utilities.css' source(none);
-@reference "tailwindcss/theme.css";
-@source "../src/stories";
+@import 'tailwindcss' source(none);
+@import '../src/styles/preset.css';
+
+@source '../src/stories';
+@source '../src/components';
+
 :root:lang(fa) {
   --dook-type-family-persian: 'Vazirmatn', Tahoma, sans-serif;
 }
+
 body.sb-show-main {
   background: var(--dook-color-surface-page);
   color: var(--dook-color-text-primary);

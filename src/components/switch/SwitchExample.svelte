@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Switch } from '../lib/index.js'
+  import { Switch } from './index.js'
 
   let {
     persian,

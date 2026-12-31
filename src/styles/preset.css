@@ -1,0 +1,24 @@
+@import './theme.css';
+@import './base.css';
+
+@source '../components';
+
+@theme inline {
+  --color-surface-page: var(--dook-color-surface-page);
+  --color-surface-default: var(--dook-color-surface-default);
+  --color-surface-subtle: var(--dook-color-surface-subtle);
+  --color-surface-raised: var(--dook-color-surface-raised);
+  --color-text-primary: var(--dook-color-text-primary);
+  --color-text-secondary: var(--dook-color-text-secondary);
+  --color-border-default: var(--dook-color-border-default);
+  --color-border-subtle: var(--dook-color-border-subtle);
+  --color-focus-ring: var(--dook-color-focus-ring);
+  --color-accent-strong: var(--dook-color-accent-strong);
+  --color-accent-on-strong: var(--dook-color-accent-on-strong);
+  --color-accent-subtle: var(--dook-color-accent-subtle);
+  --color-status-success: var(--dook-color-status-success);
+  --color-status-warning: var(--dook-color-status-warning);
+  --color-status-error: var(--dook-color-status-error);
+  --color-status-info: var(--dook-color-status-info);
+  --color-surface-veil: var(--dook-color-surface-veil);
+}

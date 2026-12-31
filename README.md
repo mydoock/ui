@@ -1,52 +1,58 @@
 # Dook UI
 
-Bilingual Svelte 5 components and CSS tokens for Persian and English.
+Svelte 5 components and a Tailwind CSS v4 preset for Persian and English.
+Explore the [component stories and palette](https://mydoock.github.io/ui/).
+
+## Use
+
+Install @mydook/ui alongside Svelte 5 and Tailwind CSS 4. Import the preset
+after Tailwind in your application stylesheet.
+
+```css
+@import 'tailwindcss';
+@import '@mydook/ui/preset.css';
+```
+
+```svelte
+<script lang="ts">
+  import { Button } from '@mydook/ui'
+</script>
+
+<Button tone="primary">Continue</Button>
+```
+
+Button, Dialog and Switch are the only component exports. Supply localized
+labels and snippets. Dialog accepts an optional closeIcon snippet. Consumers
+own icons and fonts. Set lang, dir, data-theme and data-motion on the document
+root. Light and dark themes override the system default.
+
+## Architecture
+
+Each src/components directory contains a Svelte implementation, a named
+export, and one colocated story with Controls. Bits UI supplies keyboard and
+focus behavior. Use Svelte snippets for composition and bindable state for
+controlled interactions. Keep short Tailwind Variants definitions with the
+component. Extract larger definitions to a sibling variants module.
+
+The [two-tier token model](https://martinfowler.com/articles/design-token-based-ui-architecture.html)
+keeps raw palette values in primitives.css. The semantic roles in semantics.css
+map those values to themes. theme.css composes both layers. base.css defines
+shared control styles. The preset registers semantic utilities such as
+bg-surface-page and text-accent-strong. Components consume semantic roles only.
 
 ## Development
 
 Use Node from .nvmrc and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`,
-`pnpm exec playwright install chromium`, then `pnpm check`. The checks run
-Oxlint, Oxfmt, Svelte diagnostics, release tests, packaging, a Storybook build
-and Chromium accessibility and interaction checks. Screenshots go in review/.
-
-Run `pnpm storybook`. Choose language and theme in the toolbar. Use Controls
-to adjust Button, Dialog and Switch. Select a color tile to copy its CSS
-variable name. Storybook uses Google Fonts for Nunito Sans and Vazirmatn.
-The package includes no font files or font requests.
-
-## Consumption
-
-Import the components from `@mydook/ui`, icons from `@mydook/ui/icons` and
-the compiled stylesheet from `@mydook/ui/styles.css`. For tokens alone use
-`@mydook/ui/tokens.css`. Consumers own font loading and can override
-`--dook-type-family-latin` and `--dook-type-family-persian`.
-
-Set lang, dir, data-theme and data-motion on the document root. Pass localized
-labels to Dialog and Switch. Button defaults to type button and accepts primary
-or quiet tones. Compile additional Tailwind utilities passed through class in
-the consuming application. Preserve the Lucide notice when redistributing icons.
-
-Use `pnpm pack` to test a local archive.
+`pnpm exec playwright install chromium`, then `pnpm check`. Screenshots go in
+review/. Run `pnpm storybook` to try the language and theme toolbar controls.
+The palette supports tier selection, search and copying CSS variable names.
+Only stories use Lucide and Google Fonts.
 
 ## Releases
 
-Use Conventional Commits with sentence-case subjects. Husky checks staged files
-and commit messages. Pushes to main run the same checks as pull requests.
-A successful verified release deploys the Storybook artifact from that run to
-[GitHub Pages](https://mydoock.github.io/ui/). Configure Pages to use GitHub Actions.
-
-Before enabling releases, obtain owner approval for the initial npm package
-setup. [Staging a new name](https://docs.npmjs.com/staged-publishing/) creates
-a public placeholder. If the package has no settings yet, an authorized
-maintainer must bootstrap it on npm first. Configure an npm trusted publisher
-for `mydoock/ui`, workflow `release.yml`, with **stage publish only**.
-Set the GitHub Actions repository variable `NPM_STAGING_ENABLED` to `true`
-only after setup. No npm token is needed in GitHub.
-
-A qualifying main push stages the versioned archive with OIDC and provenance.
-Review it on npm and approve with 2FA. The job waits up to 15 minutes, checks
-the public archive's SHA-512 integrity, then creates the Git tag and GitHub
-Release. A separate job verifies signatures and provenance. After a timeout,
-approve the original candidate and rerun its job. A manual main dispatch can
-finalize an already approved matching archive without submitting another one.
-Keep main stable while approval is pending.
+Develop on main, the only long-lived branch. Husky checks staged files and
+Conventional Commits. Every main push runs CI and semantic-release. Features,
+fixes and breaking changes determine versions. A release uses GitHub Actions
+OIDC for direct npm trusted publishing with provenance. The workflow verifies
+the published version and deploys Storybook to GitHub Pages. Configure npm
+for mydoock/ui and release.yml with publish permission. No npm token is stored.

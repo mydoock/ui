@@ -1,24 +1,25 @@
-@import 'tailwindcss' source(none);
-@import './lib/tokens.css';
-@source "./lib";
 body {
   background: var(--dook-color-surface-page);
   color: var(--dook-color-text-primary);
   font-family: var(--dook-type-family-latin);
   line-height: 1.6;
 }
+
 body:lang(fa) {
   font-family: var(--dook-type-family-persian);
 }
+
 :focus-visible {
   outline: var(--dook-focus-width) solid var(--dook-color-focus-ring);
   outline-offset: var(--dook-focus-offset);
 }
+
 @media (forced-colors: active) {
   :focus-visible {
     outline-color: Highlight;
   }
 }
+
 .dook-control {
   min-block-size: var(--dook-size-target);
   min-inline-size: var(--dook-size-target);
@@ -28,23 +29,29 @@ body:lang(fa) {
     background-color var(--dook-motion-fast),
     scale 90ms;
 }
+
 .dook-control:active:not(:disabled) {
   scale: 0.965;
 }
+
 .dook-control:disabled {
   opacity: 0.55;
   cursor: default;
 }
+
 .dook-primary {
   background: var(--dook-color-accent-strong);
   color: var(--dook-color-accent-on-strong);
 }
+
 .dook-quiet {
   background: var(--dook-color-surface-subtle);
 }
+
 .dook-quiet:hover {
   background: var(--dook-color-accent-subtle);
 }
+
 .dook-panel {
   inset: 0;
   margin: auto;
@@ -55,10 +62,12 @@ body:lang(fa) {
   background: var(--dook-color-surface-default);
   border-radius: var(--dook-radius-dialog);
 }
+
 .dook-panel h2 {
   font-size: var(--dook-type-section-size);
   font-weight: 600;
 }
+
 .dook-track {
   display: flex;
   align-items: center;
@@ -68,16 +77,19 @@ body:lang(fa) {
   inline-size: 40px;
   flex-shrink: 0;
 }
+
 .dook-thumb {
   background: var(--dook-color-surface-default);
   border-radius: 50%;
   width: 18px;
   height: 18px;
 }
+
 [data-state='checked'] .dook-track {
   background: var(--dook-color-focus-ring);
   justify-content: flex-end;
 }
+
 :root[data-motion='reduce'] *,
 :root[data-motion='reduce'] *::before,
 :root[data-motion='reduce'] *::after {
@@ -86,6 +98,7 @@ body:lang(fa) {
   scroll-behavior: auto !important;
   scale: none !important;
 }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

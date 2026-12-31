@@ -1,6 +1,7 @@
 <script lang="ts">
-  import { ArrowRight } from '../lib/icons.js'
-  import { Button } from '../lib/index.js'
+  import ArrowRight from '@lucide/svelte/icons/arrow-right'
+
+  import { Button } from './index.js'
 
   let {
     persian,

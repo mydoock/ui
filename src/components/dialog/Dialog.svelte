@@ -4,17 +4,17 @@
   import { Dialog } from 'bits-ui'
   import { tv } from 'tailwind-variants'
 
-  import { Close } from './icons.js'
-
   let {
     title,
     close,
+    closeIcon,
     trigger,
     children,
     open = $bindable(false),
   }: {
     title: string
     close: string
+    closeIcon?: Snippet
     trigger: Snippet
     children: Snippet
     open?: boolean
@@ -36,14 +36,18 @@
   </Dialog.Trigger>
 
   <Dialog.Portal>
-    <Dialog.Overlay class="fixed inset-0 bg-black/50" />
+    <Dialog.Overlay class="fixed inset-0 bg-surface-veil" />
 
     <Dialog.Content class={panel()} aria-describedby={undefined}>
       <div class={header()}>
         <Dialog.Title>{title}</Dialog.Title>
 
         <Dialog.Close class={action()} aria-label={close}>
-          <Close aria-hidden="true" size={20} strokeWidth={1.75} />
+          {#if closeIcon}
+            {@render closeIcon()}
+          {:else}
+            <span aria-hidden="true">×</span>
+          {/if}
         </Dialog.Close>
       </div>
 

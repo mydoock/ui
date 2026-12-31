@@ -59,7 +59,9 @@ try {
             `iframe.html?viewMode=story&id=${id}&globals=language:${language};theme:${theme}`,
         )
 
-        const buttons = page.locator('#storybook-root button')
+        const buttons = page.locator(
+          component === 'colors' ? '.tiles button' : '#storybook-root button',
+        )
         const button = buttons.first()
 
         await button.waitFor()
@@ -72,7 +74,7 @@ try {
           await page.locator('html').getAttribute('data-theme'),
           theme,
         )
-        assert.equal(await buttons.count(), component === 'colors' ? 16 : 1)
+        assert.equal(await buttons.count(), component === 'colors' ? 33 : 1)
         await audit(page)
         await page.screenshot({
           path: `review/${component}-${language}-${theme}.png`,
@@ -99,6 +101,11 @@ try {
           await button.press('Space')
           assert.equal(await button.getAttribute('aria-checked'), 'true')
         } else {
+          await page.getByRole('searchbox').fill('clay')
+          assert.equal(await buttons.count(), 5)
+          await page.getByRole('searchbox').clear()
+          await page.locator('.tools button').last().click()
+          assert.equal(await buttons.count(), 17)
           await button.click()
           await page
             .getByRole('status')

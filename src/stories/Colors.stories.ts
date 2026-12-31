@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/svelte-vite'
 
 import Colors from './Colors.svelte'
 
-const meta = {
+const meta: Meta<typeof Colors> = {
   title: 'Tokens/Colors',
   component: Colors,
   parameters: { layout: 'fullscreen', controls: { disable: true } },
@@ -13,8 +13,8 @@ const meta = {
       props: { ...args, persian: context.globals.language === 'fa' },
     }
   },
-} satisfies Meta<typeof Colors>
+}
 
 export default meta
 
-export const Palette: StoryObj<typeof meta> = {}
+export const Palette: StoryObj = {}

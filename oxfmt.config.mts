@@ -11,9 +11,5 @@ export default defineConfig({
     ],
     groups: [['builtin', 'framework'], ...oxfmt.sortImports.groups.slice(1)],
   },
-  ignorePatterns: [
-    ...oxfmt.ignorePatterns,
-    '**/storybook-static/**',
-    'src/lib/styles.css',
-  ],
+  ignorePatterns: [...oxfmt.ignorePatterns, '**/storybook-static/**'],
 })

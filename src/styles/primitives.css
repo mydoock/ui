@@ -1,0 +1,42 @@
+:root {
+  --primitive-blue-300: #92ccdb;
+  --primitive-blue-700: #276477;
+
+  --primitive-clay-100: #f3e2d9;
+  --primitive-clay-300: #f1ab8f;
+  --primitive-clay-800: #78432f;
+  --primitive-clay-900: #50392f;
+  --primitive-clay-950: #352016;
+
+  --primitive-gold-300: #f6c477;
+  --primitive-gold-800: #805000;
+
+  --primitive-navy-950: #0e1624;
+
+  --primitive-neutral-0: #ffffff;
+  --primitive-neutral-700: #555550;
+  --primitive-neutral-800: #41403c;
+  --primitive-neutral-850: #343737;
+  --primitive-neutral-900: #303333;
+  --primitive-neutral-1000: #000000;
+
+  --primitive-red-300: #ffaa9e;
+  --primitive-red-800: #a23b32;
+
+  --primitive-sand-50: #fffcf8;
+  --primitive-sand-100: #f2ebe3;
+  --primitive-sand-125: #f3e8dd;
+  --primitive-sand-150: #ede2d7;
+  --primitive-sand-200: #ffecd4;
+  --primitive-sand-300: #d7c8ba;
+  --primitive-sand-400: #c3b6a9;
+  --primitive-sand-500: #a0988e;
+  --primitive-sand-600: #827164;
+  --primitive-sand-700: #65554b;
+  --primitive-sand-900: #352a24;
+
+  --primitive-teal-200: #8fd5c3;
+  --primitive-teal-300: #79c4b8;
+  --primitive-teal-700: #246d65;
+  --primitive-teal-800: #24665c;
+}

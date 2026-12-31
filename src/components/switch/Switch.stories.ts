@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/svelte-vite'
 
 import Example from './SwitchExample.svelte'
 
-const meta = {
+const meta: Meta<typeof Example> = {
   title: 'Components/Switch',
   component: Example,
   args: { persian: false, label: '', checked: false },
@@ -13,8 +13,8 @@ const meta = {
       props: { ...args, persian: context.globals.language === 'fa' },
     }
   },
-} satisfies Meta<typeof Example>
+}
 
 export default meta
 
-export const Switch: StoryObj<typeof meta> = {}
+export const Switch: StoryObj = {}

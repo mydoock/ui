@@ -10,4 +10,6 @@ scripts and import groups manually. Keep shared rules in ts-rules.
 Keep fonts, brand assets, stories and tooling outside the package. Use one
 centered story per component with Controls and shared theme and language globals.
 Run pnpm format and pnpm check before pushing. Use Conventional Commits with
-sentence-case subjects. Preserve the npm approval and integrity checks.
+sentence-case subjects. Use main as the only long-lived branch. Release automatically with npm OIDC.
+
+Use semantic colors only in components. Separate adjacent CSS rules with one blank line. Keep package exports limited to components and the Tailwind preset.
