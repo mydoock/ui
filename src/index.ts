@@ -23,3 +23,6 @@ export type {
   SegmentedControlProps,
   SegmentedControlSize,
 } from './segmented-control/types.js'
+
+export { default as Link } from './link/Link.svelte'
+export type { LinkProps, LinkSize } from './link/types.js'

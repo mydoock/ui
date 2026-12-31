@@ -154,3 +154,7 @@ Use a short set of mutually exclusive modes. Give the group a localized accessib
 ```
 
 Initialize `period` to the active mode. Arrow keys select an enabled option. Home and End select the first and last enabled options in reading order. Use `onValueChange` for user changes. Allow at least 44 px per segment plus 4 px for the track padding. Pass a Lucide component as an option’s `icon` to show a glyph in place of its label. The localized label remains the accessible name.
+
+## Link
+
+Use `<Link href="/help" indicator="arrow">Help</Link>` for standalone navigation. The default is medium with no indicator. Use small or large for caption or title text. The arrow follows reading direction. The external icon stays fixed and appears automatically for `target="_blank"`. Include a localized new-tab hint in the accessible name when opening another tab. Wrap URLs in `<bdi dir="ltr">` and user text in `<bdi>`.

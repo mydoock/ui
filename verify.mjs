@@ -1323,6 +1323,51 @@ try {
     0,
   )
 
+  const linkStory = base + 'iframe.html?viewMode=story&id=components-link--link'
+  const link = page.locator('#storybook-root a')
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    for (const args of [
+      '',
+      'newTab:true;size:small',
+      'indicator:none;size:large;label:' + 'A'.repeat(90),
+    ]) {
+      await page.goto(
+        `${linkStory}&globals=language:${language};theme:${theme}&args=${args}`,
+      )
+      await link.waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      const blank = args.includes('newTab')
+      assert.equal(await link.getAttribute('href'), 'https://example.com/')
+      assert.equal(await link.getAttribute('target'), blank ? '_blank' : null)
+      const bounds = await link.boundingBox()
+      assert.ok(bounds.height >= 44 && bounds.width >= 44)
+      assert.ok(
+        await link.evaluate(element => {
+          return element.scrollWidth <= element.clientWidth
+        }),
+      )
+      if (args.includes('none')) {
+        assert.equal(await link.locator('svg').count(), 0)
+      } else {
+        assert.equal(
+          await link.locator('svg').evaluate(element => {
+            return getComputedStyle(element).scale.startsWith('-1')
+          }),
+          language === 'fa' && !blank,
+        )
+      }
+      await page.keyboard.press('Tab')
+      assert.equal(
+        await link.evaluate(element => {
+          return getComputedStyle(element).outlineWidth
+        }),
+        '2px',
+      )
+    }
+  }
+
   const playground =
     base + 'iframe.html?viewMode=story&id=components-button--button'
   const button = page.locator('#storybook-root button')
