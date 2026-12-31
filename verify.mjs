@@ -1638,6 +1638,106 @@ try {
   }
   await page.setViewportSize(labelViewport)
 
+  const textAreaStory =
+    base + 'iframe.html?viewMode=story&id=components-textarea--text-area'
+  const textArea = page.getByRole('textbox')
+
+  await page.setViewportSize({ width: 320, height: 440 })
+  for (const language of ['en', 'fa']) {
+    const theme = language === 'fa' ? 'dark' : 'light'
+    const globals = `&globals=language:${language};theme:${theme}`
+    await page.goto(
+      textAreaStory +
+        globals +
+        '&args=autoGrow:true;rows:2;maxRows:4;maxlength:500',
+    )
+    await textArea.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.equal(
+      await textArea.getAttribute('aria-label'),
+      language === 'fa' ? 'یادداشت' : 'Note',
+    )
+    assert.equal(await textArea.getAttribute('dir'), 'auto')
+    assert.equal(await textArea.getAttribute('rows'), '2')
+    assert.equal(await textArea.getAttribute('maxlength'), '500')
+    assert.equal(
+      await page.locator('#storybook-root output').getAttribute('aria-live'),
+      'off',
+    )
+    assert.ok((await textArea.boundingBox()).height >= 44)
+
+    const draft = Array.from({ length: 12 }, (_, index) => {
+      return `Line ${index + 1}`
+    }).join('\n')
+    await textArea.fill(draft)
+    const originalTextArea = await textArea.elementHandle()
+    const measurements = await originalTextArea.evaluate(element => {
+      const style = getComputedStyle(element)
+      return {
+        height: element.getBoundingClientRect().height,
+        lineHeight: Number.parseFloat(style.lineHeight),
+        padding:
+          Number.parseFloat(style.paddingTop) +
+          Number.parseFloat(style.paddingBottom),
+        overflowY: style.overflowY,
+        scrollHeight: element.scrollHeight,
+        clientHeight: element.clientHeight,
+      }
+    })
+    assert.ok(
+      measurements.height <=
+        measurements.lineHeight * 4 + measurements.padding + 2,
+    )
+    assert.equal(measurements.overflowY, 'auto')
+    assert.ok(measurements.scrollHeight > measurements.clientHeight)
+    assert.match(
+      await page.locator('#storybook-root output').textContent(),
+      language === 'fa' ? /نویسه باقی مانده/ : /characters remaining/,
+    )
+
+    await originalTextArea.evaluate(element => {
+      element.focus()
+      element.setSelectionRange(3, 10, 'backward')
+    })
+    const nextLanguage = language === 'fa' ? 'en' : 'fa'
+    await page.evaluate(language => {
+      window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', {
+        globals: { language },
+      })
+    }, nextLanguage)
+    await page
+      .getByRole('textbox', {
+        name: nextLanguage === 'fa' ? 'یادداشت' : 'Note',
+      })
+      .waitFor()
+    assert.deepEqual(
+      await originalTextArea.evaluate(element => {
+        return [
+          element.isConnected,
+          element.value,
+          element.selectionStart,
+          element.selectionEnd,
+          element.selectionDirection,
+          element === document.activeElement,
+        ]
+      }),
+      [true, draft, 3, 10, 'backward', true],
+    )
+
+    await page.goto(
+      textAreaStory + globals + '&args=maxlength:3;autoGrow:false',
+    )
+    await textArea.waitFor()
+    await textArea.pressSequentially('four')
+    assert.equal(await textArea.inputValue(), 'fou')
+    assert.match(
+      await page.locator('#storybook-root output').textContent(),
+      language === 'fa' ? /۰/ : /0/,
+    )
+  }
+  await page.setViewportSize(labelViewport)
+
   const textFieldStory =
     base + 'iframe.html?viewMode=story&id=components-textfield--text-field'
   const textFieldLabel = page.locator('#storybook-root label')

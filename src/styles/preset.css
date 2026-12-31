@@ -12,6 +12,7 @@
 @source '../segmented-control/SegmentedControl.svelte';
 @source '../switch/Switch.svelte';
 @source '../text-field/TextField.svelte';
+@source '../text-area/TextArea.svelte';
 
 @utility dook-focus {
   outline: var(--focus-width) solid var(--focus-ring);

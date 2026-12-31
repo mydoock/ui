@@ -46,3 +46,6 @@ export type {
   TextFieldSize,
   TextFieldType,
 } from './text-field/types.js'
+
+export { default as TextArea } from './text-area/TextArea.svelte'
+export type { TextAreaProps, TextAreaSize } from './text-area/types.js'

@@ -2,7 +2,7 @@
 
 [System](README.md) · [Named exports](../../src/index.ts) · [State and focus rules](interaction.md)
 
-All eleven exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
+All thirteen exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
 
 ## Mandatory component review
 
@@ -93,3 +93,7 @@ FieldGroup is an unboxed fieldset with semibold title legend, optional hint 8 be
 ### [TextField](../../src/text-field/TextField.svelte)
 
 TextField composes Field and Input, forwarding the native type, name, autocomplete, input mode, value and input ref. A password type adds a separate icon-only Button at the logical end, with an 8 px gap and a 44 px minimum target. The host supplies localized show and hide labels. Keep one Input mounted when validation changes its description IDs or invalid state so the draft, selection and IME composition remain intact.
+
+### [TextArea](../../src/text-area/TextArea.svelte)
+
+TextArea wraps Bits UI `Textarea.Root` and forwards native textarea attributes. It defaults to three rows with fixed height and supports native `maxlength`, required, disabled and read-only behavior. `autoGrow` opts into growth from `rows` up to `maxRows` (default 8), then native scrolling keeps longer drafts and the caret reachable. It defaults to `dir="auto"` for mixed-script free text and allows an explicit direction override. `remainingLabel` optionally supplies the host-localized remaining count when `maxlength` is set; the count is associated as a description and uses `aria-live="off"` so typing does not trigger repeated announcements. Keep the same textarea mounted through live language changes.
