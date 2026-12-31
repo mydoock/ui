@@ -104,17 +104,16 @@ jobs:
         run: |
           cd "$(mktemp -d)"
           npm init -y >/dev/null
-          # A successful publish can precede registry visibility by several minutes.
+          # Metadata, tarballs and attestations propagate independently.
           for attempt in {1..30}; do
-            if npm view --prefer-online "@mydook/ui@$VERSION" dist.attestations.provenance.predicateType | grep -Fq 'https://slsa.dev/provenance/'; then
-              break
+            if npm install --prefer-online --ignore-scripts --no-audit --save-exact "@mydook/ui@$VERSION" &&
+              npm audit signatures &&
+              npm view --prefer-online "@mydook/ui@$VERSION" dist.attestations.provenance.predicateType | grep -Fq 'https://slsa.dev/provenance/'; then
+              exit 0
             fi
-            if [[ "$attempt" == 30 ]]; then exit 1; fi
             sleep 15
           done
-          npm install --prefer-online --ignore-scripts --no-audit --save-exact "@mydook/ui@$VERSION"
-          npm audit signatures
-          npm view "@mydook/ui@$VERSION" dist.attestations.provenance.predicateType | grep -F 'https://slsa.dev/provenance/'
+          exit 1
 
   pages:
     needs: [release, verify]
