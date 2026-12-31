@@ -92,7 +92,7 @@ jobs:
     if: needs.release.outputs.version != ''
     permissions: {}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 12
     steps:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -104,7 +104,15 @@ jobs:
         run: |
           cd "$(mktemp -d)"
           npm init -y >/dev/null
-          npm install --ignore-scripts --no-audit --save-exact "@mydook/ui@$VERSION"
+          # A successful publish can precede registry visibility by several minutes.
+          for attempt in {1..30}; do
+            if npm view --prefer-online "@mydook/ui@$VERSION" dist.attestations.provenance.predicateType | grep -Fq 'https://slsa.dev/provenance/'; then
+              break
+            fi
+            if [[ "$attempt" == 30 ]]; then exit 1; fi
+            sleep 15
+          done
+          npm install --prefer-online --ignore-scripts --no-audit --save-exact "@mydook/ui@$VERSION"
           npm audit signatures
           npm view "@mydook/ui@$VERSION" dist.attestations.provenance.predicateType | grep -F 'https://slsa.dev/provenance/'
 
