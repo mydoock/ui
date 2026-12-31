@@ -58,6 +58,17 @@ Pass decorative SVGs as `leading` or `trailing` snippets. Icon-only buttons requ
 
 Use `disabled` for unavailable actions. During a request, `loading` preserves the accessible name and focus while blocking repeat clicks. Announce progress and results in a nearby localized `role="status"` region. Guard the form submission handler as well when other controls can submit the same form.
 
+## Keyboard and focus
+
+Apply `focus-visible:dook-focus` to the focusable element. The preset uses the theme ring, a 2 px outline, a 2 px gap and the system Highlight color in forced colors. Reserve 4 px around each control and keep the outline clear of clipping and sticky content.
+
+- Keep Tab and Shift+Tab in DOM reading order. Use native buttons and checkboxes, preserve text editing and IME composition, and provide keyboard alternatives to gestures.
+- Within horizontal composites, Right moves physically right and Left moves left in either language. Home and End go to the logical first and last items. Keep ordinary button groups individually tabbable. Implement roving focus with each composite.
+- Escape closes only the topmost dismissible layer. Keep nonmodal content reachable. Contain focus inside modals and choose the safest initial action for destructive confirmation.
+- After the DOM updates, return focus to the opener unless the action transferred focus elsewhere. If the opener disappeared, use the next surviving item, then the previous one, then the section heading with `tabindex="-1"`. Keep stable IDs across language changes.
+
+Try Tokens → Focus. Tab to Remove, press Enter, then Escape to cancel or Tab and Space to confirm. Remove the middle item, then the last and finally the remaining item to exercise all three fallbacks.
+
 ## Motion
 
 Set `data-motion="reduce"` on the document root when the saved preference requests reduced motion. Use `data-motion="system"` otherwise. The Tailwind variant `dook-motion:` enables motion only when both the system and Dook allow it. Keep the final state outside the variant. Apply the variant to transitions, animation utilities and decorative transforms.

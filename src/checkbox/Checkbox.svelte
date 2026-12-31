@@ -49,7 +49,7 @@
   class={[
     'group/checkbox inline-flex min-h-target min-w-target max-w-full touch-manipulation appearance-none items-center justify-center rounded-control py-1 text-start align-middle font-semibold text-foreground',
     'cursor-pointer disabled:cursor-not-allowed disabled:text-interactive-disabled-foreground aria-readonly:cursor-default',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring',
+    'focus-visible:dook-focus',
     className,
   ]}
 >

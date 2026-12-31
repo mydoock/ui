@@ -101,7 +101,7 @@
   aria-disabled={loading || attributes['aria-disabled']}
   class={[
     'group/button inline-grid max-w-full touch-manipulation appearance-none place-items-center border py-1 text-center align-middle font-semibold',
-    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring forced-colors:border-[ButtonText]',
+    'focus-visible:dook-focus forced-colors:border-[ButtonText]',
     'disabled:cursor-not-allowed disabled:border-transparent disabled:bg-interactive-disabled disabled:text-interactive-disabled-foreground',
     'dook-motion:transition dook-motion:duration-(--motion-fast) dook-motion:ease-motion',
     variants[variant].base,

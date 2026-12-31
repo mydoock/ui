@@ -4,6 +4,15 @@
 @source '../checkbox/Checkbox.svelte';
 @source '../icon/Icon.svelte';
 
+@utility dook-focus {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+
+  @media (forced-colors: active) {
+    outline-color: Highlight;
+  }
+}
+
 @custom-variant dook-motion {
   @media (prefers-reduced-motion: no-preference) {
     &:where(:root:not([data-motion='reduce']) *) {

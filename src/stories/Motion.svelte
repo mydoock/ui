@@ -71,7 +71,7 @@
     }
       <button
         type="button"
-        class="relative min-h-target min-w-target flex-auto rounded-sm px-3 text-body font-semibold aria-pressed:text-accent-subtle-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+        class="relative min-h-target min-w-target flex-auto rounded-sm px-3 text-body font-semibold aria-pressed:text-accent-subtle-foreground focus-visible:dook-focus"
         aria-pressed={selected === index}
         onclick={event => {
           selected = index

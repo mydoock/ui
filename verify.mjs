@@ -668,6 +668,87 @@ try {
 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
 
+  async function checkFocus(target) {
+    await target.waitFor()
+    assert.deepEqual(
+      await target.evaluate(element => {
+        const style = getComputedStyle(element)
+        return [
+          element.matches(':focus-visible'),
+          style.outlineStyle,
+          style.outlineWidth,
+          style.outlineOffset,
+        ]
+      }),
+      [true, 'solid', '2px', '2px'],
+    )
+  }
+
+  for (const language of ['en', 'fa']) {
+    for (const theme of ['light', 'dark']) {
+      const focusStory =
+        base +
+        `iframe.html?viewMode=story&id=tokens--focus&globals=language:${language};theme:${theme}`
+      await page.goto(focusStory)
+      const numbering = page.getByRole('checkbox')
+      const actions = page.locator('li button')
+      const first = actions.first()
+      const cancel = page.getByRole('button', {
+        name: language === 'fa' ? 'انصراف' : 'Cancel',
+      })
+      await numbering.waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      await page.keyboard.press('Tab')
+      await checkFocus(numbering)
+      await page.keyboard.press('Space')
+      assert.equal(await numbering.getAttribute('aria-checked'), 'true')
+      await page.keyboard.press('Tab')
+      await checkFocus(first)
+      await page.keyboard.press('Shift+Tab')
+      await checkFocus(numbering)
+      await page.keyboard.press('Tab')
+      await page.keyboard.press('Enter')
+      await checkFocus(cancel)
+      await audit(page)
+      await page.screenshot({
+        animations: 'disabled',
+        path: `review/focus-${language}-${theme}.png`,
+      })
+      await page.keyboard.press('Escape')
+      await checkFocus(first)
+      await page.emulateMedia({ forcedColors: 'active' })
+      await checkFocus(first)
+      await page.keyboard.press('Shift+Tab')
+      await checkFocus(numbering)
+      await page.keyboard.press('Tab')
+      await page.emulateMedia({ forcedColors: 'none' })
+      const middle = actions.nth(1)
+      const lastName = await actions.last().getAttribute('aria-label')
+      await page.keyboard.press('Tab')
+      await checkFocus(middle)
+      for (const target of [middle, first, page.getByRole('heading')]) {
+        await page.keyboard.press('Enter')
+        await checkFocus(cancel)
+        await page.keyboard.press('Tab')
+        await page.keyboard.press('Space')
+        await checkFocus(target)
+        assert.ok((await page.getByRole('status').textContent()).trim())
+        if (target === middle) {
+          assert.equal(await middle.getAttribute('aria-label'), lastName)
+        }
+      }
+      await page.getByRole('button').click()
+      await first.click()
+      assert.equal(
+        await cancel.evaluate(element => {
+          return element.matches(':focus-visible')
+        }),
+        false,
+      )
+    }
+  }
+
   const iconStory = base + 'iframe.html?viewMode=story&id=components-icon--icon'
   const glyph = page.locator('#storybook-root svg')
 
