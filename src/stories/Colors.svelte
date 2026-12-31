@@ -10,14 +10,13 @@
     ['border', 'حاشیه‌ها'],
     ['focus', 'تمرکز'],
     ['accent', 'تأکید'],
+    ['interactive', 'تعامل'],
+    ['overlay', 'لایه'],
     ['status', 'وضعیت'],
-    ['sand', 'ماسه‌ای'],
     ['neutral', 'خنثی'],
-    ['navy', 'سرمه‌ای'],
-    ['clay', 'سفالی'],
-    ['teal', 'سبزآبی'],
-    ['gold', 'طلایی'],
+    ['green', 'سبز'],
     ['red', 'قرمز'],
+    ['amber', 'کهربایی'],
     ['blue', 'آبی'],
   ])
 
@@ -173,8 +172,8 @@
   }
 
   button[aria-pressed='true'] {
-    background: var(--dook-color-accent-strong);
-    color: var(--dook-color-accent-on-strong);
+    background: var(--dook-color-accent-primary);
+    color: var(--dook-color-text-on-accent);
   }
 
   p {
@@ -182,7 +181,7 @@
     overflow-wrap: anywhere;
     position: sticky;
     inset-block-start: 0;
-    background: var(--dook-color-surface-page);
+    background: var(--dook-color-surface-canvas);
     padding-block: 0.5rem;
   }
 
@@ -208,7 +207,7 @@
     cursor: pointer;
     text-align: start;
     border-radius: 12px;
-    background: var(--dook-color-surface-default);
+    background: var(--dook-color-surface-primary);
     overflow: hidden;
   }
 

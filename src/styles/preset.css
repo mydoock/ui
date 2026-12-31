@@ -1,24 +1,63 @@
 @import './theme.css';
-@import './base.css';
-
-@source '../components';
 
 @theme inline {
-  --color-surface-page: var(--dook-color-surface-page);
-  --color-surface-default: var(--dook-color-surface-default);
-  --color-surface-subtle: var(--dook-color-surface-subtle);
-  --color-surface-raised: var(--dook-color-surface-raised);
-  --color-text-primary: var(--dook-color-text-primary);
-  --color-text-secondary: var(--dook-color-text-secondary);
-  --color-border-default: var(--dook-color-border-default);
+  --color-surface-canvas: var(--dook-color-surface-canvas);
+  --color-surface-primary: var(--dook-color-surface-primary);
+  --color-surface-secondary: var(--dook-color-surface-secondary);
+  --color-surface-tertiary: var(--dook-color-surface-tertiary);
+  --color-surface-elevated: var(--dook-color-surface-elevated);
+  --color-surface-overlay: var(--dook-color-surface-overlay);
+  --color-surface-inverse: var(--dook-color-surface-inverse);
+  --color-surface-glass: var(--dook-color-surface-glass);
+  --color-surface-glass-elevated: var(--dook-color-surface-glass-elevated);
+  --color-overlay-scrim: var(--dook-color-overlay-scrim);
+
+  --color-foreground: var(--dook-color-text-primary);
+  --color-foreground-secondary: var(--dook-color-text-secondary);
+  --color-foreground-tertiary: var(--dook-color-text-tertiary);
+  --color-placeholder: var(--dook-color-text-placeholder);
+  --color-disabled-foreground: var(--dook-color-text-disabled);
+  --color-inverse: var(--dook-color-text-inverse);
+  --color-on-accent: var(--dook-color-text-on-accent);
+  --color-link: var(--dook-color-text-link);
+  --color-link-hover: var(--dook-color-text-link-hover);
+
   --color-border-subtle: var(--dook-color-border-subtle);
+  --color-border-default: var(--dook-color-border-default);
+  --color-border-strong: var(--dook-color-border-strong);
   --color-focus-ring: var(--dook-color-focus-ring);
-  --color-accent-strong: var(--dook-color-accent-strong);
-  --color-accent-on-strong: var(--dook-color-accent-on-strong);
+
+  --color-primary: var(--dook-color-accent-primary);
+  --color-primary-hover: var(--dook-color-accent-hover);
+  --color-primary-pressed: var(--dook-color-accent-pressed);
   --color-accent-subtle: var(--dook-color-accent-subtle);
-  --color-status-success: var(--dook-color-status-success);
-  --color-status-warning: var(--dook-color-status-warning);
-  --color-status-error: var(--dook-color-status-error);
-  --color-status-info: var(--dook-color-status-info);
-  --color-surface-veil: var(--dook-color-surface-veil);
+  --color-accent-subtle-hover: var(--dook-color-accent-subtle-hover);
+  --color-accent-subtle-foreground: var(--dook-color-accent-subtle-text);
+
+  --color-interactive-hover: var(--dook-color-interactive-hover);
+  --color-interactive-pressed: var(--dook-color-interactive-pressed);
+  --color-interactive-selected: var(--dook-color-interactive-selected);
+  --color-interactive-selected-foreground: var(
+    --dook-color-interactive-selected-text
+  );
+  --color-interactive-disabled: var(--dook-color-interactive-disabled);
+  --color-interactive-disabled-foreground: var(
+    --dook-color-interactive-disabled-text
+  );
+  --color-interactive-disabled-border: var(
+    --dook-color-interactive-disabled-border
+  );
+
+  --color-success: var(--dook-color-status-success-foreground);
+  --color-success-background: var(--dook-color-status-success-background);
+  --color-success-border: var(--dook-color-status-success-border);
+  --color-warning: var(--dook-color-status-warning-foreground);
+  --color-warning-background: var(--dook-color-status-warning-background);
+  --color-warning-border: var(--dook-color-status-warning-border);
+  --color-error: var(--dook-color-status-error-foreground);
+  --color-error-background: var(--dook-color-status-error-background);
+  --color-error-border: var(--dook-color-status-error-border);
+  --color-info: var(--dook-color-status-info-foreground);
+  --color-info-background: var(--dook-color-status-info-background);
+  --color-info-border: var(--dook-color-status-info-border);
 }

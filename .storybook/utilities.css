@@ -2,13 +2,16 @@
 @import '../src/styles/preset.css';
 
 @source '../src/stories';
-@source '../src/components';
+
+:root {
+  font-family: 'Nunito Sans Variable', system-ui, sans-serif;
+}
 
 :root:lang(fa) {
-  --dook-type-family-persian: 'Vazirmatn', Tahoma, sans-serif;
+  font-family: 'Estedad Variable', Tahoma, sans-serif;
 }
 
 body.sb-show-main {
-  background: var(--dook-color-surface-page);
+  background: var(--dook-color-surface-canvas);
   color: var(--dook-color-text-primary);
 }

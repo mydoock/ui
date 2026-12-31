@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { mkdir, readFile } from 'node:fs/promises'
 
 import axe from 'axe-core'
 import { chromium } from 'playwright'
@@ -13,6 +14,297 @@ const server = await preview({
 const browser = await chromium.launch({ channel: 'chromium' })
 
 const base = server.resolvedUrls.local[0]
+
+await mkdir('review', { recursive: true })
+
+function parseDeclarations(source) {
+  return Object.fromEntries(
+    [...source.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)].map(match => {
+      return [match[1], match[2].trim()]
+    }),
+  )
+}
+
+function parseColor(value) {
+  const hexMatch = value.match(/^#([\da-f]{6})$/i)
+
+  if (hexMatch) {
+    return {
+      channels: [0, 2, 4].map(index => {
+        return Number.parseInt(hexMatch[1].slice(index, index + 2), 16)
+      }),
+      alpha: 1,
+    }
+  }
+
+  const rgbMatch = value.match(
+    /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*\/\s*([\d.]+)%\s*\)$/,
+  )
+
+  assert.ok(rgbMatch, `Unsupported color token value: ${value}`)
+
+  return {
+    channels: rgbMatch.slice(1, 4).map(Number),
+    alpha: Number(rgbMatch[4]) / 100,
+  }
+}
+
+function resolveColor(name, declarations, seen = new Set()) {
+  assert.ok(!seen.has(name), `Circular color token reference: ${name}`)
+  seen.add(name)
+
+  const value = declarations[name]
+
+  assert.ok(value, `Missing color token: ${name}`)
+
+  const referenceMatch = value.match(/^var\((--[\w-]+)\)$/)
+
+  if (referenceMatch) {
+    return resolveColor(referenceMatch[1], declarations, seen)
+  }
+
+  return parseColor(value)
+}
+
+function composite(foreground, background) {
+  return {
+    channels: foreground.channels.map((channel, index) => {
+      return Math.round(
+        channel * foreground.alpha +
+          background.channels[index] * (1 - foreground.alpha),
+      )
+    }),
+    alpha: 1,
+  }
+}
+
+function luminance(color) {
+  const [red, green, blue] = color.channels.map(channel => {
+    const normalized = channel / 255
+
+    if (normalized <= 0.04045) {
+      return normalized / 12.92
+    }
+
+    return ((normalized + 0.055) / 1.055) ** 2.4
+  })
+
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+}
+
+function contrast(foreground, background) {
+  const foregroundLuminance = luminance(foreground)
+  const backgroundLuminance = luminance(background)
+  const lighter = Math.max(foregroundLuminance, backgroundLuminance)
+  const darker = Math.min(foregroundLuminance, backgroundLuminance)
+
+  return (lighter + 0.05) / (darker + 0.05)
+}
+
+async function verifyColorContrast() {
+  const [primitives, semantics] = await Promise.all([
+    readFile('src/styles/primitives.css', 'utf8'),
+    readFile('src/styles/semantics.css', 'utf8'),
+  ])
+  const primitiveDeclarations = parseDeclarations(primitives)
+  const lightBlock = semantics.match(/^:root\s*\{([\s\S]*?)^\}/m)?.[1]
+  const darkBlock = semantics.match(
+    /^:root\[data-theme='dark'\]\s*\{([\s\S]*?)^\}/m,
+  )?.[1]
+
+  assert.ok(lightBlock, 'Missing light semantic color declarations')
+  assert.ok(darkBlock, 'Missing dark semantic color declarations')
+
+  const lightDeclarations = {
+    ...primitiveDeclarations,
+    ...parseDeclarations(lightBlock),
+  }
+  const darkDeclarations = {
+    ...lightDeclarations,
+    ...parseDeclarations(darkBlock),
+  }
+  const surfaceNames = [
+    'surface-canvas',
+    'surface-primary',
+    'surface-secondary',
+    'surface-tertiary',
+    'surface-elevated',
+    'surface-overlay',
+  ]
+  const measuredText = []
+  const measuredNonText = []
+
+  function resolve(theme, role) {
+    const declarations =
+      theme === 'light' ? lightDeclarations : darkDeclarations
+
+    return resolveColor(`--dook-color-${role}`, declarations)
+  }
+
+  assert.deepEqual(resolve('light', 'accent-primary'), {
+    channels: [0, 0, 0],
+    alpha: 1,
+  })
+  assert.deepEqual(resolve('dark', 'accent-primary'), {
+    channels: [255, 255, 255],
+    alpha: 1,
+  })
+
+  function check(theme, foreground, background, minimum, kind) {
+    const ratio = contrast(foreground, background)
+
+    assert.ok(
+      ratio >= minimum,
+      `${theme} contrast ${ratio.toFixed(2)}:1 is below ${minimum}:1`,
+    )
+
+    const results = kind === 'text' ? measuredText : measuredNonText
+    results.push(ratio)
+  }
+
+  for (const theme of ['light', 'dark']) {
+    for (const textRole of [
+      'text-primary',
+      'text-secondary',
+      'text-tertiary',
+      'text-placeholder',
+      'text-disabled',
+      'text-link',
+      'text-link-hover',
+    ]) {
+      for (const surfaceName of surfaceNames) {
+        check(
+          theme,
+          resolve(theme, textRole),
+          resolve(theme, surfaceName),
+          4.5,
+          'text',
+        )
+      }
+    }
+
+    check(
+      theme,
+      resolve(theme, 'text-inverse'),
+      resolve(theme, 'surface-inverse'),
+      4.5,
+      'text',
+    )
+
+    for (const actionState of [
+      'accent-primary',
+      'accent-hover',
+      'accent-pressed',
+    ]) {
+      check(
+        theme,
+        resolve(theme, 'text-on-accent'),
+        resolve(theme, actionState),
+        4.5,
+        'text',
+      )
+    }
+
+    check(
+      theme,
+      resolve(theme, 'accent-subtle-text'),
+      resolve(theme, 'accent-subtle'),
+      4.5,
+      'text',
+    )
+    check(
+      theme,
+      resolve(theme, 'accent-subtle-text'),
+      resolve(theme, 'accent-subtle-hover'),
+      4.5,
+      'text',
+    )
+    check(
+      theme,
+      resolve(theme, 'interactive-selected-text'),
+      resolve(theme, 'interactive-selected'),
+      4.5,
+      'text',
+    )
+    check(
+      theme,
+      resolve(theme, 'interactive-disabled-text'),
+      resolve(theme, 'interactive-disabled'),
+      4.5,
+      'text',
+    )
+    check(
+      theme,
+      resolve(theme, 'interactive-disabled-border'),
+      resolve(theme, 'interactive-disabled'),
+      3,
+      'non-text',
+    )
+
+    for (const status of ['success', 'warning', 'error', 'info']) {
+      check(
+        theme,
+        resolve(theme, `status-${status}-foreground`),
+        resolve(theme, `status-${status}-background`),
+        4.5,
+        'text',
+      )
+      check(
+        theme,
+        resolve(theme, `status-${status}-border`),
+        resolve(theme, `status-${status}-background`),
+        3,
+        'non-text',
+      )
+    }
+
+    for (const surfaceName of surfaceNames) {
+      check(
+        theme,
+        resolve(theme, 'border-default'),
+        resolve(theme, surfaceName),
+        3,
+        'non-text',
+      )
+      check(
+        theme,
+        resolve(theme, 'border-strong'),
+        resolve(theme, surfaceName),
+        3,
+        'non-text',
+      )
+      check(
+        theme,
+        resolve(theme, 'focus-ring'),
+        resolve(theme, surfaceName),
+        3,
+        'non-text',
+      )
+    }
+  }
+
+  const extremes = {
+    black: { channels: [0, 0, 0], alpha: 1 },
+    white: { channels: [255, 255, 255], alpha: 1 },
+  }
+
+  for (const theme of ['light', 'dark']) {
+    const backdrop = theme === 'light' ? extremes.black : extremes.white
+
+    for (const glassRole of ['surface-glass', 'surface-glass-elevated']) {
+      const renderedGlass = composite(resolve(theme, glassRole), backdrop)
+
+      check(theme, resolve(theme, 'text-primary'), renderedGlass, 4.5, 'text')
+      check(theme, resolve(theme, 'focus-ring'), renderedGlass, 3, 'non-text')
+    }
+  }
+
+  return {
+    minimumText: Math.min(...measuredText),
+    minimumNonText: Math.min(...measuredNonText),
+    pairCount: measuredText.length + measuredNonText.length,
+  }
+}
 
 async function audit(page) {
   const issues = await page.evaluate(async () => {
@@ -32,6 +324,10 @@ async function audit(page) {
 }
 
 try {
+  const contrastResults = await verifyColorContrast()
+
+  assert.ok(contrastResults.minimumText >= 4.5)
+  assert.ok(contrastResults.minimumNonText >= 3)
   const page = await browser.newPage({
     viewport: { width: 390, height: 720 },
     permissions: ['clipboard-read', 'clipboard-write'],
@@ -48,79 +344,177 @@ try {
 
   for (const language of ['en', 'fa']) {
     for (const theme of ['light', 'dark']) {
-      for (const component of ['button', 'switch', 'dialog', 'colors']) {
-        const id =
-          component === 'colors'
-            ? 'tokens-colors--palette'
-            : `components-${component}--${component}`
+      await page.goto(
+        base +
+          `iframe.html?viewMode=story&id=tokens--color-palette&globals=language:${language};theme:${theme}`,
+      )
 
-        await page.goto(
-          base +
-            `iframe.html?viewMode=story&id=${id}&globals=language:${language};theme:${theme}`,
-        )
+      const tiles = page.locator('.tiles button')
+      const paletteButton = tiles.first()
 
-        const buttons = page.locator(
-          component === 'colors' ? '.tiles button' : '#storybook-root button',
-        )
-        const button = buttons.first()
+      await paletteButton.waitFor()
+      await page.addScriptTag({ content: axe.source })
+      assert.equal(
+        await page.locator('html').getAttribute('dir'),
+        language === 'fa' ? 'rtl' : 'ltr',
+      )
+      assert.equal(await page.locator('html').getAttribute('data-theme'), theme)
+      assert.equal(
+        await page.locator('html').evaluate(element => {
+          return getComputedStyle(element).fontFamily
+        }),
+        language === 'fa'
+          ? '"Estedad Variable", Tahoma, sans-serif'
+          : '"Nunito Sans Variable", system-ui, sans-serif',
+      )
+      const loadedFonts = await page.evaluate(async () => {
+        const [latin, persian] = await Promise.all([
+          document.fonts.load('400 16px "Nunito Sans Variable"', 'Dook'),
+          document.fonts.load('400 16px "Estedad Variable"', 'رنگ'),
+        ])
 
-        await button.waitFor()
-        await page.addScriptTag({ content: axe.source })
-        assert.equal(
-          await page.locator('html').getAttribute('dir'),
-          language === 'fa' ? 'rtl' : 'ltr',
-        )
-        assert.equal(
-          await page.locator('html').getAttribute('data-theme'),
-          theme,
-        )
-        assert.equal(await buttons.count(), component === 'colors' ? 33 : 1)
-        await audit(page)
-        await page.screenshot({
-          path: `review/${component}-${language}-${theme}.png`,
-          fullPage: true,
-        })
+        return [latin.length, persian.length]
+      })
 
-        if (component === 'button') {
-          assert.match(
-            await button.innerText(),
-            language === 'fa' ? /ادامه/ : /Continue/,
-          )
-          assert.equal(
-            await button.evaluate(element => {
-              return getComputedStyle(element).paddingInlineStart
-            }),
-            '24px',
-          )
-        } else if (component === 'dialog') {
-          await button.press('Enter')
-          await page.getByRole('dialog').waitFor()
-          await page.keyboard.press('Escape')
-          await page.waitForSelector('#storybook-root button:focus')
-        } else if (component === 'switch') {
-          await button.press('Space')
-          assert.equal(await button.getAttribute('aria-checked'), 'true')
-        } else {
-          await page.getByRole('searchbox').fill('clay')
-          assert.equal(await buttons.count(), 5)
-          await page.getByRole('searchbox').clear()
-          await page.locator('.tools button').last().click()
-          assert.equal(await buttons.count(), 17)
-          await button.click()
-          await page
-            .getByRole('status')
-            .getByText(/--dook-color-surface-page/)
-            .waitFor()
-          assert.equal(
-            await page.evaluate(() => {
-              return navigator.clipboard.readText()
-            }),
-            '--dook-color-surface-page',
-          )
-        }
-      }
+      assert.ok(
+        loadedFonts.every(count => {
+          return count > 0
+        }),
+      )
+      assert.equal(await tiles.count(), 43)
+      await audit(page)
+      await page.screenshot({
+        path: `review/colors-${language}-${theme}.png`,
+        fullPage: true,
+      })
+
+      await page.getByRole('searchbox').fill('neutral')
+      assert.equal(await tiles.count(), 15)
+      await page.getByRole('searchbox').clear()
+      await page.locator('.tools button').last().click()
+      assert.equal(await tiles.count(), 48)
+      await tiles.first().click()
+      await page
+        .getByRole('status')
+        .getByText(/--dook-color-surface-canvas/)
+        .waitFor()
+      assert.equal(
+        await page.evaluate(() => {
+          return navigator.clipboard.readText()
+        }),
+        '--dook-color-surface-canvas',
+      )
     }
   }
+
+  const managerPage = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  })
+
+  managerPage.setDefaultTimeout(5000)
+  managerPage.on('pageerror', error => {
+    errors.push(error)
+  })
+  await managerPage.route('https://**', route => {
+    return route.abort()
+  })
+  await managerPage.goto(base)
+  await managerPage.getByRole('button', { name: 'Theme Dark' }).waitFor()
+
+  await managerPage.waitForFunction(() => {
+    return getComputedStyle(document.body).backgroundColor === 'rgb(14, 17, 21)'
+  })
+  await managerPage
+    .frameLocator('#storybook-preview-iframe')
+    .locator('html[data-theme="dark"]')
+    .waitFor()
+  assert.equal(
+    await managerPage.locator('body').evaluate(element => {
+      return getComputedStyle(element).backgroundColor
+    }),
+    'rgb(14, 17, 21)',
+  )
+  assert.deepEqual(
+    await managerPage.evaluate(() => {
+      return {
+        sidebar: getComputedStyle(
+          document.querySelector('#storybook-sidebar-region'),
+        ).backgroundColor,
+        toolbar: getComputedStyle(document.querySelector('.sb-bar'))
+          .backgroundColor,
+      }
+    }),
+    { sidebar: 'rgb(14, 17, 21)', toolbar: 'rgb(0, 0, 0)' },
+  )
+  assert.equal(
+    await managerPage
+      .frameLocator('#storybook-preview-iframe')
+      .locator('html')
+      .getAttribute('data-theme'),
+    'dark',
+  )
+  await managerPage.screenshot({
+    path: 'review/manager-dark.png',
+    fullPage: true,
+  })
+
+  await managerPage.getByRole('button', { name: 'Language English' }).click()
+  await managerPage.getByRole('option', { name: 'Persian' }).click()
+  await managerPage.waitForFunction(() => {
+    return getComputedStyle(document.body).backgroundColor === 'rgb(14, 17, 21)'
+  })
+  await managerPage
+    .frameLocator('#storybook-preview-iframe')
+    .locator('html[data-theme="dark"]')
+    .waitFor()
+  assert.equal(
+    await managerPage
+      .frameLocator('#storybook-preview-iframe')
+      .locator('html')
+      .getAttribute('data-theme'),
+    'dark',
+  )
+
+  await managerPage.getByRole('button', { name: 'Language Persian' }).click()
+  await managerPage.getByRole('option', { name: 'English' }).click()
+  await managerPage.waitForFunction(() => {
+    return getComputedStyle(document.body).backgroundColor === 'rgb(14, 17, 21)'
+  })
+
+  await managerPage.getByRole('button', { name: 'Theme Dark' }).click()
+  await managerPage.getByRole('option', { name: 'Light' }).click()
+  await managerPage.waitForFunction(() => {
+    return (
+      getComputedStyle(document.body).backgroundColor === 'rgb(250, 250, 250)'
+    )
+  })
+  await managerPage
+    .frameLocator('#storybook-preview-iframe')
+    .locator('html[data-theme="light"]')
+    .waitFor()
+  assert.deepEqual(
+    await managerPage.evaluate(() => {
+      return {
+        sidebar: getComputedStyle(
+          document.querySelector('#storybook-sidebar-region'),
+        ).backgroundColor,
+        toolbar: getComputedStyle(document.querySelector('.sb-bar'))
+          .backgroundColor,
+      }
+    }),
+    { sidebar: 'rgb(250, 250, 250)', toolbar: 'rgb(243, 244, 246)' },
+  )
+  assert.equal(
+    await managerPage
+      .frameLocator('#storybook-preview-iframe')
+      .locator('html')
+      .getAttribute('data-theme'),
+    'light',
+  )
+  await managerPage.screenshot({
+    path: 'review/manager-light.png',
+    fullPage: true,
+  })
 
   assert.deepEqual(errors, [])
 } finally {

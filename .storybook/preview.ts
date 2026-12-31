@@ -1,5 +1,6 @@
 import type { Preview } from '@storybook/svelte-vite'
 
+import './fonts.css'
 import './utilities.css'
 
 export const globalTypes: Preview['globalTypes'] = {
@@ -9,7 +10,7 @@ export const globalTypes: Preview['globalTypes'] = {
       icon: 'globe',
       dynamicTitle: true,
       items: [
-        { value: 'fa', title: 'فارسی' },
+        { value: 'fa', title: 'Persian' },
         { value: 'en', title: 'English' },
       ],
     },
@@ -27,7 +28,7 @@ export const globalTypes: Preview['globalTypes'] = {
   },
 }
 
-export const initialGlobals = { language: 'fa', theme: 'light' }
+export const initialGlobals = { language: 'en', theme: 'dark' }
 
 export const parameters = {
   layout: 'centered',

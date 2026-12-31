@@ -1,58 +1,37 @@
 # Dook UI
 
-Svelte 5 components and a Tailwind CSS v4 preset for Persian and English.
-Explore the [component stories and palette](https://mydoock.github.io/ui/).
+`@mydook/ui` ships Dook color tokens and a Tailwind CSS v4 preset. Its monochromatic accent is pure black in light appearance and pure white in dark appearance. Independent neutral ramps shape each appearance, with semantic hues reserved for status roles.
 
 ## Use
 
-Install @mydook/ui alongside Svelte 5 and Tailwind CSS 4. Import the preset
-after Tailwind in your application stylesheet.
+Install `@mydook/ui` alongside Tailwind CSS 4. Import the preset after Tailwind:
 
 ```css
 @import 'tailwindcss';
 @import '@mydook/ui/preset.css';
 ```
 
-```svelte
-<script lang="ts">
-  import { Button } from '@mydook/ui'
-</script>
+Set `data-theme="light"` or `data-theme="dark"` on the document root for an explicit appearance. Without an explicit value, the preset follows `prefers-color-scheme`.
 
-<Button tone="primary">Continue</Button>
-```
+The preset exposes semantic utilities such as `bg-surface-canvas`, `bg-surface-glass`, `text-foreground`, `text-link`, `border-border-default`, `bg-primary`, and `bg-success-background`. Import `preset.css` as the single entry point so its token layers stay together.
 
-Button, Dialog and Switch are the only component exports. Supply localized
-labels and snippets. Dialog accepts an optional closeIcon snippet. Consumers
-own icons and fonts. Set lang, dir, data-theme and data-motion on the document
-root. Light and dark themes override the system default.
+## Token structure
 
-## Architecture
+- `src/styles/primitives.css` contains neutral and status color ramps. The accent uses neutral endpoints rather than a separate brand hue.
+- `src/styles/semantics.css` maps purpose-based roles for surfaces, materials, text, borders, focus, accent, interaction states, and status messages in both themes.
+- `src/styles/theme.css` loads the primitive and semantic layers.
+- `src/styles/preset.css` registers semantic colors with Tailwind and contains no component styling helpers.
 
-Each src/components directory contains a Svelte implementation, a named
-export, and one colocated story with Controls. Bits UI supplies keyboard and
-focus behavior. Use Svelte snippets for composition and bindable state for
-controlled interactions. Keep short Tailwind Variants definitions with the
-component. Extract larger definitions to a sibling variants module.
+Do not use primitive palette values in product components. Use semantic roles so themes and future platform-specific presentations can evolve without changing component intent. The primary accent is `#000000` in light appearance and `#ffffff` in dark appearance; hover and pressed states move through theme-specific neutral steps. Glass surface tokens are translucent materials; keep text on their paired semantic foreground roles and preserve the documented opacity levels over variable backgrounds.
 
-The [two-tier token model](https://martinfowler.com/articles/design-token-based-ui-architecture.html)
-keeps raw palette values in primitives.css. The semantic roles in semantics.css
-map those values to themes. theme.css composes both layers. base.css defines
-shared control styles. The preset registers semantic utilities such as
-bg-surface-page and text-accent-strong. Components consume semantic roles only.
+The design rationale, token roles, and contrast results are documented in [docs/design/token-review.md](../docs/design/token-review.md). Storybook's palette shows the primitive ramps and semantic roles in Persian and English, in light and dark appearances.
+
+Storybook loads Estedad and Nunito Sans from `.storybook/fonts` for its palette and bilingual interface previews. Their assets and OFL notices are outside the package file allowlist; they are not referenced by package styles, dependencies, or public exports.
 
 ## Development
 
-Use Node from .nvmrc and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`,
-`pnpm exec playwright install chromium`, then `pnpm check`. Screenshots go in
-review/. Run `pnpm storybook` to try the language and theme toolbar controls.
-The palette supports tier selection, search and copying CSS variable names.
-Only stories use Lucide and Google Fonts.
+Use Node from `.nvmrc` and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`, then `pnpm check`. Run `pnpm storybook` to inspect the palette and language/theme toolbar controls. The theme toolbar also updates Storybook's manager UI using its native theming API.
 
 ## Releases
 
-Develop on main, the only long-lived branch. Husky checks staged files and
-Conventional Commits. Every main push runs CI and semantic-release. Features,
-fixes and breaking changes determine versions. A release uses GitHub Actions
-OIDC for direct npm trusted publishing with provenance. The workflow verifies
-the published version and deploys Storybook to GitHub Pages. Configure npm
-for mydoock/ui and release.yml with publish permission. No npm token is stored.
+Develop on `main`, the only long-lived branch. Husky checks staged files and Conventional Commits. Every main push runs CI and semantic-release. The release workflow publishes with npm OIDC and provenance, then deploys Storybook to GitHub Pages.
