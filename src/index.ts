@@ -1,2 +1,5 @@
 export { default as Button } from './button/Button.svelte'
 export type { ButtonProps, ButtonSize, ButtonVariant } from './button/types.js'
+
+export { default as Checkbox } from './checkbox/Checkbox.svelte'
+export type { CheckboxProps, CheckboxSize } from './checkbox/types.js'

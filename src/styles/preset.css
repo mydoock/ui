@@ -1,6 +1,7 @@
 @import './theme.css';
 
 @source '../button/Button.svelte';
+@source '../checkbox/Checkbox.svelte';
 
 @theme inline {
   --spacing-target: var(--size-target);

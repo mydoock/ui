@@ -407,6 +407,77 @@ try {
     }
   }
 
+  const checkboxStory =
+    base + 'iframe.html?viewMode=story&id=components-checkbox--checkbox'
+  const checkbox = page.getByRole('checkbox').first()
+
+  for (const theme of ['light', 'dark']) {
+    await page.goto(
+      `${checkboxStory}&globals=theme:${theme}&args=indeterminate:true;required:true;description:On this device`,
+    )
+    await page.getByRole('checkbox', { name: 'Remember me' }).waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    assert.equal(await checkbox.getAttribute('aria-checked'), 'mixed')
+    assert.equal(await checkbox.getAttribute('aria-required'), 'true')
+    assert.equal(
+      await checkbox.evaluate(element => {
+        return document
+          .getElementById(element.getAttribute('aria-describedby'))
+          .textContent.trim()
+      }),
+      'On this device',
+    )
+
+    await page.keyboard.press('Tab')
+    assert.ok(
+      await checkbox.evaluate(element => {
+        return (
+          element.matches(':focus-visible') &&
+          getComputedStyle(element).outlineWidth === '2px'
+        )
+      }),
+    )
+    await page.keyboard.press('Space')
+    await page.locator('[role=checkbox][aria-checked=true]').waitFor()
+    const input = page.locator('input[name=remember]')
+    assert.equal(
+      await input.evaluate(element => {
+        const form = document.createElement('form')
+        form.id = 'preferences'
+        document.body.append(form)
+        element.setAttribute('form', form.id)
+        return new FormData(form).get('remember')
+      }),
+      'on',
+    )
+    await checkbox.click()
+    await page.locator('[role=checkbox][aria-checked=false]').waitFor()
+    assert.ok(
+      await input.evaluate(element => {
+        return element.validity.valueMissing
+      }),
+    )
+  }
+
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(
+    checkboxStory +
+      '&globals=language:fa&args=disabled:true;checked:true;size:small',
+  )
+  await checkbox.waitFor()
+  assert.ok(await checkbox.isDisabled())
+  assert.equal(
+    await checkbox
+      .locator('path')
+      .first()
+      .evaluate(element => {
+        return getComputedStyle(element).transitionDuration
+      }),
+    '0s',
+  )
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+
   const playground =
     base + 'iframe.html?viewMode=story&id=components-button--button'
   const button = page.locator('#storybook-root button')
