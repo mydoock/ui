@@ -33,5 +33,8 @@ export type { LabelProps, LabelSize } from './label/types.js'
 export { default as Input } from './input/Input.svelte'
 export type { InputProps, InputSize } from './input/types.js'
 
+export { default as FieldGroup } from './field-group/FieldGroup.svelte'
+export type { FieldGroupProps } from './field-group/types.js'
+
 export { default as Field } from './field/Field.svelte'
 export type { FieldProps, FieldSize, FieldControlProps } from './field/types.js'

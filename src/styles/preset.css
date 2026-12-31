@@ -2,6 +2,7 @@
 
 @source '../button/Button.svelte';
 @source '../checkbox/Checkbox.svelte';
+@source '../field-group/FieldGroup.svelte';
 @source '../field/Field.svelte';
 @source '../input/Input.svelte';
 @source '../icon/Icon.svelte';

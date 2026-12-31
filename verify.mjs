@@ -1428,6 +1428,73 @@ try {
     const theme = language === 'fa' ? 'dark' : 'light'
     const globals = `&globals=language:${language};theme:${theme}`
     await page.mouse.move(0, 0)
+    await page.setViewportSize({ width: 320, height: 440 })
+    const groupStoryId = 'components-fieldgroup--field-group'
+    await page.goto(
+      base + 'iframe.html?viewMode=story&id=' + groupStoryId + globals,
+    )
+    const group = page.getByRole('group', {
+      name: language === 'fa' ? 'اطلاعات تماس' : 'Contact details',
+    })
+    await group.waitFor()
+    await page.addScriptTag({ content: axe.source })
+    await audit(page)
+    const inputs = group.getByRole('textbox')
+    assert.equal(await inputs.count(), 2)
+    const groupHintId = await hint.getAttribute('id')
+    assert.equal(await group.getAttribute('aria-describedby'), groupHintId)
+    assert.equal(await group.locator('input[aria-describedby]').count(), 0)
+    const legendBox = await group.locator('legend').boundingBox()
+    assert.equal(
+      (await hint.boundingBox()).y - legendBox.y - legendBox.height,
+      8,
+    )
+    const firstBox = await inputs.first().boundingBox()
+    assert.equal(
+      (await group.locator('label').last().boundingBox()).y -
+        firstBox.y -
+        firstBox.height,
+      16,
+    )
+    assert.ok(
+      await group.evaluate(element => {
+        return (
+          element.scrollWidth <= element.clientWidth &&
+          document.documentElement.scrollWidth <= innerWidth
+        )
+      }),
+    )
+    await page.screenshot({
+      path: `review/field-group-${language}-${theme}.png`,
+    })
+    await inputs.first().fill('draft')
+    async function updateGroup(updatedArgs) {
+      await page.evaluate(
+        ({ storyId, updatedArgs }) => {
+          window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateStoryArgs', {
+            storyId,
+            updatedArgs,
+          })
+        },
+        { storyId: groupStoryId, updatedArgs },
+      )
+    }
+    await updateGroup({ showError: true })
+    await errorMessage.waitFor()
+    assert.equal(
+      await group.getAttribute('aria-describedby'),
+      `${groupHintId} ${await errorMessage.getAttribute('id')}`,
+    )
+    assert.equal(await group.getAttribute('aria-invalid'), 'true')
+    assert.equal(await inputs.first().inputValue(), 'draft')
+    await audit(page)
+    await updateGroup({ disabled: true, showHint: false, showError: false })
+    await group.locator('input[disabled]').last().waitFor()
+    assert.equal(await group.locator('input[disabled]').count(), 2)
+    assert.equal(await group.getAttribute('aria-describedby'), null)
+    assert.equal(await group.getAttribute('aria-invalid'), null)
+
+    await page.setViewportSize({ width: 320, height: 240 })
     await page.goto(inputStory + globals)
     await field.waitFor()
     await page.addScriptTag({ content: axe.source })
