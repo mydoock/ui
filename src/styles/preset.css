@@ -11,6 +11,7 @@
 @source '../radio-group/RadioGroup.svelte';
 @source '../segmented-control/SegmentedControl.svelte';
 @source '../select/Select.svelte';
+@source '../surface/Surface.svelte';
 @source '../switch/Switch.svelte';
 @source '../text-field/TextField.svelte';
 @source '../text-area/TextArea.svelte';

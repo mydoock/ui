@@ -117,13 +117,17 @@ Use `material-solid` for editing, `material-subtle` for groups, `material-elevat
 
 Use `material-glass` for widgets and `material-glass-elevated` for spatial controls. Both default to opaque. Set `data-backdrop="controlled"` on the glass element only when the layout knows the wallpaper is suitable. Remove the attribute when switching to an unknown background. Raw background color utilities provide no fallback logic.
 
-```html
-<div
-  class="material-glass rounded-card p-card text-foreground"
+Surface defaults to solid material and card radius. It forwards div attributes and a bindable ref. Add spacing and shadows through `class`. Keep the scrim separate from content.
+
+```svelte
+<Surface
+  material="glass"
+  radius="card"
+  class="p-card"
   data-backdrop="controlled"
 >
-  …
-</div>
+  {workspaceName}
+</Surface>
 ```
 
 The preset enables 20 px blur only when supported, outside forced colors and with no reduced transparency preference. Keep glass layers separate. Nested glass utilities fall back to opaque. Avoid animating the filter.

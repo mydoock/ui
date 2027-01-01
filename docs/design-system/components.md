@@ -2,7 +2,7 @@
 
 [System](README.md) · [Named exports](../../src/index.ts) · [State and focus rules](interaction.md)
 
-All fourteen exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
+All fifteen exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
 
 ## Mandatory component review
 
@@ -103,3 +103,9 @@ TextArea wraps Bits UI `Textarea.Root` and forwards native textarea attributes. 
 Use Select for a single choice from a fixed list. Pass a localized `placeholder` and `options` with unique nonempty string values and localized labels. Use Field for a visible label, hint and error, or supply an accessible name on the trigger. Bind `value` or handle `onValueChange`. Supply `name` for Bits UI form submission and native required validation.
 
 The trigger follows Input sizing and stays in place. Its trailing 18 px chevron turns over 150 ms, instantly under reduced motion. The elevated list follows the trigger’s direction. Its shell expands from 97% at the edge facing the trigger as the list fades and moves 8 px into place over 210 ms. Closing reverses the motion over 150 ms. Reduced motion skips both transitions. Text and touch targets stay full-size. Hover uses a background tint with a forced-colors outline fallback. Rows wrap with 12 px inline padding and at least 44 px height. A trailing check identifies the selection independently of the highlighted row. Type to match labels, use arrows to skip disabled choices, Enter to accept and Escape to cancel.
+
+## Materials and overlays
+
+### [Surface](../../src/surface/Surface.svelte)
+
+Surface renders a passive div with foreground text, logical start alignment and wrapping. It inherits language and direction. Choose `material` from `solid` (default), `subtle`, `elevated`, `glass` and `glass-elevated`. Choose `radius` independently from `control`, `card` (default), `dialog` and `pill`. The [glass safeguards](foundations.md#materials) apply. Supply spacing and elevation through class. Children own semantics, focus and interaction. Surface adds no motion.

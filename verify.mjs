@@ -545,6 +545,74 @@ try {
         element.append(document.querySelector('.material-glass-elevated'))
       })
       assert.deepEqual((await readGlass())[1], opaque[1])
+      const surfaceStory =
+        base +
+        `iframe.html?viewMode=story&id=components-surface--surface&globals=language:${language};theme:${theme}`
+      await page.goto(surfaceStory)
+      const surface = page.locator('#storybook-root .material-solid')
+      await surface.waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      assert.equal(
+        await surface.locator('h2').textContent(),
+        language === 'fa' ? 'فضای کاری طراحی' : 'Design workspace',
+      )
+      assert.deepEqual(
+        await surface.evaluate(element => {
+          const style = getComputedStyle(element)
+
+          return [
+            element.tagName,
+            element.getAttribute('role'),
+            element.tabIndex,
+            style.direction,
+            style.textAlign,
+            style.borderRadius,
+            style.padding,
+            style.backgroundColor,
+            getComputedStyle(element.querySelector('bdi')).direction,
+          ]
+        }),
+        [
+          'DIV',
+          null,
+          -1,
+          language === 'fa' ? 'rtl' : 'ltr',
+          'start',
+          '12px',
+          '16px',
+          opaque[0][0],
+          'ltr',
+        ],
+      )
+      await page.screenshot({ path: `review/surface-${language}-${theme}.png` })
+
+      await page.goto(
+        surfaceStory +
+          '&args=material:glass;radius:control;title:' +
+          'W'.repeat(90),
+      )
+      await glass.waitFor()
+      assert.deepEqual(await readGlass(), [opaque[0]])
+      assert.equal(
+        await glass.evaluate(element => {
+          return (
+            getComputedStyle(element).borderRadius === '8px' &&
+            element.scrollWidth <= element.clientWidth
+          )
+        }),
+        true,
+      )
+
+      await page.goto(
+        surfaceStory +
+          '&args=material:glass-elevated;controlledBackdrop:true;radius:dialog',
+      )
+      await glass.waitFor()
+      assert.deepEqual(await readGlass(), [normal[1]])
+      await page.emulateMedia({ forcedColors: 'active' })
+      assert.deepEqual(await readGlass(), [[canvas, 'none']])
+      await page.emulateMedia({ forcedColors: 'none' })
     }
   }
 

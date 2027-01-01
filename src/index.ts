@@ -52,3 +52,10 @@ export type { TextAreaProps, TextAreaSize } from './text-area/types.js'
 
 export { default as Select } from './select/Select.svelte'
 export type { SelectOption, SelectProps, SelectSize } from './select/types.js'
+
+export { default as Surface } from './surface/Surface.svelte'
+export type {
+  SurfaceMaterial,
+  SurfaceProps,
+  SurfaceRadius,
+} from './surface/types.js'
