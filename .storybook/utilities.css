@@ -1,10 +1,9 @@
-@import 'tailwindcss' source(none);
-@import '../src/styles/preset.css';
+@import 'tailwindcss' source('../src');
 
-@source '../src/stories';
-@source '../src/**/*.stories.ts';
-
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 body.sb-show-main {
-  background: var(--surface-canvas);
-  color: var(--text-primary);
+  background: Canvas;
+  color: CanvasText;
 }

@@ -7,7 +7,10 @@ export default defineConfig({
   sortImports: {
     ...oxfmt.sortImports,
     customGroups: [
-      { groupName: 'framework', elementNamePattern: ['svelte', 'svelte/**'] },
+      {
+        groupName: 'framework',
+        elementNamePattern: ['react', 'react-dom', 'react-dom/**', 'react/**'],
+      },
     ],
     groups: [['builtin', 'framework'], ...oxfmt.sortImports.groups.slice(1)],
   },

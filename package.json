@@ -4,26 +4,22 @@
   "type": "module",
   "packageManager": "pnpm@10.32.1",
   "files": [
-    "dist/src/**/*.{css,js,svelte}",
-    "dist/types/**/*.ts",
-    "!dist/**/stories/**",
-    "!dist/**/*.{stories,test,spec}.*",
-    "!dist/src/**/types.js"
+    "dist"
   ],
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
-      "svelte": "./dist/src/index.js",
-      "default": "./dist/src/index.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
-    "./preset.css": "./dist/src/styles/preset.css"
+    "./styles.css": "./dist/styles.css"
   },
   "peerDependencies": {
-    "svelte": "^5.33.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "tailwindcss": "^4.3.5"
   },
   "scripts": {
-    "build": "svelte-package -i src",
+    "build": "vite build && tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
     "storybook": "pnpm build && storybook dev --disable-telemetry",
     "build-storybook": "storybook build --disable-telemetry",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test",
@@ -34,7 +30,7 @@
     "prepare": "husky 1>&2",
     "prepack": "pnpm build",
     "release": "semantic-release",
-    "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json"
+    "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@commitlint/cli": "21.3.0",
@@ -45,9 +41,6 @@
     "@semantic-release/npm": "14.0.1",
     "@semantic-release/release-notes-generator": "15.0.1",
     "@storybook/addon-a11y": "11.1.2",
-    "@storybook/svelte-vite": "11.1.2",
-    "@sveltejs/package": "4.0.1",
-    "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tailwindcss/vite": "4.3.5",
     "axe-core": "4.14.1",
     "conventional-changelog-conventionalcommits": "10.4.3",
@@ -59,13 +52,17 @@
     "playwright": "1.66.1",
     "semantic-release": "26.0.3",
     "storybook": "11.1.2",
-    "svelte": "5.64.0",
-    "svelte-check": "4.8.2",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.4.6"
+    "vite": "8.4.6",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@storybook/react-vite": "11.1.2",
+    "@vitejs/plugin-react": "6.4.0"
   },
-  "description": "Svelte components, semantic color tokens and a Tailwind CSS v4 preset for Dook",
+  "description": "React UI foundation for Dook",
   "publishConfig": {
     "access": "public"
   },
@@ -115,14 +112,9 @@
     "*.{css,html,json,md,yml,yaml}": [
       "oxfmt --write"
     ],
-    "*.{js,jsx,ts,tsx,cjs,cts,mjs,mts,svelte}": [
+    "*.{js,jsx,ts,tsx,cjs,cts,mjs,mts}": [
       "oxfmt --write",
       "oxlint --deny-warnings"
     ]
-  },
-  "dependencies": {
-    "@internationalized/date": "3.12.4",
-    "@lucide/svelte": "1.98.0",
-    "bits-ui": "2.24.5"
   }
 }
