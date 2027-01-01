@@ -59,3 +59,6 @@ export type {
   SurfaceProps,
   SurfaceRadius,
 } from './surface/types.js'
+
+export { default as Separator } from './separator/Separator.svelte'
+export type { SeparatorOrientation, SeparatorProps } from './separator/types.js'

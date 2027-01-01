@@ -39,7 +39,7 @@ Use one primary named story with typed meta per component. Center horizontally a
 ## Known distinctions and drift
 
 - The [Button example](../../src/button/stories/ButtonExample.svelte) uses a subfolder and helper types. This conflicts with the flat folder rule. Follow AGENTS for new work. Its constrained width belongs to the canvas.
-- The package guide mentions Button source registration. The preset registers all fifteen component files. Continue registering every new implementation.
+- The package guide mentions Button source registration. The preset registers all sixteen component files. Continue registering every new implementation.
 - The [Motion fixture](../../src/stories/Motion.svelte) uses pressed buttons and variable widths. The exported SegmentedControl uses radios and equal widths. Use the export for modes. Its medium weight and extra-small shadow are local styling, outside the two semantic weights and three elevation roles.
 - Input uses its own edge focus and control type tiers. Switch has a longer morph. Button interpolates radius. Preserve these specific treatments and do not promote them to shared defaults.
 - The [Materials fixture](../../src/stories/Materials.svelte) places an elevated sample over scrim. The [radius fixture](../../src/stories/RadiusElevation.svelte) explicitly labels the overlay/dialog pairing. Use the latter for proposed modal geometry. Neither fixture implements dialog behavior.

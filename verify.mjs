@@ -545,6 +545,54 @@ try {
         element.append(document.querySelector('.material-glass-elevated'))
       })
       assert.deepEqual((await readGlass())[1], opaque[1])
+      const separatorStory =
+        base +
+        `iframe.html?viewMode=story&id=components-separator--separator&globals=language:${language};theme:${theme}`
+      for (const vertical of [false, true]) {
+        for (const decorative of [false, true]) {
+          const orientation = vertical ? 'vertical' : 'horizontal'
+          await page.goto(
+            separatorStory +
+              `&args=orientation:${orientation};decorative:${decorative}`,
+          )
+          const rule = page.locator('[data-separator-root]')
+          await rule.waitFor()
+          await page.addScriptTag({ content: axe.source })
+          await audit(page)
+          assert.equal(
+            await page.getByRole('separator').count(),
+            decorative ? 0 : 1,
+          )
+          assert.equal(
+            await rule.getAttribute('aria-hidden'),
+            decorative ? 'true' : null,
+          )
+          assert.equal(await rule.getAttribute('aria-orientation'), orientation)
+          assert.deepEqual(
+            await rule.evaluate(element => {
+              const style = getComputedStyle(element)
+              return [
+                element.tabIndex,
+                style.direction,
+                element.offsetWidth,
+                element.offsetHeight,
+              ]
+            }),
+            [
+              -1,
+              language === 'fa' ? 'rtl' : 'ltr',
+              vertical ? 1 : 288,
+              vertical ? 24 : 1,
+            ],
+          )
+          if (!decorative) {
+            await page.screenshot({
+              path: `review/separator-${orientation}-${language}-${theme}.png`,
+            })
+          }
+        }
+      }
+
       const surfaceStory =
         base +
         `iframe.html?viewMode=story&id=components-surface--surface&globals=language:${language};theme:${theme}`

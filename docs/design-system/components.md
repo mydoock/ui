@@ -2,7 +2,7 @@
 
 [System](README.md) · [Named exports](../../src/index.ts) · [State and focus rules](interaction.md)
 
-All fifteen exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
+All sixteen exports are covered below. Read the adjacent `types.ts` for accepted props. Numbers are CSS px at a 16 px root. Triples mean small / medium / large. Sized controls default to medium and use caption / body / title. Unless specified, keep surfaces flat with no shadow, inherit direction, wrap at available width, use the common focus outline on actions and leave static content out of the tab order. An absent state or size is not a request for a new prop.
 
 ## Mandatory component review
 
@@ -109,3 +109,7 @@ The trigger follows Input sizing and stays in place. Its trailing 18 px chevron 
 ### [Surface](../../src/surface/Surface.svelte)
 
 Surface renders a passive div with foreground text, logical start alignment and wrapping. It inherits language and direction. Choose `material` from `solid` (default), `subtle`, `elevated`, `glass` and `glass-elevated`. Choose `radius` independently from `control`, `card` (default), `dialog` and `pill`. The [glass safeguards](foundations.md#materials) apply. Supply spacing and elevation through class. Children own semantics, focus and interaction. Surface adds no motion.
+
+### [Separator](../../src/separator/Separator.svelte)
+
+A 1 px strong border marks a meaningful division. It defaults to horizontal and fills the available width. Use `orientation="vertical"` in a flex row or grid to stretch to the row height. The rule inherits direction and exposes its orientation to assistive technology. Set `decorative` for a subtle rule hidden from assistive technology. The parent owns spacing. Neither mode adds motion or a focus stop.
