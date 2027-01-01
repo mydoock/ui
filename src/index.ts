@@ -49,3 +49,6 @@ export type {
 
 export { default as TextArea } from './text-area/TextArea.svelte'
 export type { TextAreaProps, TextAreaSize } from './text-area/types.js'
+
+export { default as Select } from './select/Select.svelte'
+export type { SelectOption, SelectProps, SelectSize } from './select/types.js'

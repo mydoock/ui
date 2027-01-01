@@ -1638,6 +1638,188 @@ try {
   }
   await page.setViewportSize(labelViewport)
 
+  const selectStory =
+    base + 'iframe.html?viewMode=story&id=components-select--select'
+  const trigger = page.getByRole('combobox')
+  const listbox = page.getByRole('listbox')
+  const workspace = page.locator('input[name=workspace]')
+
+  await page.setViewportSize({ width: 320, height: 480 })
+  for (const language of ['en', 'fa']) {
+    const persian = language === 'fa'
+    for (const theme of ['light', 'dark']) {
+      await page.goto(
+        selectStory + `&globals=language:${language};theme:${theme}`,
+      )
+      await trigger.waitFor()
+      await page.addScriptTag({ content: axe.source })
+      await audit(page)
+      assert.equal(
+        await trigger.getAttribute('aria-label'),
+        persian ? 'فضای کاری' : 'Workspace',
+      )
+      assert.ok((await trigger.boundingBox()).height >= 44)
+      assert.equal(
+        await workspace.evaluate(input => {
+          return input.validity.valueMissing
+        }),
+        true,
+      )
+      await trigger.press('ArrowDown')
+      await listbox.waitFor()
+      await page.locator('[data-highlighted][data-value=personal]').waitFor()
+      await page.keyboard.press('ArrowDown')
+      await page.locator('[data-highlighted][data-value=work]').waitFor()
+      await page.keyboard.press('Enter')
+      assert.equal(await workspace.inputValue(), 'work')
+      await trigger.click()
+      const chosen = page.getByRole('option', { selected: true })
+      await chosen.waitFor()
+      await listbox.evaluate(async node => {
+        await Promise.all(
+          node.getAnimations().map(animation => {
+            return animation.finished
+          }),
+        )
+      })
+      assert.equal(await chosen.innerText(), persian ? 'کاری' : 'Work')
+      assert.equal(
+        await listbox.evaluate(node => {
+          return getComputedStyle(node).direction
+        }),
+        persian ? 'rtl' : 'ltr',
+      )
+      assert.ok((await chosen.boundingBox()).height >= 44)
+      const mark = await chosen.locator('svg').boundingBox()
+      const row = await chosen.boundingBox()
+      assert.equal(mark.x < row.x + row.width / 2, persian)
+      await audit(page)
+      await page.screenshot({
+        animations: 'disabled',
+        path: `review/select-${language}-${theme}.png`,
+      })
+      const hovered = page.getByRole('option').first()
+      await hovered.hover()
+      assert.deepEqual(
+        await hovered.evaluate(node => {
+          const style = getComputedStyle(node)
+          return [
+            node.hasAttribute('data-highlighted'),
+            style.outlineStyle,
+            style.borderWidth,
+          ]
+        }),
+        [true, 'none', '0px'],
+      )
+      assert.equal(await listbox.locator('svg').count(), 1)
+      await page.keyboard.press('Home')
+      await page.keyboard.press('Escape')
+      await listbox.waitFor({ state: 'hidden' })
+      assert.equal(await workspace.inputValue(), 'work')
+      assert.ok(
+        await trigger.evaluate(node => {
+          return node.matches(':focus')
+        }),
+      )
+      await trigger.dispatchEvent('keydown', {
+        key: persian ? 'ش' : 'p',
+        bubbles: true,
+      })
+      assert.equal(await workspace.inputValue(), 'personal')
+
+      const original = await trigger.elementHandle()
+      await trigger.click()
+      await page.evaluate(
+        language => {
+          window.__STORYBOOK_ADDONS_CHANNEL__.emit('updateGlobals', {
+            globals: { language },
+          })
+        },
+        persian ? 'en' : 'fa',
+      )
+      await page
+        .getByRole('option', {
+          selected: true,
+          name: persian ? 'Personal' : 'شخصی',
+        })
+        .waitFor()
+      assert.equal(
+        await listbox.evaluate(node => {
+          return getComputedStyle(node).direction
+        }),
+        persian ? 'ltr' : 'rtl',
+      )
+      assert.ok(
+        await original.evaluate(node => {
+          return node.matches(':focus')
+        }),
+      )
+      await page.locator('[data-value=work]').click()
+      assert.equal(
+        await workspace.evaluate(input => {
+          const form = document.createElement('form')
+          input.before(form)
+          form.append(input)
+          return new FormData(form).get('workspace')
+        }),
+        'work',
+      )
+    }
+  }
+
+  await page.goto(selectStory + '&globals=motion:system')
+  await trigger.waitFor()
+  const transitions = await page.evaluateHandle(() => {
+    const recorded = []
+    document.addEventListener('transitionrun', event => {
+      if (event.target.role === 'listbox' && event.propertyName === 'opacity') {
+        recorded.push([
+          event.target.dataset.state,
+          getComputedStyle(event.target).transitionDuration,
+        ])
+      }
+    })
+    return recorded
+  })
+  await trigger.press('ArrowDown')
+  await page.waitForFunction(events => {
+    return events.length === 1
+  }, transitions)
+  await listbox.evaluate(async node => {
+    await Promise.all(
+      node.getAnimations().map(animation => {
+        return animation.finished
+      }),
+    )
+  })
+  await page.keyboard.press('Escape')
+  await page.locator('[data-select-content]').waitFor({ state: 'detached' })
+  assert.deepEqual(await transitions.jsonValue(), [
+    ['open', '0.21s'],
+    ['closed', '0.15s'],
+  ])
+
+  for (const preference of ['system', 'reduce']) {
+    await page.emulateMedia({
+      reducedMotion: preference === 'system' ? 'reduce' : 'no-preference',
+    })
+    await page.goto(selectStory + '&globals=motion:' + preference)
+    await trigger.press('ArrowDown')
+    assert.equal(
+      await listbox.evaluate(node => {
+        return getComputedStyle(node).transitionDuration
+      }),
+      '0s',
+    )
+    await page.keyboard.press('Escape')
+    await page.locator('[data-select-content]').waitFor({ state: 'detached' })
+  }
+
+  await page.goto(selectStory + '&args=disabled:true')
+  await trigger.waitFor()
+  assert.ok(await trigger.isDisabled())
+  assert.ok(await workspace.isDisabled())
+
   const textAreaStory =
     base + 'iframe.html?viewMode=story&id=components-textarea--text-area'
   const textArea = page.getByRole('textbox')

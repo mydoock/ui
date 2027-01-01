@@ -7,7 +7,7 @@
     "skipLibCheck": true,
     "verbatimModuleSyntax": true,
     "allowJs": true,
-    "types": ["vite/client"]
+    "types": ["vite/client", "svelte"]
   },
   "include": ["src/**/*", ".storybook/*.ts", "vite.config.ts"]
 }
