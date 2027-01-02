@@ -109,3 +109,9 @@ export type {
   OTPFieldInputProps,
   OTPFieldSeparatorProps,
 } from './otp-field/OTPField.types'
+
+export { Calendar, RangeCalendar } from './calendar/Calendar'
+export type {
+  CalendarProps,
+  RangeCalendarProps,
+} from './calendar/Calendar.types'
