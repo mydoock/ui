@@ -1,5 +1,5 @@
 @import 'tailwindcss' source('../src');
-@import '../src/styles.css';
+@import '../src/styles/preset.css';
 
 body.sb-show-main {
   background: var(--background);

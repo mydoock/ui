@@ -8,12 +8,23 @@
     "dist"
   ],
   "exports": {
-    ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+    "./theme": {
+      "types": "./dist/styles/theme.d.ts",
+      "import": "./dist/styles/theme.js"
     },
-    "./styles.css": "./dist/styles.css"
+    "./primitives": {
+      "types": "./dist/primitives/index.d.ts",
+      "import": "./dist/primitives/index.js"
+    },
+    "./blocks": {
+      "types": "./dist/blocks/index.d.ts",
+      "import": "./dist/blocks/index.js"
+    },
+    "./preset.css": "./dist/styles/preset.css"
   },
+  "sideEffects": [
+    "**/*.css"
+  ],
   "peerDependencies": {
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -21,7 +32,7 @@
   },
   "scripts": {
     "dev": "storybook dev",
-    "build": "vite build && tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css && storybook build",
+    "build": "rimraf dist && tsc -p tsconfig.build.json && cp src/styles/preset.css dist/styles/preset.css && storybook build",
     "format": "oxfmt --write .",
     "lint": "oxlint --fix --deny-warnings .",
     "test": "node --test release/*.test.mjs && pnpm build",
@@ -40,24 +51,25 @@
     "@semantic-release/npm": "14.0.1",
     "@semantic-release/release-notes-generator": "15.0.1",
     "@storybook/addon-a11y": "11.1.2",
+    "@storybook/react-vite": "11.1.2",
     "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
     "conventional-changelog-conventionalcommits": "10.4.3",
     "husky": "9.1.7",
     "lint-staged": "17.7.1",
     "oxfmt": "0.85.0",
     "oxlint": "1.100.0",
     "oxlint-tsgolint": "7.1.2000",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rimraf": "6.1.7",
     "semantic-release": "26.0.3",
     "storybook": "11.1.2",
     "tailwindcss": "4.3.5",
     "typescript": "5.9.3",
-    "vite": "8.4.6",
-    "@types/react": "19.3.4",
-    "@types/react-dom": "19.3.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "@storybook/react-vite": "11.1.2",
-    "@vitejs/plugin-react": "6.4.0"
+    "vite": "8.4.6"
   },
   "publishConfig": {
     "access": "public"

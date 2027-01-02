@@ -2,18 +2,28 @@
 
 React 19 library foundation for Dook. Semantic tokens and theme options follow [Ndeko UI](https://ui.ndekocode.dev/). See the [implementation guide](docs/design-system/README.md).
 
-Use Node 26.13.1 and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`, `pnpm dev` for development and `pnpm check` before release. Vite builds the ES module and TypeScript emits declarations. React and React DOM are peers. Storybook uses React, Vite, Tailwind v4 and the accessibility addon. Its language, theme and motion controls apply to the preview document.
+Use Node 26.13.1 and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`, `pnpm dev` for development and `pnpm check` before release. TypeScript emits separate ESM modules and declarations for each public entry point. React and React DOM are peers. Storybook uses React, Vite, Tailwind v4 and the accessibility addon. Its language, theme and motion controls apply to the preview document.
 
-Consumers with Tailwind v4 can register the built library for utility scanning in their CSS.
+The public API is split into theme, primitives, blocks, and the Tailwind preset. Import the preset after Tailwind; it registers the package's component directories for utility scanning. The primitives and blocks entry points are ready for components; they are empty until those components are implemented.
 
 ```css
 @import 'tailwindcss';
-@import '@mydook/ui/styles.css';
+@import '@mydook/ui/preset.css';
 ```
 
-Set `data-theme` (system, light or dark), `data-color`, `data-family` and `data-radius` on the document root. Use the named exports `themeColors`, `neutralFamilies`, `themeRadii` and `defaultTheme` for settings. For a custom fill set `data-color="custom"` and supply a validated hex value via `--custom-color`. Defaults are Neutral (black in light mode, white in dark), Zinc and 0.625rem.
+```tsx
+import { ThemeSwitchButton } from '@mydook/ui/blocks'
+import { Button, Chip } from '@mydook/ui/primitives'
+import { theme } from '@mydook/ui/theme'
+```
 
-Use `bg-primary text-primary-foreground rounded-theme` for actions, `text-primary-ink` for inline emphasis and `bg-accent` for neutral highlights. Primary text contrast uses CSS `contrast-color()` in current Chromium.
+Set `data-theme` (system, light or dark), `data-color`, `data-family` and `data-radius` on the document root. Use `theme.themeColors`, `theme.neutralFamilies`, `theme.themeRadii` and `theme.defaultTheme` for settings. Apply changes with `theme.applyTheme()`. For a custom fill set `data-color="custom"` and supply a validated hex value via `--custom-color`. Defaults are Neutral (black in light mode, white in dark), Zinc and 0.625rem.
+
+Use `bg-primary text-primary-foreground rounded-theme` for actions, `text-primary-ink` for inline emphasis and `bg-accent` for neutral highlights. Components consume semantic tokens only. Their values follow NdekoUI's `--primary`, `--background`, `--foreground` and related token names, registered as Tailwind utilities in `src/styles/base.css`.
+
+Set `data-theme` separately to `system`, `light` or `dark`, then call `theme.applyTheme({ color, family, radius, customColor? })` on the same document root. Color options are Neutral, Indigo, Ocean, Lagoon, Forest, Ember, Rose, Plum, Graphite, Sand and Custom. A custom color requires a six digit hex value. Neutral family options are Zinc, Slate and Stone; radii are 0, 0.375rem, 0.625rem and 1rem. The default is Neutral, Zinc and 0.625rem. Every option remaps semantic CSS variables, so components using Tailwind semantic utilities update without component changes.
+
+The plain token entry point is `src/styles/tokens/index.css`. `src/styles/preset.css` imports token values and global theme styles without importing Tailwind itself. Primitive values, semantic defaults, palette colors, neutral families, and radius mappings live in separate files under `src/styles/tokens/`. The public theme namespace is exported from `src/styles/theme.ts`.
 
 Host apps own fonts and application styles. Run `pnpm pack --out ../dook-web/vendor/mydook-ui-react.tgz` to refresh the local integration, then update the file dependency and lockfile in dook-web. No publication is needed.
 

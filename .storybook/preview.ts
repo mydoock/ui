@@ -1,12 +1,6 @@
 import type { Preview } from '@storybook/react-vite'
 
-import {
-  defaultTheme,
-  languageAttributes,
-  neutralFamilies,
-  themeColors,
-  themeRadii,
-} from '../src/index'
+import { theme } from '../src/styles/theme'
 import './fonts.css'
 import './utilities.css'
 
@@ -15,11 +9,13 @@ export const globalTypes: Preview['globalTypes'] = {
     toolbar: {
       icon: 'paintbrush',
       dynamicTitle: true,
-      items: [...themeColors],
+      items: [...theme.themeColors],
     },
   },
-  family: { toolbar: { dynamicTitle: true, items: [...neutralFamilies] } },
-  radius: { toolbar: { dynamicTitle: true, items: [...themeRadii] } },
+  family: {
+    toolbar: { dynamicTitle: true, items: [...theme.neutralFamilies] },
+  },
+  radius: { toolbar: { dynamicTitle: true, items: [...theme.themeRadii] } },
   language: {
     description: 'Language',
     toolbar: {
@@ -56,7 +52,7 @@ export const globalTypes: Preview['globalTypes'] = {
 }
 
 export const initialGlobals = {
-  ...defaultTheme,
+  ...theme.defaultTheme,
   language: 'en',
   theme: 'dark',
   motion: 'system',
@@ -76,7 +72,8 @@ export const decorators: Preview['decorators'] = [
     root.dataset.color = String(context.globals.color)
     root.dataset.family = String(context.globals.family)
     root.dataset.radius = String(context.globals.radius)
-    Object.assign(root, languageAttributes(persian ? 'fa' : 'en'))
+    root.lang = persian ? 'fa' : 'en'
+    root.dir = persian ? 'rtl' : 'ltr'
     root.dataset.motion =
       context.globals.motion === 'reduce' ? 'reduce' : 'system'
     root.dataset.theme = context.globals.theme === 'dark' ? 'dark' : 'light'

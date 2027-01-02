@@ -1,0 +1,231 @@
+/* Neutral family surface and foreground tokens. */
+
+[data-theme='dark'][data-family='slate'] {
+  --background: hsl(var(--primitive-neutral-slate-hue) 11% 7%);
+  --foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+  --card: hsl(var(--primitive-neutral-slate-hue) 11% 10%);
+  --card-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+  --popover: hsl(var(--primitive-neutral-slate-hue) 11% 11%);
+  --popover-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+  --secondary: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+  --secondary-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+  --muted: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+  --muted-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 62%);
+  --accent: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+  --accent-foreground: hsl(0 0% 100%);
+  --border: hsl(var(--primitive-neutral-slate-hue) 8.8% 16%);
+  --input: hsl(var(--primitive-neutral-slate-hue) 8.8% 18%);
+  --sidebar: hsl(var(--primitive-neutral-slate-hue) 13.2% 4%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+  --sidebar-accent: hsl(var(--primitive-neutral-slate-hue) 8.8% 14%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
+  --sidebar-border: hsl(var(--primitive-neutral-slate-hue) 8.8% 16%);
+}
+
+[data-theme='dark'][data-family='stone'] {
+  --background: hsl(var(--primitive-neutral-stone-hue) 8% 7%);
+  --foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+  --card: hsl(var(--primitive-neutral-stone-hue) 8% 10%);
+  --card-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+  --popover: hsl(var(--primitive-neutral-stone-hue) 8% 11%);
+  --popover-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+  --secondary: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+  --secondary-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+  --muted: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+  --muted-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 62%);
+  --accent: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+  --accent-foreground: hsl(0 0% 100%);
+  --border: hsl(var(--primitive-neutral-stone-hue) 6.4% 16%);
+  --input: hsl(var(--primitive-neutral-stone-hue) 6.4% 18%);
+  --sidebar: hsl(var(--primitive-neutral-stone-hue) 9.6% 4%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+  --sidebar-accent: hsl(var(--primitive-neutral-stone-hue) 6.4% 14%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
+  --sidebar-border: hsl(var(--primitive-neutral-stone-hue) 6.4% 16%);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'][data-family='slate'] {
+    --background: hsl(var(--primitive-neutral-slate-hue) 11% 7%);
+    --foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+    --card: hsl(var(--primitive-neutral-slate-hue) 11% 10%);
+    --card-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+    --popover: hsl(var(--primitive-neutral-slate-hue) 11% 11%);
+    --popover-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+    --secondary: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+    --secondary-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+    --muted: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+    --muted-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 62%);
+    --accent: hsl(var(--primitive-neutral-slate-hue) 8.8% 13%);
+    --accent-foreground: hsl(0 0% 100%);
+    --border: hsl(var(--primitive-neutral-slate-hue) 8.8% 16%);
+    --input: hsl(var(--primitive-neutral-slate-hue) 8.8% 18%);
+    --sidebar: hsl(var(--primitive-neutral-slate-hue) 13.2% 4%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-slate-hue) 11% 90%);
+    --sidebar-accent: hsl(var(--primitive-neutral-slate-hue) 8.8% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 100%);
+    --sidebar-border: hsl(var(--primitive-neutral-slate-hue) 8.8% 16%);
+  }
+  [data-theme='system'][data-family='stone'] {
+    --background: hsl(var(--primitive-neutral-stone-hue) 8% 7%);
+    --foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+    --card: hsl(var(--primitive-neutral-stone-hue) 8% 10%);
+    --card-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+    --popover: hsl(var(--primitive-neutral-stone-hue) 8% 11%);
+    --popover-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+    --secondary: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+    --secondary-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+    --muted: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+    --muted-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 62%);
+    --accent: hsl(var(--primitive-neutral-stone-hue) 6.4% 13%);
+    --accent-foreground: hsl(0 0% 100%);
+    --border: hsl(var(--primitive-neutral-stone-hue) 6.4% 16%);
+    --input: hsl(var(--primitive-neutral-stone-hue) 6.4% 18%);
+    --sidebar: hsl(var(--primitive-neutral-stone-hue) 9.6% 4%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 90%);
+    --sidebar-accent: hsl(var(--primitive-neutral-stone-hue) 6.4% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 100%);
+    --sidebar-border: hsl(var(--primitive-neutral-stone-hue) 6.4% 16%);
+  }
+}
+
+[data-family='zinc']:not([data-theme='dark']):not([data-theme='system']),
+[data-theme='light'][data-family='zinc'] {
+  --background: hsl(var(--primitive-neutral-zinc-hue) 11% 98%);
+  --foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --card: hsl(0 0% 100%);
+  --popover: hsl(0 0% 100%);
+  --card-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --popover-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --secondary: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --secondary-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --muted: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --muted-foreground: hsl(var(--primitive-neutral-zinc-hue) 4% 42%);
+  --accent: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  --input: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  --sidebar: hsl(var(--primitive-neutral-zinc-hue) 3% 94%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-accent: hsl(var(--primitive-neutral-zinc-hue) 3% 88%);
+  --sidebar-accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+}
+
+[data-family='slate']:not([data-theme='dark']):not([data-theme='system']),
+[data-theme='light'][data-family='slate'] {
+  --background: hsl(var(--primitive-neutral-slate-hue) 26.4% 98%);
+  --foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --card: hsl(0 0% 100%);
+  --popover: hsl(0 0% 100%);
+  --card-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --popover-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --secondary: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+  --secondary-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --muted: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+  --muted-foreground: hsl(var(--primitive-neutral-slate-hue) 9.6% 42%);
+  --accent: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+  --accent-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --border: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+  --input: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+  --sidebar: hsl(var(--primitive-neutral-slate-hue) 7.2% 94%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+  --sidebar-accent: hsl(var(--primitive-neutral-slate-hue) 7.2% 88%);
+  --sidebar-accent-foreground: hsl(
+    var(--primitive-neutral-slate-hue) 14.4% 10%
+  );
+  --sidebar-border: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+}
+
+[data-family='stone']:not([data-theme='dark']):not([data-theme='system']),
+[data-theme='light'][data-family='stone'] {
+  --background: hsl(var(--primitive-neutral-stone-hue) 22% 98%);
+  --foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --card: hsl(0 0% 100%);
+  --popover: hsl(0 0% 100%);
+  --card-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --popover-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --secondary: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+  --secondary-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --muted: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+  --muted-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 42%);
+  --accent: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+  --accent-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --border: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+  --input: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+  --sidebar: hsl(var(--primitive-neutral-stone-hue) 6% 94%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --sidebar-accent: hsl(var(--primitive-neutral-stone-hue) 6% 88%);
+  --sidebar-accent-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+  --sidebar-border: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme='system'][data-family='zinc'] {
+    --background: hsl(var(--primitive-neutral-zinc-hue) 11% 98%);
+    --foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --card: hsl(0 0% 100%);
+    --popover: hsl(0 0% 100%);
+    --card-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --popover-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --secondary: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+    --secondary-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --muted: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+    --muted-foreground: hsl(var(--primitive-neutral-zinc-hue) 4% 42%);
+    --accent: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+    --accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+    --input: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+    --sidebar: hsl(var(--primitive-neutral-zinc-hue) 3% 94%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --sidebar-accent: hsl(var(--primitive-neutral-zinc-hue) 3% 88%);
+    --sidebar-accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+    --sidebar-border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  }
+  [data-theme='system'][data-family='slate'] {
+    --background: hsl(var(--primitive-neutral-slate-hue) 26.4% 98%);
+    --foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --card: hsl(0 0% 100%);
+    --popover: hsl(0 0% 100%);
+    --card-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --popover-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --secondary: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+    --secondary-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --muted: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+    --muted-foreground: hsl(var(--primitive-neutral-slate-hue) 9.6% 42%);
+    --accent: hsl(var(--primitive-neutral-slate-hue) 12% 95%);
+    --accent-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --border: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+    --input: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+    --sidebar: hsl(var(--primitive-neutral-slate-hue) 7.2% 94%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-slate-hue) 14.4% 10%);
+    --sidebar-accent: hsl(var(--primitive-neutral-slate-hue) 7.2% 88%);
+    --sidebar-accent-foreground: hsl(
+      var(--primitive-neutral-slate-hue) 14.4% 10%
+    );
+    --sidebar-border: hsl(var(--primitive-neutral-slate-hue) 7.2% 89%);
+  }
+  [data-theme='system'][data-family='stone'] {
+    --background: hsl(var(--primitive-neutral-stone-hue) 22% 98%);
+    --foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --card: hsl(0 0% 100%);
+    --popover: hsl(0 0% 100%);
+    --card-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --popover-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --secondary: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+    --secondary-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --muted: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+    --muted-foreground: hsl(var(--primitive-neutral-stone-hue) 8% 42%);
+    --accent: hsl(var(--primitive-neutral-stone-hue) 10% 95%);
+    --accent-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --border: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+    --input: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+    --sidebar: hsl(var(--primitive-neutral-stone-hue) 6% 94%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-stone-hue) 12% 10%);
+    --sidebar-accent: hsl(var(--primitive-neutral-stone-hue) 6% 88%);
+    --sidebar-accent-foreground: hsl(
+      var(--primitive-neutral-stone-hue) 12% 10%
+    );
+    --sidebar-border: hsl(var(--primitive-neutral-stone-hue) 6% 89%);
+  }
+}

@@ -1,0 +1,15 @@
+/* Ndeko palette seeds. Semantic tokens below are the only component-facing API. */
+:root {
+  --primitive-neutral-zinc-hue: 240;
+  --primitive-neutral-slate-hue: 215;
+  --primitive-neutral-stone-hue: 40;
+  --primitive-color-indigo-hue: 239;
+  --primitive-color-ocean-hue: 211;
+  --primitive-color-lagoon-hue: 178;
+  --primitive-color-forest-hue: 146;
+  --primitive-color-ember-hue: 16;
+  --primitive-color-rose-hue: 343;
+  --primitive-color-plum-hue: 295;
+  --primitive-color-graphite-hue: 0;
+  --primitive-color-sand-hue: 27;
+}

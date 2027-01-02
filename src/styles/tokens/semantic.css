@@ -1,0 +1,126 @@
+/* Shared semantic defaults and mode tokens. */
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+  --hairline: 1px;
+  --custom-color: #111111;
+
+  --background: hsl(var(--primitive-neutral-zinc-hue) 11% 98%);
+  --foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --primary: hsl(0 0% 7%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(0 0% 12%);
+  --secondary: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --secondary-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --muted: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --muted-foreground: hsl(var(--primitive-neutral-zinc-hue) 4% 42%);
+  --accent: hsl(var(--primitive-neutral-zinc-hue) 5% 95%);
+  --accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --destructive: hsl(0 84% 60%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --destructive-ink: hsl(0 74% 42%);
+  --border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  --input: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  --ring: hsl(0 0% 7%);
+  --success: hsl(161 100% 37%);
+  --success-foreground: hsl(163 100% 24%);
+  --warning: hsl(38 100% 49%);
+  --warning-foreground: hsl(26 100% 36%);
+  --info: hsl(200 98% 39%);
+  --info-foreground: hsl(201 96% 32%);
+  --sidebar: hsl(var(--primitive-neutral-zinc-hue) 3% 94%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(var(--primitive-neutral-zinc-hue) 3% 88%);
+  --sidebar-accent-foreground: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-border: hsl(var(--primitive-neutral-zinc-hue) 3% 89%);
+  --sidebar-ring: var(--ring);
+  --chart-1: hsl(0 0% 7%);
+  --chart-2: hsl(0 0% 25%);
+  --chart-3: hsl(0 0% 45%);
+  --chart-4: hsl(0 0% 65%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  --series-1: #6366f1;
+  --series-2: #eb6834;
+  --series-3: #9333ea;
+  --series-4: #65a30d;
+  --series-5: #db2777;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: hsl(var(--primitive-neutral-zinc-hue) 5% 7%);
+  --foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+  --card: hsl(var(--primitive-neutral-zinc-hue) 5% 10%);
+  --card-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+  --popover: hsl(var(--primitive-neutral-zinc-hue) 5% 11%);
+  --popover-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+  --secondary: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+  --secondary-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+  --muted: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+  --muted-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 62%);
+  --accent: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+  --accent-foreground: hsl(0 0% 100%);
+  --border: hsl(var(--primitive-neutral-zinc-hue) 4% 16%);
+  --input: hsl(var(--primitive-neutral-zinc-hue) 4% 18%);
+  --ring: hsl(0 0% 40%);
+  --success-foreground: hsl(158 76% 64%);
+  --warning-foreground: hsl(47 100% 61%);
+  --info-foreground: hsl(199 95% 74%);
+  --destructive: hsl(0 72% 51%);
+  --destructive-ink: hsl(0 91% 71%);
+  --sidebar: hsl(var(--primitive-neutral-zinc-hue) 6% 4%);
+  --sidebar-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+  --sidebar-accent: hsl(var(--primitive-neutral-zinc-hue) 4% 14%);
+  --sidebar-accent-foreground: hsl(0 0% 100%);
+  --sidebar-border: hsl(var(--primitive-neutral-zinc-hue) 4% 16%);
+  --sidebar-ring: hsl(0 0% 40%);
+  --chart-1: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --chart-2: hsl(234 89% 74%);
+  --chart-3: hsl(230 94% 82%);
+  --chart-4: hsl(228 96% 89%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  --series-1: #7177f4;
+  --series-2: #e8692f;
+  --series-3: #9a5cf0;
+  --series-4: #6aa616;
+  --series-5: #e0438a;
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'] {
+    color-scheme: dark;
+    --background: hsl(var(--primitive-neutral-zinc-hue) 5% 7%);
+    --foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+    --card: hsl(var(--primitive-neutral-zinc-hue) 5% 10%);
+    --card-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+    --popover: hsl(var(--primitive-neutral-zinc-hue) 5% 11%);
+    --popover-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+    --secondary: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+    --secondary-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+    --muted: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+    --muted-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 62%);
+    --accent: hsl(var(--primitive-neutral-zinc-hue) 4% 13%);
+    --accent-foreground: hsl(0 0% 100%);
+    --border: hsl(var(--primitive-neutral-zinc-hue) 4% 16%);
+    --input: hsl(var(--primitive-neutral-zinc-hue) 4% 18%);
+    --ring: hsl(0 0% 40%);
+    --success-foreground: hsl(158 76% 64%);
+    --warning-foreground: hsl(47 100% 61%);
+    --info-foreground: hsl(199 95% 74%);
+    --destructive: hsl(0 72% 51%);
+    --destructive-ink: hsl(0 91% 71%);
+    --sidebar: hsl(var(--primitive-neutral-zinc-hue) 6% 4%);
+    --sidebar-foreground: hsl(var(--primitive-neutral-zinc-hue) 5% 90%);
+    --sidebar-accent: hsl(var(--primitive-neutral-zinc-hue) 4% 14%);
+    --sidebar-accent-foreground: hsl(0 0% 100%);
+    --sidebar-border: hsl(var(--primitive-neutral-zinc-hue) 4% 16%);
+    --sidebar-ring: hsl(0 0% 40%);
+  }
+}

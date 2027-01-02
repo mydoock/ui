@@ -1,0 +1,597 @@
+/* Palette identity tokens for named and custom colors. */
+
+[data-color='indigo'] {
+  --primary: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(243 75% 59%);
+  --ring: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --chart-1: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --chart-2: hsl(234 89% 74%);
+  --chart-3: hsl(230 94% 82%);
+  --chart-4: hsl(228 96% 89%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='indigo'] {
+  --primary-ink: hsl(234 89% 74%);
+  --ring: hsl(0 0% 40%);
+  --sidebar-primary: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='ocean'] {
+  --primary: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-ocean-hue) 90% 38%);
+  --ring: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='ocean'] {
+  --primary-ink: hsl(var(--primitive-color-ocean-hue) 95% 68%);
+  --ring: hsl(var(--primitive-color-ocean-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='lagoon'] {
+  --primary: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-lagoon-hue) 85% 23%);
+  --ring: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='lagoon'] {
+  --primary-ink: hsl(var(--primitive-color-lagoon-hue) 70% 55%);
+  --ring: hsl(var(--primitive-color-lagoon-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='forest'] {
+  --primary: hsl(var(--primitive-color-forest-hue) 64% 29%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-forest-hue) 70% 24%);
+  --ring: hsl(var(--primitive-color-forest-hue) 64% 29%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='forest'] {
+  --primary-ink: hsl(var(--primitive-color-forest-hue) 60% 56%);
+  --ring: hsl(var(--primitive-color-forest-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-forest-hue) 64% 29%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='ember'] {
+  --primary: hsl(var(--primitive-color-ember-hue) 88% 42%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-ember-hue) 88% 36%);
+  --ring: hsl(var(--primitive-color-ember-hue) 88% 42%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='ember'] {
+  --primary-ink: hsl(var(--primitive-color-ember-hue) 95% 62%);
+  --ring: hsl(var(--primitive-color-ember-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-ember-hue) 88% 42%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='rose'] {
+  --primary: hsl(var(--primitive-color-rose-hue) 78% 47%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-rose-hue) 80% 41%);
+  --ring: hsl(var(--primitive-color-rose-hue) 78% 47%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='rose'] {
+  --primary-ink: hsl(var(--primitive-color-rose-hue) 90% 68%);
+  --ring: hsl(var(--primitive-color-rose-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-rose-hue) 78% 47%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='plum'] {
+  --primary: hsl(var(--primitive-color-plum-hue) 52% 44%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-plum-hue) 55% 35%);
+  --ring: hsl(var(--primitive-color-plum-hue) 52% 44%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='plum'] {
+  --primary-ink: hsl(var(--primitive-color-plum-hue) 75% 70%);
+  --ring: hsl(var(--primitive-color-plum-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-plum-hue) 52% 44%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+}
+
+[data-color='graphite'] {
+  --background: hsl(0 0% 98%);
+  --foreground: hsl(0 0% 9%);
+  --card: hsl(0 0% 100%);
+  --popover: hsl(0 0% 100%);
+  --primary: hsl(0 0% 11%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(0 0% 17%);
+  --ring: hsl(0 0% 11%);
+  --sidebar-primary: hsl(0 0% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --chart-1: hsl(0 0% 14%);
+  --chart-2: hsl(0 0% 34%);
+  --chart-3: hsl(0 0% 54%);
+  --chart-4: hsl(0 0% 72%);
+  --chart-5: hsl(0 0% 86%);
+}
+
+[data-theme='dark'][data-color='graphite'] {
+  --background: hsl(0 0% 7%);
+  --foreground: hsl(0 0% 90%);
+  --card: hsl(0 0% 10%);
+  --popover: hsl(0 0% 11%);
+  --primary: hsl(0 0% 56%);
+  --primary-foreground: hsl(0 0% 9%);
+  --primary-ink: hsl(0 0% 84%);
+  --ring: hsl(0 0% 48%);
+  --sidebar: hsl(0 0% 4%);
+  --sidebar-primary: hsl(0 0% 56%);
+  --sidebar-primary-foreground: hsl(0 0% 9%);
+  --chart-1: hsl(0 0% 92%);
+  --chart-2: hsl(0 0% 74%);
+  --chart-3: hsl(0 0% 56%);
+  --chart-4: hsl(0 0% 40%);
+  --chart-5: hsl(0 0% 26%);
+}
+
+[data-color='sand'] {
+  --background: hsl(38 9.6% 98%);
+  --foreground: hsl(38 4.8% 10%);
+  --primary: hsl(var(--primitive-color-sand-hue) 36% 28%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(var(--primitive-color-sand-hue) 44% 24%);
+  --ring: hsl(var(--primitive-color-sand-hue) 36% 28%);
+  --sidebar-primary: hsl(38 4.8% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='sand'] {
+  --background: hsl(38 11% 7%);
+  --foreground: hsl(30 24% 9%);
+  --primary: hsl(34 46% 50%);
+  --primary-foreground: hsl(30 24% 9%);
+  --primary-ink: hsl(34 52% 72%);
+  --ring: hsl(38 8% 44%);
+  --sidebar-primary: hsl(34 46% 50%);
+  --sidebar-primary-foreground: hsl(30 24% 9%);
+}
+
+[data-color='neutral'] {
+  --primary: hsl(0 0% 7%);
+  --primary-foreground: hsl(0 0% 100%);
+  --primary-ink: hsl(0 0% 7%);
+  --ring: hsl(0 0% 7%);
+  --sidebar-primary: hsl(var(--primitive-neutral-zinc-hue) 6% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+}
+
+[data-theme='dark'][data-color='neutral'] {
+  --primary: hsl(0 0% 93%);
+  --primary-foreground: hsl(0 0% 7%);
+  --primary-ink: hsl(0 0% 84%);
+  --ring: hsl(0 0% 58%);
+  --sidebar-primary: hsl(0 0% 93%);
+  --sidebar-primary-foreground: hsl(0 0% 7%);
+}
+
+[data-color='custom'] {
+  --primary: var(--custom-color);
+  --primary-foreground: contrast-color(var(--custom-color));
+  --primary-ink: color-mix(in oklab, var(--custom-color) 45%, black);
+  --ring: var(--custom-color);
+  --sidebar-primary: var(--custom-color);
+  --sidebar-primary-foreground: contrast-color(var(--custom-color));
+  --chart-1: var(--custom-color);
+  --chart-2: color-mix(in oklab, var(--custom-color) 80%, white);
+  --chart-3: color-mix(in oklab, var(--custom-color) 60%, white);
+  --chart-4: color-mix(in oklab, var(--custom-color) 40%, white);
+}
+
+[data-theme='dark'][data-color='custom'] {
+  --primary-ink: color-mix(in oklab, var(--custom-color) 45%, white);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'][data-color='neutral'] {
+    --primary: hsl(0 0% 93%);
+    --primary-foreground: hsl(0 0% 7%);
+    --primary-ink: hsl(0 0% 84%);
+    --ring: hsl(0 0% 58%);
+    --sidebar-primary: hsl(0 0% 93%);
+    --sidebar-primary-foreground: hsl(0 0% 7%);
+  }
+  [data-theme='system'][data-color='graphite'] {
+    --background: hsl(0 0% 7%);
+    --foreground: hsl(0 0% 90%);
+    --card: hsl(0 0% 10%);
+    --popover: hsl(0 0% 11%);
+    --primary: hsl(0 0% 56%);
+    --primary-foreground: hsl(0 0% 9%);
+    --primary-ink: hsl(0 0% 84%);
+    --ring: hsl(0 0% 48%);
+    --sidebar: hsl(0 0% 4%);
+    --sidebar-primary: hsl(0 0% 56%);
+    --sidebar-primary-foreground: hsl(0 0% 9%);
+    --chart-1: hsl(0 0% 92%);
+    --chart-2: hsl(0 0% 74%);
+    --chart-3: hsl(0 0% 56%);
+    --chart-4: hsl(0 0% 40%);
+    --chart-5: hsl(0 0% 26%);
+  }
+  [data-theme='system'][data-color='custom'] {
+    --primary-ink: color-mix(in oklab, var(--custom-color) 45%, white);
+  }
+}
+
+[data-theme='dark'][data-color='ocean'] {
+  --primary-ink: hsl(var(--primitive-color-ocean-hue) 95% 68%);
+  --ring: hsl(var(--primitive-color-ocean-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-ocean-hue) 92% 60%);
+  --chart-2: hsl(var(--primitive-color-ocean-hue) 92% 67%);
+  --chart-3: hsl(var(--primitive-color-ocean-hue) 92% 74.7%);
+  --chart-4: hsl(var(--primitive-color-ocean-hue) 92% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='lagoon'] {
+  --primary-ink: hsl(var(--primitive-color-lagoon-hue) 70% 55%);
+  --ring: hsl(var(--primitive-color-lagoon-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-lagoon-hue) 84% 60%);
+  --chart-2: hsl(var(--primitive-color-lagoon-hue) 84% 67%);
+  --chart-3: hsl(var(--primitive-color-lagoon-hue) 84% 74.7%);
+  --chart-4: hsl(var(--primitive-color-lagoon-hue) 84% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='forest'] {
+  --primary-ink: hsl(var(--primitive-color-forest-hue) 60% 56%);
+  --ring: hsl(var(--primitive-color-forest-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-forest-hue) 64% 29%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-forest-hue) 64% 60%);
+  --chart-2: hsl(var(--primitive-color-forest-hue) 64% 67%);
+  --chart-3: hsl(var(--primitive-color-forest-hue) 64% 74.7%);
+  --chart-4: hsl(var(--primitive-color-forest-hue) 64% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='ember'] {
+  --primary-ink: hsl(var(--primitive-color-ember-hue) 95% 62%);
+  --ring: hsl(var(--primitive-color-ember-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-ember-hue) 88% 42%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-ember-hue) 88% 60%);
+  --chart-2: hsl(var(--primitive-color-ember-hue) 88% 67%);
+  --chart-3: hsl(var(--primitive-color-ember-hue) 88% 74.7%);
+  --chart-4: hsl(var(--primitive-color-ember-hue) 88% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='rose'] {
+  --primary-ink: hsl(var(--primitive-color-rose-hue) 90% 68%);
+  --ring: hsl(var(--primitive-color-rose-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-rose-hue) 78% 47%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-rose-hue) 78% 60%);
+  --chart-2: hsl(var(--primitive-color-rose-hue) 78% 67%);
+  --chart-3: hsl(var(--primitive-color-rose-hue) 78% 74.7%);
+  --chart-4: hsl(var(--primitive-color-rose-hue) 78% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='plum'] {
+  --primary-ink: hsl(var(--primitive-color-plum-hue) 75% 70%);
+  --ring: hsl(var(--primitive-color-plum-hue) 6% 42%);
+  --sidebar-primary: hsl(var(--primitive-color-plum-hue) 52% 44%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-plum-hue) 52% 60%);
+  --chart-2: hsl(var(--primitive-color-plum-hue) 52% 67%);
+  --chart-3: hsl(var(--primitive-color-plum-hue) 52% 74.7%);
+  --chart-4: hsl(var(--primitive-color-plum-hue) 52% 82.75%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-theme='dark'][data-color='sand'] {
+  --primary: hsl(34 46% 50%);
+  --primary-foreground: hsl(0 0% 9%);
+  --primary-ink: hsl(34 52% 72%);
+  --ring: hsl(38 8% 44%);
+  --sidebar-primary: hsl(34 46% 50%);
+  --sidebar-primary-foreground: hsl(0 0% 9%);
+  --chart-1: hsl(34 46% 60%);
+  --chart-2: hsl(34 46% 67%);
+  --chart-3: hsl(34 46% 75%);
+  --chart-4: hsl(34 46% 83%);
+  --chart-5: hsl(38 5% 65%);
+}
+
+[data-theme='dark'][data-color='graphite'] {
+  --primary: hsl(0 0% 56%);
+  --primary-foreground: hsl(0 0% 9%);
+  --primary-ink: hsl(0 0% 84%);
+  --ring: hsl(0 0% 48%);
+  --sidebar-primary: hsl(0 0% 56%);
+  --sidebar-primary-foreground: hsl(0 0% 9%);
+  --chart-1: hsl(0 0% 92%);
+  --chart-2: hsl(0 0% 74%);
+  --chart-3: hsl(0 0% 56%);
+  --chart-4: hsl(0 0% 40%);
+  --chart-5: hsl(0 0% 26%);
+}
+
+[data-theme='dark'][data-color='indigo'] {
+  --primary-ink: hsl(234 89% 74%);
+  --ring: hsl(0 0% 40%);
+  --sidebar-primary: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --chart-1: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+  --chart-2: hsl(234 89% 74%);
+  --chart-3: hsl(230 94% 82%);
+  --chart-4: hsl(228 96% 89%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+@media (prefers-color-scheme: dark) {
+  [data-theme='system'][data-color='ocean'] {
+    --primary-ink: hsl(var(--primitive-color-ocean-hue) 95% 68%);
+    --ring: hsl(var(--primitive-color-ocean-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-ocean-hue) 92% 60%);
+    --chart-2: hsl(var(--primitive-color-ocean-hue) 92% 67%);
+    --chart-3: hsl(var(--primitive-color-ocean-hue) 92% 74.7%);
+    --chart-4: hsl(var(--primitive-color-ocean-hue) 92% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='lagoon'] {
+    --primary-ink: hsl(var(--primitive-color-lagoon-hue) 70% 55%);
+    --ring: hsl(var(--primitive-color-lagoon-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-lagoon-hue) 84% 60%);
+    --chart-2: hsl(var(--primitive-color-lagoon-hue) 84% 67%);
+    --chart-3: hsl(var(--primitive-color-lagoon-hue) 84% 74.7%);
+    --chart-4: hsl(var(--primitive-color-lagoon-hue) 84% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='forest'] {
+    --primary-ink: hsl(var(--primitive-color-forest-hue) 60% 56%);
+    --ring: hsl(var(--primitive-color-forest-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-forest-hue) 64% 29%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-forest-hue) 64% 60%);
+    --chart-2: hsl(var(--primitive-color-forest-hue) 64% 67%);
+    --chart-3: hsl(var(--primitive-color-forest-hue) 64% 74.7%);
+    --chart-4: hsl(var(--primitive-color-forest-hue) 64% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='ember'] {
+    --primary-ink: hsl(var(--primitive-color-ember-hue) 95% 62%);
+    --ring: hsl(var(--primitive-color-ember-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-ember-hue) 88% 42%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-ember-hue) 88% 60%);
+    --chart-2: hsl(var(--primitive-color-ember-hue) 88% 67%);
+    --chart-3: hsl(var(--primitive-color-ember-hue) 88% 74.7%);
+    --chart-4: hsl(var(--primitive-color-ember-hue) 88% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='rose'] {
+    --primary-ink: hsl(var(--primitive-color-rose-hue) 90% 68%);
+    --ring: hsl(var(--primitive-color-rose-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-rose-hue) 78% 47%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-rose-hue) 78% 60%);
+    --chart-2: hsl(var(--primitive-color-rose-hue) 78% 67%);
+    --chart-3: hsl(var(--primitive-color-rose-hue) 78% 74.7%);
+    --chart-4: hsl(var(--primitive-color-rose-hue) 78% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='plum'] {
+    --primary-ink: hsl(var(--primitive-color-plum-hue) 75% 70%);
+    --ring: hsl(var(--primitive-color-plum-hue) 6% 42%);
+    --sidebar-primary: hsl(var(--primitive-color-plum-hue) 52% 44%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-plum-hue) 52% 60%);
+    --chart-2: hsl(var(--primitive-color-plum-hue) 52% 67%);
+    --chart-3: hsl(var(--primitive-color-plum-hue) 52% 74.7%);
+    --chart-4: hsl(var(--primitive-color-plum-hue) 52% 82.75%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='sand'] {
+    --primary: hsl(34 46% 50%);
+    --primary-foreground: hsl(0 0% 9%);
+    --primary-ink: hsl(34 52% 72%);
+    --ring: hsl(38 8% 44%);
+    --sidebar-primary: hsl(34 46% 50%);
+    --sidebar-primary-foreground: hsl(0 0% 9%);
+    --chart-1: hsl(34 46% 60%);
+    --chart-2: hsl(34 46% 67%);
+    --chart-3: hsl(34 46% 75%);
+    --chart-4: hsl(34 46% 83%);
+    --chart-5: hsl(38 5% 65%);
+  }
+  [data-theme='system'][data-color='graphite'] {
+    --primary: hsl(0 0% 56%);
+    --primary-foreground: hsl(0 0% 9%);
+    --primary-ink: hsl(0 0% 84%);
+    --ring: hsl(0 0% 48%);
+    --sidebar-primary: hsl(0 0% 56%);
+    --sidebar-primary-foreground: hsl(0 0% 9%);
+    --chart-1: hsl(0 0% 92%);
+    --chart-2: hsl(0 0% 74%);
+    --chart-3: hsl(0 0% 56%);
+    --chart-4: hsl(0 0% 40%);
+    --chart-5: hsl(0 0% 26%);
+  }
+  [data-theme='system'][data-color='indigo'] {
+    --primary-ink: hsl(234 89% 74%);
+    --ring: hsl(0 0% 40%);
+    --sidebar-primary: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+    --sidebar-primary-foreground: hsl(0 0% 100%);
+    --chart-1: hsl(var(--primitive-color-indigo-hue) 84% 67%);
+    --chart-2: hsl(234 89% 74%);
+    --chart-3: hsl(230 94% 82%);
+    --chart-4: hsl(228 96% 89%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+}
+
+[data-color='ocean']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+  --chart-2: hsl(var(--primitive-color-ocean-hue) 92% 55%);
+  --chart-3: hsl(var(--primitive-color-ocean-hue) 92% 66%);
+  --chart-4: hsl(var(--primitive-color-ocean-hue) 92% 77.5%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-color='lagoon']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+  --chart-2: hsl(var(--primitive-color-lagoon-hue) 84% 40.6%);
+  --chart-3: hsl(var(--primitive-color-lagoon-hue) 84% 55.56%);
+  --chart-4: hsl(var(--primitive-color-lagoon-hue) 84% 71.2%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-color='forest']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-forest-hue) 64% 29%);
+  --chart-2: hsl(var(--primitive-color-forest-hue) 64% 42.2%);
+  --chart-3: hsl(var(--primitive-color-forest-hue) 64% 56.72%);
+  --chart-4: hsl(var(--primitive-color-forest-hue) 64% 71.9%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-color='ember']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-ember-hue) 88% 42%);
+  --chart-2: hsl(var(--primitive-color-ember-hue) 88% 52.6%);
+  --chart-3: hsl(var(--primitive-color-ember-hue) 88% 64.26%);
+  --chart-4: hsl(var(--primitive-color-ember-hue) 88% 76.45%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-color='rose']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-rose-hue) 78% 47%);
+  --chart-2: hsl(var(--primitive-color-rose-hue) 78% 56.6%);
+  --chart-3: hsl(var(--primitive-color-rose-hue) 78% 67.16%);
+  --chart-4: hsl(var(--primitive-color-rose-hue) 78% 78.2%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+[data-color='plum']:not([data-theme='dark']):not([data-theme='system']) {
+  --chart-1: hsl(var(--primitive-color-plum-hue) 52% 44%);
+  --chart-2: hsl(var(--primitive-color-plum-hue) 52% 54.2%);
+  --chart-3: hsl(var(--primitive-color-plum-hue) 52% 65.42%);
+  --chart-4: hsl(var(--primitive-color-plum-hue) 52% 77.15%);
+  --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme='light'][data-color='ocean'] {
+    --chart-1: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+    --chart-2: hsl(var(--primitive-color-ocean-hue) 92% 55%);
+    --chart-3: hsl(var(--primitive-color-ocean-hue) 92% 66%);
+    --chart-4: hsl(var(--primitive-color-ocean-hue) 92% 77.5%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='light'][data-color='lagoon'] {
+    --chart-1: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+    --chart-2: hsl(var(--primitive-color-lagoon-hue) 84% 40.6%);
+    --chart-3: hsl(var(--primitive-color-lagoon-hue) 84% 55.56%);
+    --chart-4: hsl(var(--primitive-color-lagoon-hue) 84% 71.2%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='light'][data-color='forest'] {
+    --chart-1: hsl(var(--primitive-color-forest-hue) 64% 29%);
+    --chart-2: hsl(var(--primitive-color-forest-hue) 64% 42.2%);
+    --chart-3: hsl(var(--primitive-color-forest-hue) 64% 56.72%);
+    --chart-4: hsl(var(--primitive-color-forest-hue) 64% 71.9%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='light'][data-color='ember'] {
+    --chart-1: hsl(var(--primitive-color-ember-hue) 88% 42%);
+    --chart-2: hsl(var(--primitive-color-ember-hue) 88% 52.6%);
+    --chart-3: hsl(var(--primitive-color-ember-hue) 88% 64.26%);
+    --chart-4: hsl(var(--primitive-color-ember-hue) 88% 76.45%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='light'][data-color='rose'] {
+    --chart-1: hsl(var(--primitive-color-rose-hue) 78% 47%);
+    --chart-2: hsl(var(--primitive-color-rose-hue) 78% 56.6%);
+    --chart-3: hsl(var(--primitive-color-rose-hue) 78% 67.16%);
+    --chart-4: hsl(var(--primitive-color-rose-hue) 78% 78.2%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='light'][data-color='plum'] {
+    --chart-1: hsl(var(--primitive-color-plum-hue) 52% 44%);
+    --chart-2: hsl(var(--primitive-color-plum-hue) 52% 54.2%);
+    --chart-3: hsl(var(--primitive-color-plum-hue) 52% 65.42%);
+    --chart-4: hsl(var(--primitive-color-plum-hue) 52% 77.15%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='ocean'] {
+    --chart-1: hsl(var(--primitive-color-ocean-hue) 92% 45%);
+    --chart-2: hsl(var(--primitive-color-ocean-hue) 92% 55%);
+    --chart-3: hsl(var(--primitive-color-ocean-hue) 92% 66%);
+    --chart-4: hsl(var(--primitive-color-ocean-hue) 92% 77.5%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='lagoon'] {
+    --chart-1: hsl(var(--primitive-color-lagoon-hue) 84% 27%);
+    --chart-2: hsl(var(--primitive-color-lagoon-hue) 84% 40.6%);
+    --chart-3: hsl(var(--primitive-color-lagoon-hue) 84% 55.56%);
+    --chart-4: hsl(var(--primitive-color-lagoon-hue) 84% 71.2%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='forest'] {
+    --chart-1: hsl(var(--primitive-color-forest-hue) 64% 29%);
+    --chart-2: hsl(var(--primitive-color-forest-hue) 64% 42.2%);
+    --chart-3: hsl(var(--primitive-color-forest-hue) 64% 56.72%);
+    --chart-4: hsl(var(--primitive-color-forest-hue) 64% 71.9%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='ember'] {
+    --chart-1: hsl(var(--primitive-color-ember-hue) 88% 42%);
+    --chart-2: hsl(var(--primitive-color-ember-hue) 88% 52.6%);
+    --chart-3: hsl(var(--primitive-color-ember-hue) 88% 64.26%);
+    --chart-4: hsl(var(--primitive-color-ember-hue) 88% 76.45%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='rose'] {
+    --chart-1: hsl(var(--primitive-color-rose-hue) 78% 47%);
+    --chart-2: hsl(var(--primitive-color-rose-hue) 78% 56.6%);
+    --chart-3: hsl(var(--primitive-color-rose-hue) 78% 67.16%);
+    --chart-4: hsl(var(--primitive-color-rose-hue) 78% 78.2%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+  [data-theme='system'][data-color='plum'] {
+    --chart-1: hsl(var(--primitive-color-plum-hue) 52% 44%);
+    --chart-2: hsl(var(--primitive-color-plum-hue) 52% 54.2%);
+    --chart-3: hsl(var(--primitive-color-plum-hue) 52% 65.42%);
+    --chart-4: hsl(var(--primitive-color-plum-hue) 52% 77.15%);
+    --chart-5: hsl(var(--primitive-neutral-zinc-hue) 5% 65%);
+  }
+}
