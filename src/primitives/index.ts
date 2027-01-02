@@ -30,3 +30,9 @@ export type {
   SegmentsItemProps,
   SegmentsIndicatorProps,
 } from './segments/Segments.types'
+
+export { ToggleGroup } from './toggle-group/ToggleGroup'
+export type {
+  ToggleGroupRootProps,
+  ToggleGroupItemProps,
+} from './toggle-group/ToggleGroup.types'

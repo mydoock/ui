@@ -1,51 +1,18 @@
 'use client'
 
-import {
-  createContext,
-  type ReactElement,
-  useContext,
-  useId,
-  useSyncExternalStore,
-} from 'react'
+import { createContext, type ReactElement, useContext, useId } from 'react'
 
 import { Toggle } from '@base-ui/react/toggle'
 import { ToggleGroup } from '@base-ui/react/toggle-group'
 import { motion } from 'motion/react'
 
 import { cn } from '../../utils/cn'
+import { useReducedMotion } from '../../utils/useReducedMotion'
 import type {
   SegmentsIndicatorProps,
   SegmentsItemProps,
   SegmentsRootProps,
 } from './Segments.types'
-
-const reducedMotionQuery = '(prefers-reduced-motion: reduce)'
-
-function subscribeToMotion(update: () => void): () => void {
-  const media = window.matchMedia(reducedMotionQuery)
-  const observer = new MutationObserver(update)
-
-  observer.observe(document.documentElement, {
-    attributeFilter: ['data-motion'],
-  })
-  media.addEventListener('change', update)
-
-  return () => {
-    observer.disconnect()
-    media.removeEventListener('change', update)
-  }
-}
-
-function reduceMotion(): boolean {
-  return (
-    document.documentElement.dataset.motion === 'reduce' ||
-    window.matchMedia(reducedMotionQuery).matches
-  )
-}
-
-function serverMotion(): boolean {
-  return true
-}
 
 const GroupContext = createContext<{
   value: string
@@ -62,11 +29,7 @@ export function SegmentsRoot<Value extends string>({
   children,
 }: SegmentsRootProps<Value>): ReactElement {
   const indicatorId = useId()
-  const reduced = useSyncExternalStore(
-    subscribeToMotion,
-    reduceMotion,
-    serverMotion,
-  )
+  const reduced = useReducedMotion()
 
   return (
     <GroupContext value={{ value, indicatorId, reduced }}>

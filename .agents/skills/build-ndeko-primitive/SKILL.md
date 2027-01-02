@@ -33,9 +33,28 @@ If the live preview URL cannot be opened, use the registry's preview/example dat
 - Match the live preview's demonstrated composition and states in Storybook. If it shows several labeled controls or disabled examples, include those examples using the implemented Dook primitives where available. Keep additional Storybook args limited to real component props.
 - Export the component by name from `src/primitives/index.ts` with a static re-export. Preserve the package API `@mydook/ui/primitives`; do not add a per-component subpath unless requested.
 
+### Compound component exports
+
+Before choosing exports, inspect [Segments](../../../src/primitives/segments/Segments.tsx) and [the primitives entry point](../../../src/primitives/index.ts). When a primitive has a root and separately rendered parts, follow Dook's compound API even when Ndeko exports those parts individually.
+
+- Keep each part a module-local named function. Export one plain `as const` object with `Root` and the actual public parts. Use this pattern for Toggle Group:
+
+  ```tsx
+  export const ToggleGroup = {
+    Root: ToggleGroupRoot,
+    Item: ToggleGroupItem,
+  } as const
+  ```
+
+- Statically re-export only that object at runtime. Do not export standalone parts, make the object callable, or use `Object.assign`. Keep internal elements such as Toggle Group's travelling indicator private.
+- Define the root props directly as `<ComponentName>RootProps` in the types file. Name other public props after their parts, such as `ToggleGroupItemProps`. Use these types throughout and re-export them with `export type`. Do not introduce a generic `<ComponentName>Props` alias for the root.
+- Use the compound API in the story, such as `<Group.Root>` and `<Group.Item>` when importing `ToggleGroup as Group`. Check existing callers before changing a shipped API and migrate affected examples.
+
 ## Verify and hand off
 
 Format changed files, then run `pnpm typecheck` and `pnpm build`. Follow any stricter repository instruction that applies to the requested handoff. Do not add or run tests unless the user asks for testing or verification.
+
+For compound primitives, inspect `dist/primitives/index.d.ts` and the component's generated declarations after building. Confirm that the only runtime export for the primitive is the object with readonly part keys, and that the public types use the part names. Local function declarations referenced by the object are expected.
 
 Before handoff, compare the implementation and Storybook preview against the Ndeko live preview. Confirm that the visible sizes, spacing, icons/marks, and shown states match, and that registry dependencies were honored. A successful typecheck or build does not verify visual fidelity.
 
