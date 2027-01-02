@@ -55,3 +55,6 @@ export type {
   DropdownMenuSubTriggerProps,
   DropdownMenuSubContentProps,
 } from './dropdown-menu/DropdownMenu.types'
+
+export { Input } from './input/Input'
+export type { InputProps } from './input/Input.types'
