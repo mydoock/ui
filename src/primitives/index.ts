@@ -102,3 +102,10 @@ export type {
   ComboboxTriggerProps,
   ComboboxValueProps,
 } from './combobox/Combobox.types'
+
+export { OTPField } from './otp-field/OTPField'
+export type {
+  OTPFieldRootProps,
+  OTPFieldInputProps,
+  OTPFieldSeparatorProps,
+} from './otp-field/OTPField.types'
