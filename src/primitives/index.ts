@@ -13,3 +13,9 @@ export type { CheckboxProps } from './checkbox/Checkbox.types'
 
 export { Switch } from './switch/Switch'
 export type { SwitchProps } from './switch/Switch.types'
+
+export { RadioGroup, RadioGroupItem } from './radio-group/RadioGroup'
+export type {
+  RadioGroupProps,
+  RadioGroupItemProps,
+} from './radio-group/RadioGroup.types'
