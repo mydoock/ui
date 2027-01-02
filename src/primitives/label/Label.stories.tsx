@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
+import { Checkbox } from '../checkbox/Checkbox'
 import { Label as LabelComponent } from './Label'
 
 const meta = {
@@ -33,12 +34,7 @@ const meta = {
   render: args => {
     return (
       <div className="flex items-center gap-2">
-        <input
-          id="label-demo"
-          type="checkbox"
-          className="peer size-4 accent-primary"
-          defaultChecked
-        />
+        <Checkbox id="label-demo" defaultChecked />
         <LabelComponent {...args} htmlFor="label-demo" />
       </div>
     )

@@ -7,3 +7,6 @@ export type {
 
 export { Label } from './label/Label'
 export type { LabelProps } from './label/Label.types'
+
+export { Checkbox } from './checkbox/Checkbox'
+export type { CheckboxProps } from './checkbox/Checkbox.types'

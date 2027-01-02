@@ -15,8 +15,10 @@ Before changing the requested component, use the NdekoUI MCP server for fresh gu
 2. Call `get_theme` before writing or changing styles.
 3. Call `search_items` with the user's primitive name and `kind: 'primitive'`.
 4. Call `get_item` for the relevant primitive. Inspect relevant examples returned by search when they clarify supported states, variants, sizes, or interactions.
+5. Open the primitive's `previewUrl` or `fullPageUrl` from `get_item` and inspect the live preview before implementation. Check the actual dimensions, spacing, typography, marks/icons, and every demonstrated state. The source establishes behavior and styling details; the preview establishes how those details compose and which states the example presents. Do not infer the visual contract from source alone.
 
 Treat the registry implementation and current guidelines as the component contract. Use Ndeko defaults and make only Dook-specific adaptations already approved in the repository. Do not invent variants or copy styling decisions from other Dook screens as authority. If the MCP server is unavailable, stop before UI edits and report the blocker. If no suitable registry match exists, compose from the closest Ndeko primitives and explain the choice; do not guess at missing registry behavior.
+If the live preview URL cannot be opened, use the registry's preview/example data when available and record that limitation. Do not silently substitute an approximation for an icon, mark, state, or layout shown by the registry. Follow registry dependencies such as shared icon modules; inspect those registry items and use their semantic exports instead of drawing substitutes or importing a different icon set.
 
 ## Implement the primitive
 
@@ -28,10 +30,13 @@ Treat the registry implementation and current guidelines as the component contra
 - Keep app workflows, persistence, translations, and browser behavior in consumers. Component behavior should be controlled through documented props and callbacks.
 - Keep component modules free of top-level side effects. Do not import the preset stylesheet from a component.
 - Add one centered Storybook entry under `Primitives/<ComponentName>` using the metadata pattern in `docs/design-system/delivery.md`. Demonstrate the states and controls relevant to the Ndeko contract; use the existing global theme, palette, neutral family, radius, language, and motion controls.
+- Match the live preview's demonstrated composition and states in Storybook. If it shows several labeled controls or disabled examples, include those examples using the implemented Dook primitives where available. Keep additional Storybook args limited to real component props.
 - Export the component by name from `src/primitives/index.ts` with a static re-export. Preserve the package API `@mydook/ui/primitives`; do not add a per-component subpath unless requested.
 
 ## Verify and hand off
 
 Format changed files, then run `pnpm typecheck` and `pnpm build`. Follow any stricter repository instruction that applies to the requested handoff. Do not add or run tests unless the user asks for testing or verification.
 
-In the handoff, name the Ndeko registry items reviewed, summarize the shipped props and states, list files changed, and report checks run. Identify any Dook deviation and its existing approval or measured accessibility reason. Do not claim a behavior was verified if only the build was run.
+Before handoff, compare the implementation and Storybook preview against the Ndeko live preview. Confirm that the visible sizes, spacing, icons/marks, and shown states match, and that registry dependencies were honored. A successful typecheck or build does not verify visual fidelity.
+
+In the handoff, name the Ndeko registry items reviewed, summarize the shipped props and states, list files changed, and report checks run. Identify any Dook deviation and its existing approval or measured accessibility reason. Call out any preview access limitation. Do not claim a behavior was verified if only the build was run.
