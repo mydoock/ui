@@ -1,9 +1,12 @@
 import type { ComponentType, ReactElement } from 'react'
 
 import {
+  ArrowDown01Icon,
   ArrowRight01Icon,
+  ArrowUp01Icon,
   MinusSignIcon,
   Tick02Icon,
+  UnfoldMoreIcon,
 } from '@hugeicons/core-free-icons'
 import {
   HugeiconsIcon,
@@ -39,6 +42,9 @@ function createIcon(
 }
 
 export const icon = {
+  ChevronUp: createIcon(ArrowUp01Icon, 'ChevronUpIcon'),
+  ChevronDown: createIcon(ArrowDown01Icon, 'ChevronDownIcon'),
+  ChevronsUpDown: createIcon(UnfoldMoreIcon, 'ChevronsUpDownIcon'),
   ChevronRight: createIcon(ArrowRight01Icon, 'ChevronRightIcon'),
   Check: createIcon(Tick02Icon, 'CheckIcon'),
   Minus: createIcon(MinusSignIcon, 'MinusIcon'),

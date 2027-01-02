@@ -69,3 +69,15 @@ export type {
   FieldDescriptionProps,
   FieldErrorProps,
 } from './field/Field.types'
+
+export { Select } from './select/Select'
+export type {
+  SelectRootProps,
+  SelectTriggerProps,
+  SelectValueProps,
+  SelectContentProps,
+  SelectItemProps,
+  SelectGroupProps,
+  SelectLabelProps,
+  SelectSeparatorProps,
+} from './select/Select.types'

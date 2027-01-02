@@ -6,6 +6,7 @@ import { Menu as MenuPrimitive } from '@base-ui/react/menu'
 
 import { cn } from '../../utils/cn'
 import { icon } from '../../utils/icon'
+import { SelectedMark } from '../../utils/SelectedMark'
 import { useReducedMotion } from '../../utils/useReducedMotion'
 import type {
   DropdownMenuCheckboxItemProps,
@@ -32,17 +33,6 @@ import {
   menuItem,
 } from './DropdownMenu.variants'
 
-function SelectedMark(): ReactElement {
-  return (
-    <span
-      data-slot="selected-mark"
-      aria-hidden="true"
-      className="chip-3d inline-flex size-4.5 shrink-0 items-center justify-center rounded-full [--chip:var(--primary)] forced-colors:outline"
-    >
-      <icon.Check strokeWidth={2.5} className="size-3 text-current" />
-    </span>
-  )
-}
 const ITEM_INDICATOR = cn(
   'absolute inset-e-1.5 flex items-center transition-[scale,opacity] duration-150 ease-(--ease-out-strong) data-ending-style:scale-75 data-ending-style:opacity-0 data-starting-style:scale-75 data-starting-style:opacity-0',
 )
