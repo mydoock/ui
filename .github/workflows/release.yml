@@ -35,7 +35,6 @@ jobs:
           else
             pnpm exec commitlint --strict --from "$BASE" --to "$HEAD_SHA"
           fi
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm check
       - name: Check the package boundary
         run: |

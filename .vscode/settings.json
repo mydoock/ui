@@ -1,0 +1,5 @@
+{
+  "cSpell.words": ["dook", "mydook"],
+  "tailwindCSS.lint.suggestCanonicalClasses": "error",
+  "editor.defaultFormatter": "oxc.oxc-vscode"
+}
