@@ -58,3 +58,6 @@ export type {
 
 export { Input } from './input/Input'
 export type { InputProps } from './input/Input.types'
+
+export { Textarea } from './textarea/Textarea'
+export type { TextareaProps } from './textarea/Textarea.types'
