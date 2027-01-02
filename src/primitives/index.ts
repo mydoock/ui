@@ -4,3 +4,6 @@ export type {
   ButtonSize,
   ButtonVariant,
 } from './button/Button.types'
+
+export { Label } from './label/Label'
+export type { LabelProps } from './label/Label.types'
