@@ -115,3 +115,16 @@ export type {
   CalendarProps,
   RangeCalendarProps,
 } from './calendar/Calendar.types'
+
+export {
+  Tooltip,
+  useTooltipHandle,
+  TOOLTIP_GLIDE_CLOSE_DELAY,
+} from './tooltip/Tooltip'
+export type {
+  TooltipProviderProps,
+  TooltipRootProps,
+  TooltipTriggerProps,
+  TooltipContentProps,
+  TooltipHandle,
+} from './tooltip/Tooltip.types'

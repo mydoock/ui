@@ -1,12 +1,15 @@
 import type { ComponentType, ReactElement } from 'react'
 
 import {
+  ArchiveIcon as ArchiveGlyph,
   ArrowDown01Icon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
   ArrowUp01Icon,
   Cancel01Icon,
+  Link01Icon as LinkGlyph,
   MinusSignIcon,
+  PinIcon as PinGlyph,
   Search01Icon,
   Tick02Icon,
   UnfoldMoreIcon,
@@ -55,3 +58,7 @@ export const icon = {
   Check: createIcon(Tick02Icon, 'CheckIcon'),
   Minus: createIcon(MinusSignIcon, 'MinusIcon'),
 }
+
+export const ArchiveIcon = createIcon(ArchiveGlyph, 'ArchiveIcon')
+export const LinkIcon = createIcon(LinkGlyph, 'LinkIcon')
+export const PinIcon = createIcon(PinGlyph, 'PinIcon')
