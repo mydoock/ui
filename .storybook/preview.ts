@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react-vite'
 
 import {
   defaultTheme,
+  languageAttributes,
   neutralFamilies,
   themeColors,
   themeRadii,
@@ -75,8 +76,7 @@ export const decorators: Preview['decorators'] = [
     root.dataset.color = String(context.globals.color)
     root.dataset.family = String(context.globals.family)
     root.dataset.radius = String(context.globals.radius)
-    root.lang = persian ? 'fa' : 'en'
-    root.dir = persian ? 'rtl' : 'ltr'
+    Object.assign(root, languageAttributes(persian ? 'fa' : 'en'))
     root.dataset.motion =
       context.globals.motion === 'reduce' ? 'reduce' : 'system'
     root.dataset.theme = context.globals.theme === 'dark' ? 'dark' : 'light'

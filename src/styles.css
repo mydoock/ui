@@ -212,3 +212,44 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --radius-theme: var(--radius);
 }
+
+@theme static {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@custom-variant dook-motion {
+  @media (prefers-reduced-motion: no-preference) {
+    &:where(
+      :root:not([data-motion='reduce']),
+      :root:not([data-motion='reduce']) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+/* Cancel active transitions as well as preventing new ones. */
+@layer base {
+  :root[data-motion='reduce'],
+  :root[data-motion='reduce'] *,
+  :root[data-motion='reduce']::before,
+  :root[data-motion='reduce']::after,
+  :root[data-motion='reduce'] *::before,
+  :root[data-motion='reduce'] *::after,
+  :root[data-motion='reduce'] dialog::backdrop {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after,
+    dialog::backdrop {
+      transition: none !important;
+      animation: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

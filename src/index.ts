@@ -20,3 +20,7 @@ export const defaultTheme = {
   family: 'zinc',
   radius: '0.625rem',
 } as const
+
+export { usePrefersReducedMotion } from './motion/use-prefers-reduced-motion'
+
+export { languageAttributes } from './bilingual/language'

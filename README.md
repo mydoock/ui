@@ -31,3 +31,15 @@ The body defaults to `text-body`. Sizes and line heights scale with the root fon
 | `text-title`   | 16 / 28                    |
 | `text-section` | 22 / 36                    |
 | `text-heading` | 28 / 42                    |
+
+## Motion
+
+Set `data-motion="system"` or `data-motion="reduce"` on the document root before rendering. Either Dook or the OS can reduce motion. The preset cancels CSS animations and transitions and disables smooth scrolling. Put optional effects behind `dook-motion:` and keep final states independent of animation events.
+
+Use the named `usePrefersReducedMotion()` hook in place of Ndeko’s system-only hook. Cancel pending timers, frame callbacks and scripted animations in effect cleanup when the result changes. Restore focus immediately.
+
+## Bilingual layout
+
+Apply `Object.assign(document.documentElement, languageAttributes(language))` on startup and live language changes. Keep the same React tree and stable keys so drafts, focus, selection and scroll survive. Use logical utilities such as `text-start`, `ms-auto`, `ps-3` and `border-s-2`. Mirror directional navigation only.
+
+Use `dir="auto"` on free-text fields and `<bdi dir="auto">` for inline user text. Isolate URLs, email, codes and shortcuts with `<bdi dir="ltr">`. Preserve brand direction and user-entered digits. Format generated dates and numbers in the host locale. Use `min-w-0` and `wrap-anywhere` for long values. See Tokens → Bilingual in Storybook.
