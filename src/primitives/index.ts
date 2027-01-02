@@ -81,3 +81,24 @@ export type {
   SelectLabelProps,
   SelectSeparatorProps,
 } from './select/Select.types'
+
+export { Combobox } from './combobox/Combobox'
+export type {
+  ComboboxRootProps,
+  ComboboxChipProps,
+  ComboboxChipRemoveProps,
+  ComboboxChipsProps,
+  ComboboxClearProps,
+  ComboboxContentProps,
+  ComboboxEmptyProps,
+  ComboboxGroupProps,
+  ComboboxGroupLabelProps,
+  ComboboxInputProps,
+  ComboboxInputGroupProps,
+  ComboboxItemProps,
+  ComboboxListProps,
+  ComboboxSelectTriggerProps,
+  ComboboxSeparatorProps,
+  ComboboxTriggerProps,
+  ComboboxValueProps,
+} from './combobox/Combobox.types'

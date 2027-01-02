@@ -4,7 +4,9 @@ import {
   ArrowDown01Icon,
   ArrowRight01Icon,
   ArrowUp01Icon,
+  Cancel01Icon,
   MinusSignIcon,
+  Search01Icon,
   Tick02Icon,
   UnfoldMoreIcon,
 } from '@hugeicons/core-free-icons'
@@ -42,6 +44,8 @@ function createIcon(
 }
 
 export const icon = {
+  X: createIcon(Cancel01Icon, 'XIcon'),
+  Search: createIcon(Search01Icon, 'SearchIcon'),
   ChevronUp: createIcon(ArrowUp01Icon, 'ChevronUpIcon'),
   ChevronDown: createIcon(ArrowDown01Icon, 'ChevronDownIcon'),
   ChevronsUpDown: createIcon(UnfoldMoreIcon, 'ChevronsUpDownIcon'),
