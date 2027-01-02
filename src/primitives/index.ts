@@ -36,3 +36,22 @@ export type {
   ToggleGroupRootProps,
   ToggleGroupItemProps,
 } from './toggle-group/ToggleGroup.types'
+
+export { DropdownMenu } from './dropdown-menu/DropdownMenu'
+export type {
+  DropdownMenuRootProps,
+  DropdownMenuTriggerProps,
+  DropdownMenuContentProps,
+  DropdownMenuGroupProps,
+  DropdownMenuLabelProps,
+  DropdownMenuGroupLabelProps,
+  DropdownMenuItemProps,
+  DropdownMenuCheckboxItemProps,
+  DropdownMenuRadioGroupProps,
+  DropdownMenuRadioItemProps,
+  DropdownMenuSeparatorProps,
+  DropdownMenuShortcutProps,
+  DropdownMenuSubProps,
+  DropdownMenuSubTriggerProps,
+  DropdownMenuSubContentProps,
+} from './dropdown-menu/DropdownMenu.types'

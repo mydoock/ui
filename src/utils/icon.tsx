@@ -1,6 +1,10 @@
 import type { ComponentType, ReactElement } from 'react'
 
-import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
+import {
+  ArrowRight01Icon,
+  MinusSignIcon,
+  Tick02Icon,
+} from '@hugeicons/core-free-icons'
 import {
   HugeiconsIcon,
   type HugeiconsIconProps,
@@ -35,6 +39,7 @@ function createIcon(
 }
 
 export const icon = {
+  ChevronRight: createIcon(ArrowRight01Icon, 'ChevronRightIcon'),
   Check: createIcon(Tick02Icon, 'CheckIcon'),
   Minus: createIcon(MinusSignIcon, 'MinusIcon'),
 }
