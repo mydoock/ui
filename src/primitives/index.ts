@@ -19,3 +19,6 @@ export type {
   RadioGroupProps,
   RadioGroupItemProps,
 } from './radio-group/RadioGroup.types'
+
+export { Segments } from './segments/Segments'
+export type { Segment, SegmentsProps } from './segments/Segments.types'

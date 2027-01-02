@@ -54,7 +54,7 @@
 }
 
 @utility hairline-ring {
-  @apply hairline-ring;
+  @apply ring-(length:--hairline);
 }
 
 @layer base {
