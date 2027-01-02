@@ -27,7 +27,7 @@ Treat the registry implementation and current guidelines as the component contra
 - Use semantic theme utilities from the preset. Do not introduce raw palette classes, component-local color values, or a duplicate palette. Keep utility class names statically detectable.
 - Keep app workflows, persistence, translations, and browser behavior in consumers. Component behavior should be controlled through documented props and callbacks.
 - Keep component modules free of top-level side effects. Do not import the preset stylesheet from a component.
-- Add a Storybook story under a `Primitives/<ComponentName>` title. Demonstrate the states and controls relevant to the Ndeko contract; use the existing global theme, palette, neutral family, radius, language, and motion controls.
+- Add one centered Storybook entry under `Primitives/<ComponentName>` using the metadata pattern in `docs/design-system/delivery.md`. Demonstrate the states and controls relevant to the Ndeko contract; use the existing global theme, palette, neutral family, radius, language, and motion controls.
 - Export the component by name from `src/primitives/index.ts` with a static re-export. Preserve the package API `@mydook/ui/primitives`; do not add a per-component subpath unless requested.
 
 ## Verify and hand off
