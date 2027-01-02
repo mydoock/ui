@@ -61,6 +61,73 @@ try {
         mode === 'dark' ? [white, black, '10px'] : [black, white, '10px'],
       )
     }
+
+    for (const language of ['fa', 'en']) {
+      for (const blocked of [false, true]) {
+        const sample = await browser.newPage({
+          viewport: { width: 320, height: 720 },
+        })
+        if (blocked) {
+          await sample.route('**/*.woff2', route => {
+            return route.abort()
+          })
+        }
+
+        const globals =
+          'language:' + language + ';theme:' + (blocked ? 'dark' : 'light')
+        await sample.goto(
+          server.resolvedUrls.local[0] +
+            'iframe.html?id=tokens-typography--scale&viewMode=story&globals=' +
+            globals,
+        )
+        await sample.locator('article').waitFor({ timeout: 8000 })
+
+        const result = await sample.evaluate(async () => {
+          await document.fonts.ready
+          const sizes = Array.from(
+            document.querySelectorAll('article > *'),
+            element => {
+              const style = getComputedStyle(element)
+
+              return [style.fontSize, style.lineHeight]
+            },
+          )
+
+          return {
+            sizes,
+            lang: document.documentElement.lang,
+            fits: document.documentElement.scrollWidth <= innerWidth,
+            fonts: Array.from(document.fonts)
+              .filter(face => {
+                return face.status !== 'unloaded'
+              })
+              .map(face => {
+                return face.family + ':' + face.status
+              }),
+          }
+        })
+
+        assert.equal(result.lang, language)
+        assert.ok(result.fits)
+        assert.deepEqual(result.sizes, [
+          ['28px', '42px'],
+          ['22px', '36px'],
+          ['15px', '30px'],
+          ['16px', '28px'],
+          ['13.5px', '24px'],
+          ['12px', '20px'],
+        ])
+        assert.deepEqual(
+          new Set(result.fonts),
+          new Set(
+            ['Estedad', 'Nunito Sans'].map(name => {
+              return name + ':' + (blocked ? 'error' : 'loaded')
+            }),
+          ),
+        )
+        await sample.close()
+      }
+    }
   } finally {
     await browser.close()
   }
