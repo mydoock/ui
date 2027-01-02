@@ -6,7 +6,7 @@ import { Checkbox as CheckboxComponent } from './Checkbox'
 const meta = {
   id: 'primitives-checkbox',
   title: 'Primitives',
-  component: CheckboxComponent,
+  component: CheckboxComponent.Root,
   args: {
     defaultChecked: true,
     disabled: false,
@@ -55,25 +55,35 @@ const meta = {
     return (
       <div className="flex flex-col gap-3">
         <div className="flex items-center gap-2">
-          <CheckboxComponent id="checkbox-assigned" {...args} />
+          <CheckboxComponent.Root id="checkbox-assigned" {...args}>
+            <CheckboxComponent.Indicator />
+          </CheckboxComponent.Root>
           <Label htmlFor="checkbox-assigned">
             Email me when a task is assigned
           </Label>
         </div>
         <div className="flex items-center gap-2">
-          <CheckboxComponent id="checkbox-weekends" />
+          <CheckboxComponent.Root id="checkbox-weekends">
+            <CheckboxComponent.Indicator />
+          </CheckboxComponent.Root>
           <Label htmlFor="checkbox-weekends">
             Include weekends in estimates
           </Label>
         </div>
         <div className="flex items-center gap-2">
-          <CheckboxComponent id="checkbox-calendar" defaultChecked disabled />
+          <CheckboxComponent.Root
+            id="checkbox-calendar"
+            defaultChecked
+            disabled
+          >
+            <CheckboxComponent.Indicator />
+          </CheckboxComponent.Root>
           <Label htmlFor="checkbox-calendar">Sync with my calendar</Label>
         </div>
       </div>
     )
   },
-} satisfies Meta<typeof CheckboxComponent>
+} satisfies Meta<typeof CheckboxComponent.Root>
 
 export default meta
 

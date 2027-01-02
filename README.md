@@ -4,7 +4,7 @@ React 19 library foundation for Dook. Semantic tokens and theme options follow [
 
 Use Node 26.13.1 and pnpm 10.32.1. Run `pnpm install --frozen-lockfile`, `pnpm dev` for development and `pnpm check` before release. TypeScript emits separate ESM modules and declarations for each public entry point. React and React DOM are peers. Storybook uses React, Vite, Tailwind v4 and the accessibility addon. Its language, theme and motion controls apply to the preview document.
 
-The public API is split into theme, primitives, blocks, and the Tailwind preset. Import the preset after Tailwind; it registers the package's component directories for utility scanning. The primitives and blocks entry points are ready for components; they are empty until those components are implemented.
+The public API is split into theme, primitives, blocks, and the Tailwind preset. Import the preset after Tailwind; it registers the package's component directories for utility scanning. The primitives entry point exports Button, Label and the compound controls below.
 
 ```css
 @import 'tailwindcss';
@@ -12,8 +12,7 @@ The public API is split into theme, primitives, blocks, and the Tailwind preset.
 ```
 
 ```tsx
-import { ThemeSwitchButton } from '@mydook/ui/blocks'
-import { Button, Chip } from '@mydook/ui/primitives'
+import { Button, Label } from '@mydook/ui/primitives'
 import { theme } from '@mydook/ui/theme'
 ```
 
@@ -26,6 +25,90 @@ Set `data-theme` separately to `system`, `light` or `dark`, then call `theme.app
 The plain token entry point is `src/styles/tokens/index.css`. `src/styles/preset.css` imports token values and global theme styles without importing Tailwind itself. Primitive values, semantic defaults, palette colors, neutral families, and radius mappings live in separate files under `src/styles/tokens/`. The public theme namespace is exported from `src/styles/theme.ts`.
 
 Host apps own fonts and application styles. Run `pnpm pack --out ../dook-web/vendor/mydook-ui-react.tgz` to refresh the local integration, then update the file dependency and lockfile in dook-web. No publication is needed.
+
+## Compound controls
+
+Import each control by name. Put state and form props on its root and compose the visible parts as children. Each part accepts a className and has a corresponding exported props type, such as CheckboxRootProps or CheckboxIndicatorProps.
+
+```tsx
+import {
+  Checkbox,
+  Label,
+  RadioGroup,
+  Segments,
+  Switch,
+} from '@mydook/ui/primitives'
+
+function Preferences() {
+  return (
+    <>
+      <Label>
+        <Checkbox.Root defaultChecked>
+          <Checkbox.Indicator />
+        </Checkbox.Root>
+        Include weekends
+      </Label>
+
+      <Label>
+        <Switch.Root>
+          <Switch.Thumb />
+        </Switch.Root>
+        Send reminders
+      </Label>
+
+      <RadioGroup.Root aria-label="Digest frequency" defaultValue="weekly">
+        <Label>
+          <RadioGroup.Item value="daily">
+            <RadioGroup.Indicator />
+          </RadioGroup.Item>
+          Daily
+        </Label>
+        <Label>
+          <RadioGroup.Item value="weekly">
+            <RadioGroup.Indicator />
+          </RadioGroup.Item>
+          Weekly
+        </Label>
+      </RadioGroup.Root>
+    </>
+  )
+}
+```
+
+Use `checked` and `onCheckedChange` to control a checkbox or switch. The checkbox indicator shows a check by default and a minus when the root is `indeterminate`. Supply indicator children to replace these marks. Use `value` and `onValueChange` to control a radio group.
+
+```tsx
+import { useState } from 'react'
+
+import { Segments } from '@mydook/ui/primitives'
+
+function ViewPicker() {
+  const [view, setView] = useState('list')
+
+  return (
+    <Segments.Root label="View" value={view} onValueChange={setView}>
+      <Segments.Item value="list">
+        <Segments.Indicator />
+        List
+      </Segments.Item>
+      <Segments.Item value="bars">
+        <Segments.Indicator />
+        Bars
+      </Segments.Item>
+      <Segments.Item value="change" disabled>
+        <Segments.Indicator />
+        Change
+      </Segments.Item>
+    </Segments.Root>
+  )
+}
+```
+
+Segments requires a selected value. Selecting the active item keeps it selected. Use unique, stable string values and translate the item content and group label. The indicator moves between selected items and respects reduced motion.
+
+### Migrating from the flat API
+
+Replace the four standalone components with their `Root` parts and add the visible parts shown above. Replace the separate `RadioGroupItem` import with `RadioGroup.Item`. For Segments, map the former `segments` array to children, move `itemClassName` to each item's `className` and pass `isDisabled` as `disabled`. Replace the old root props types with `CheckboxRootProps`, `SwitchRootProps`, `RadioGroupRootProps` and `SegmentsRootProps`. The old `Segment` type described the array entries and is now local to the consumer.
 
 ## Typography
 

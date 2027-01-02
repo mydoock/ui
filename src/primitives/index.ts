@@ -9,16 +9,24 @@ export { Label } from './label/Label'
 export type { LabelProps } from './label/Label.types'
 
 export { Checkbox } from './checkbox/Checkbox'
-export type { CheckboxProps } from './checkbox/Checkbox.types'
+export type {
+  CheckboxRootProps,
+  CheckboxIndicatorProps,
+} from './checkbox/Checkbox.types'
 
 export { Switch } from './switch/Switch'
-export type { SwitchProps } from './switch/Switch.types'
+export type { SwitchRootProps, SwitchThumbProps } from './switch/Switch.types'
 
-export { RadioGroup, RadioGroupItem } from './radio-group/RadioGroup'
+export { RadioGroup } from './radio-group/RadioGroup'
 export type {
-  RadioGroupProps,
+  RadioGroupRootProps,
   RadioGroupItemProps,
+  RadioGroupIndicatorProps,
 } from './radio-group/RadioGroup.types'
 
 export { Segments } from './segments/Segments'
-export type { Segment, SegmentsProps } from './segments/Segments.types'
+export type {
+  SegmentsRootProps,
+  SegmentsItemProps,
+  SegmentsIndicatorProps,
+} from './segments/Segments.types'

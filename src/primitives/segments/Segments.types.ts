@@ -1,14 +1,25 @@
-export interface Segment<Value extends string = string> {
-  value: Value
-  label: string
-  isDisabled?: boolean
-}
+import type { ComponentProps, ReactNode } from 'react'
 
-export interface SegmentsProps<Value extends string = string> {
+import type { Toggle } from '@base-ui/react/toggle'
+import type { motion } from 'motion/react'
+
+export interface SegmentsRootProps<Value extends string = string> {
   value: Value
-  segments: ReadonlyArray<Segment<Value>>
   onValueChange: (value: Value) => void
   label: string
   className?: string
-  itemClassName?: string
+  children: ReactNode
 }
+
+export type SegmentsItemProps<Value extends string = string> = Omit<
+  Toggle.Props<Value>,
+  'className' | 'pressed' | 'defaultPressed' | 'onPressedChange'
+> & {
+  value: Value
+  className?: string
+}
+
+export type SegmentsIndicatorProps = Omit<
+  ComponentProps<typeof motion.span>,
+  'layoutId' | 'transition'
+>

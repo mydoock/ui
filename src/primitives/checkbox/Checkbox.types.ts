@@ -1,5 +1,15 @@
 import type { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
 
-export type CheckboxProps = Omit<CheckboxPrimitive.Root.Props, 'className'> & {
+export type CheckboxRootProps = Omit<
+  CheckboxPrimitive.Root.Props,
+  'className'
+> & {
+  className?: string
+}
+
+export type CheckboxIndicatorProps = Omit<
+  CheckboxPrimitive.Indicator.Props,
+  'className'
+> & {
   className?: string
 }

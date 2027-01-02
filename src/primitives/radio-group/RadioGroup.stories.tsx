@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Label } from '../label/Label'
-import { RadioGroup as RadioGroupComponent, RadioGroupItem } from './RadioGroup'
+import { RadioGroup as RadioGroupComponent } from './RadioGroup'
 
 const options = [
   { value: 'daily', en: 'Daily digest', fa: 'خلاصه روزانه' },
@@ -12,7 +12,7 @@ const options = [
 const meta = {
   id: 'primitives-radio-group',
   title: 'Primitives',
-  component: RadioGroupComponent<string>,
+  component: RadioGroupComponent.Root<string>,
   args: {
     defaultValue: 'weekly',
     disabled: false,
@@ -60,7 +60,7 @@ const meta = {
     const persian = globals.language === 'fa'
 
     return (
-      <RadioGroupComponent
+      <RadioGroupComponent.Root
         {...args}
         aria-label={persian ? 'تناوب دریافت خلاصه' : 'Digest frequency'}
       >
@@ -70,15 +70,17 @@ const meta = {
               key={option.value}
               className="has-data-disabled:cursor-not-allowed has-data-disabled:opacity-50"
             >
-              <RadioGroupItem value={option.value} />
+              <RadioGroupComponent.Item value={option.value}>
+                <RadioGroupComponent.Indicator />
+              </RadioGroupComponent.Item>
               {persian ? option.fa : option.en}
             </Label>
           )
         })}
-      </RadioGroupComponent>
+      </RadioGroupComponent.Root>
     )
   },
-} satisfies Meta<typeof RadioGroupComponent<string>>
+} satisfies Meta<typeof RadioGroupComponent.Root<string>>
 
 export default meta
 

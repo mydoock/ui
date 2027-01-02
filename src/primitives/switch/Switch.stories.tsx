@@ -6,7 +6,7 @@ import { Switch as SwitchComponent } from './Switch'
 const meta = {
   id: 'primitives-switch',
   title: 'Primitives',
-  component: SwitchComponent,
+  component: SwitchComponent.Root,
   args: {
     defaultChecked: true,
     disabled: false,
@@ -37,21 +37,27 @@ const meta = {
     return (
       <div className="flex flex-col gap-3">
         <Label>
-          <SwitchComponent {...args} />
+          <SwitchComponent.Root {...args}>
+            <SwitchComponent.Thumb />
+          </SwitchComponent.Root>
           {persian ? 'نمایش آخر هفته‌ها' : 'Show weekends'}
         </Label>
         <Label>
-          <SwitchComponent />
+          <SwitchComponent.Root>
+            <SwitchComponent.Thumb />
+          </SwitchComponent.Root>
           {persian ? 'ارسال خلاصه روزانه' : 'Send a daily digest'}
         </Label>
         <Label>
-          <SwitchComponent disabled />
+          <SwitchComponent.Root disabled>
+            <SwitchComponent.Thumb />
+          </SwitchComponent.Root>
           {persian ? 'اشتراک‌گذاری با مهمانان' : 'Share with guests'}
         </Label>
       </div>
     )
   },
-} satisfies Meta<typeof SwitchComponent>
+} satisfies Meta<typeof SwitchComponent.Root>
 
 export default meta
 

@@ -4,7 +4,10 @@ import { Checkbox as CheckboxPrimitive } from '@base-ui/react/checkbox'
 
 import { cn } from '../../utils/cn'
 import { icon } from '../../utils/icon'
-import type { CheckboxProps } from './Checkbox.types'
+import type {
+  CheckboxIndicatorProps,
+  CheckboxRootProps,
+} from './Checkbox.types'
 import { checkboxVariants } from './Checkbox.variants'
 
 const MARK = cn(
@@ -26,20 +29,41 @@ const MINUS_GLYPH = cn(
   'in-data-indeterminate:scale-100 in-data-indeterminate:opacity-100',
 )
 
-export function Checkbox({ className, ...props }: CheckboxProps): ReactElement {
+export function CheckboxRoot({
+  className,
+  ...props
+}: CheckboxRootProps): ReactElement {
   return (
     <CheckboxPrimitive.Root
       data-slot="checkbox"
       className={cn(checkboxVariants(), className)}
       {...props}
-    >
-      <CheckboxPrimitive.Indicator
-        data-slot="checkbox-indicator"
-        className={MARK}
-      >
-        <icon.Check strokeWidth={2.5} className={CHECK_GLYPH} />
-        <icon.Minus strokeWidth={2.5} className={MINUS_GLYPH} />
-      </CheckboxPrimitive.Indicator>
-    </CheckboxPrimitive.Root>
+    />
   )
 }
+
+export function CheckboxIndicator({
+  className,
+  children,
+  ...props
+}: CheckboxIndicatorProps): ReactElement {
+  return (
+    <CheckboxPrimitive.Indicator
+      data-slot="checkbox-indicator"
+      className={cn(MARK, className)}
+      {...props}
+    >
+      {children ?? (
+        <>
+          <icon.Check strokeWidth={2.5} className={CHECK_GLYPH} />
+          <icon.Minus strokeWidth={2.5} className={MINUS_GLYPH} />
+        </>
+      )}
+    </CheckboxPrimitive.Indicator>
+  )
+}
+
+export const Checkbox = {
+  Root: CheckboxRoot,
+  Indicator: CheckboxIndicator,
+} as const

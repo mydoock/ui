@@ -1,7 +1,7 @@
 import type { Radio } from '@base-ui/react/radio'
 import type { RadioGroup } from '@base-ui/react/radio-group'
 
-export type RadioGroupProps<Value = string> = Omit<
+export type RadioGroupRootProps<Value = string> = Omit<
   RadioGroup.Props<Value>,
   'className'
 > & {
@@ -9,5 +9,12 @@ export type RadioGroupProps<Value = string> = Omit<
 }
 
 export type RadioGroupItemProps = Omit<Radio.Root.Props, 'className'> & {
+  className?: string
+}
+
+export type RadioGroupIndicatorProps = Omit<
+  Radio.Indicator.Props,
+  'className'
+> & {
   className?: string
 }
