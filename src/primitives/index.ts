@@ -61,3 +61,11 @@ export type { InputProps } from './input/Input.types'
 
 export { Textarea } from './textarea/Textarea'
 export type { TextareaProps } from './textarea/Textarea.types'
+
+export { Field } from './field/Field'
+export type {
+  FieldRootProps,
+  FieldLabelProps,
+  FieldDescriptionProps,
+  FieldErrorProps,
+} from './field/Field.types'
