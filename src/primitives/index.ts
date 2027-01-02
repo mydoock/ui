@@ -10,3 +10,6 @@ export type { LabelProps } from './label/Label.types'
 
 export { Checkbox } from './checkbox/Checkbox'
 export type { CheckboxProps } from './checkbox/Checkbox.types'
+
+export { Switch } from './switch/Switch'
+export type { SwitchProps } from './switch/Switch.types'
