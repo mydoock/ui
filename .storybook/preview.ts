@@ -1,9 +1,24 @@
 import type { Preview } from '@storybook/react-vite'
 
+import {
+  defaultTheme,
+  neutralFamilies,
+  themeColors,
+  themeRadii,
+} from '../src/index'
 import './fonts.css'
 import './utilities.css'
 
 export const globalTypes: Preview['globalTypes'] = {
+  color: {
+    toolbar: {
+      icon: 'paintbrush',
+      dynamicTitle: true,
+      items: [...themeColors],
+    },
+  },
+  family: { toolbar: { dynamicTitle: true, items: [...neutralFamilies] } },
+  radius: { toolbar: { dynamicTitle: true, items: [...themeRadii] } },
   language: {
     description: 'Language',
     toolbar: {
@@ -40,6 +55,7 @@ export const globalTypes: Preview['globalTypes'] = {
 }
 
 export const initialGlobals = {
+  ...defaultTheme,
   language: 'en',
   theme: 'dark',
   motion: 'system',
@@ -56,6 +72,9 @@ export const decorators: Preview['decorators'] = [
     const root = document.documentElement
     const persian = context.globals.language === 'fa'
 
+    root.dataset.color = String(context.globals.color)
+    root.dataset.family = String(context.globals.family)
+    root.dataset.radius = String(context.globals.radius)
     root.lang = persian ? 'fa' : 'en'
     root.dir = persian ? 'rtl' : 'ltr'
     root.dataset.motion =

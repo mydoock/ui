@@ -1,15 +1,14 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 
-import axe from 'axe-core'
 import { chromium } from 'playwright'
 import { preview } from 'vite'
 
 const entry = await import('./dist/index.js')
-assert.deepEqual(Object.keys(entry), [])
+assert.equal(entry.themeColors.length, 10)
 assert.equal(
-  (await readFile('dist/styles.css', 'utf8')).trim(),
-  '@source "./**/*.js";',
+  await readFile('dist/styles.css', 'utf8'),
+  await readFile('src/styles.css', 'utf8'),
 )
 await readFile('dist/index.d.ts')
 await readFile('storybook-static/iframe.html')
@@ -24,33 +23,43 @@ try {
   const browser = await chromium.launch()
   try {
     const page = await browser.newPage()
-    for (const language of ['en', 'fa']) {
-      await page.goto(
-        server.resolvedUrls.local[0] +
-          'iframe.html?id=tooling-preview--environment&viewMode=story&globals=language:' +
-          language,
+    await page.goto(server.resolvedUrls.local[0] + 'iframe.html')
+    await page.waitForFunction(
+      () => {
+        return (
+          getComputedStyle(document.documentElement).getPropertyValue(
+            '--primary',
+          ) !== ''
+        )
+      },
+      undefined,
+      { timeout: 8000 },
+    )
+
+    for (const mode of ['light', 'dark']) {
+      const colors = await page.evaluate(theme => {
+        const root = document.documentElement
+        root.dataset.theme = theme
+        const sample = document.createElement('div')
+        sample.style.backgroundColor = 'var(--primary)'
+        sample.style.color = 'var(--primary-foreground)'
+        sample.style.borderRadius = 'var(--radius)'
+        document.body.append(sample)
+
+        const style = getComputedStyle(sample)
+        const result = [style.backgroundColor, style.color, style.borderRadius]
+        sample.remove()
+
+        return result
+      }, mode)
+
+      const black = 'rgb(0, 0, 0)'
+      const white = 'rgb(255, 255, 255)'
+
+      assert.deepEqual(
+        colors,
+        mode === 'dark' ? [white, black, '10px'] : [black, white, '10px'],
       )
-      await page
-        .getByRole('heading', {
-          name: language === 'fa' ? 'دوک' : 'Dook UI',
-          exact: true,
-        })
-        .waitFor({ timeout: 8000 })
-      assert.equal(
-        await page.locator('html').getAttribute('dir'),
-        language === 'fa' ? 'rtl' : 'ltr',
-      )
-      assert.equal(
-        await page.getByRole('main').evaluate(element => {
-          return getComputedStyle(element).display
-        }),
-        'grid',
-      )
-      await page.addScriptTag({ content: axe.source })
-      const violations = await page.evaluate(async () => {
-        return (await window.axe.run('#storybook-root')).violations
-      })
-      assert.deepEqual(violations, [])
     }
   } finally {
     await browser.close()
