@@ -1,0 +1,37 @@
+---
+name: build-ndeko-primitive
+description: Implement or revise a named primitive component in Dook UI using current NdekoUI MCP registry references, theme tokens, and examples.
+---
+
+# Build an NdekoUI Primitive
+
+Use this skill when the user gives a primitive name, for example `/build-ndeko-primitive button`. Work in the `dook-ui` package. Follow its `AGENTS.md`, `docs/design-system/README.md`, and linked component and delivery guidance first; those instructions define current conventions and take precedence over this workflow.
+
+## Consult NdekoUI first
+
+Before changing the requested component, use the NdekoUI MCP server for fresh guidance:
+
+1. Call `get_design_guidelines`.
+2. Call `get_theme` before writing or changing styles.
+3. Call `search_items` with the user's primitive name and `kind: 'primitive'`.
+4. Call `get_item` for the relevant primitive. Inspect relevant examples returned by search when they clarify supported states, variants, sizes, or interactions.
+
+Treat the registry implementation and current guidelines as the component contract. Use Ndeko defaults and make only Dook-specific adaptations already approved in the repository. Do not invent variants or copy styling decisions from other Dook screens as authority. If the MCP server is unavailable, stop before UI edits and report the blocker. If no suitable registry match exists, compose from the closest Ndeko primitives and explain the choice; do not guess at missing registry behavior.
+
+## Implement the primitive
+
+- Name the component from the requested registry item and use a kebab-case folder under `src/primitives/`, for example `src/primitives/button/`.
+- Follow the component file contract in the Dook delivery docs: component implementation, explicit prop types, and one centered Storybook story in the component folder.
+- Use React, TypeScript, Tailwind CSS v4, named runtime exports, and the project's pinned formatting and lint rules.
+- Preserve the semantics, keyboard behavior, accessible naming, focus visibility, disabled behavior, and states specified by the Ndeko component contract. Follow Dook delivery requirements for target size, RTL, reduced motion, and state changes while preserving Ndeko visual defaults.
+- Use semantic theme utilities from the preset. Do not introduce raw palette classes, component-local color values, or a duplicate palette. Keep utility class names statically detectable.
+- Keep app workflows, persistence, translations, and browser behavior in consumers. Component behavior should be controlled through documented props and callbacks.
+- Keep component modules free of top-level side effects. Do not import the preset stylesheet from a component.
+- Add a Storybook story under a `Primitives/<ComponentName>` title. Demonstrate the states and controls relevant to the Ndeko contract; use the existing global theme, palette, neutral family, radius, language, and motion controls.
+- Export the component by name from `src/primitives/index.ts` with a static re-export. Preserve the package API `@mydook/ui/primitives`; do not add a per-component subpath unless requested.
+
+## Verify and hand off
+
+Format changed files, then run `pnpm typecheck` and `pnpm build`. Follow any stricter repository instruction that applies to the requested handoff. Do not add or run tests unless the user asks for testing or verification.
+
+In the handoff, name the Ndeko registry items reviewed, summarize the shipped props and states, list files changed, and report checks run. Identify any Dook deviation and its existing approval or measured accessibility reason. Do not claim a behavior was verified if only the build was run.

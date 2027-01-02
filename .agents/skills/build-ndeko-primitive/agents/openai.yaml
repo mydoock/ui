@@ -1,0 +1,3 @@
+interface:
+  display_name: 'Build NdekoUI Primitive'
+  short_description: 'Build a primitive from NdekoUI MCP references'
